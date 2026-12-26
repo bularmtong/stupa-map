@@ -95,7 +95,7 @@ $('#fa').onchange=()=>{draw();fit()};
 const fit=()=>{const a=shown.filter(r=>r.지도표시);if(!map||!a.length)return;if(!fa)return home();const x=a.map(r=>r.경도),y=a.map(r=>r.위도);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:innerWidth<=820?40:70,maxZoom:14,duration:0})};
 $('#reset').onclick=()=>{$('#q').value='';['fk','fe','fa','fn','fc'].forEach(i=>$('#'+i).value='');draw();home()};
 $('#bn1').onclick=$('#bn2').onclick=()=>{$('#dlg').innerHTML=`<button class="dx" aria-label="닫기" onclick="this.closest('dialog').close()">×</button>${G.about.replaceAll('@ROOT@',BASE).replace('@CRIT@',()=>기준()).split('@BTN@')[0]}<div class="btns"><button type="button" class="b" id="bg2" aria-haspopup="dialog">남기는 말·건의하기</button><button class="b" id="again">메인 화면 가기</button><button class="b" onclick="this.closest('dialog').close()">닫기</button></div>${G.about.replaceAll('@ROOT@',BASE).split('@BTN@')[1]}`;$('#dlg').setAttribute('aria-labelledby','dh');$('#dlg').showModal();$('#dh').focus({preventScroll:true});$('#dlg').scrollTop=0};
-const home=()=>map&&map.fitBounds([[126.1,33.2],[129.6,38.35]],{padding:innerWidth<=820?{top:80,bottom:20,left:10,right:10}:{top:24,bottom:$('#leg').classList.contains('shut')?24:$('#leg').offsetHeight+42,right:24,left:24},duration:0});
+const home=()=>map&&map.fitBounds([[126.1,33.2],[129.6,38.35]],{padding:innerWidth<=820?{top:80,bottom:20,left:10,right:10}:{top:parseFloat($("#wrap").style.getPropertyValue("--ft")||93)-19,bottom:$('#leg').classList.contains('shut')?24:$('#leg').offsetHeight+42,right:24,left:24},duration:0});
 
 const BASE=new URL('..',location.href).href;
 // ── 새 화면의 결: 띠 사진, 시대 띠, 눈금, 종이 지도 ──
@@ -117,7 +117,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#again,#home'))setTim
 const 시대들=['삼국','통일신라','고려','조선','미상'].filter(e=>L.some(r=>r.시대==e));$('#era').innerHTML=시대들.map(e=>`<button type="button" data-e="${e}" aria-pressed="false"><span>${e=='미상'?'미상':e}</span><i></i></button>`).join('');
 $('#era').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=$('#fe');if(s.multiple)return 바꾸기('fe',b.dataset.e);s.value=s.value==b.dataset.e?'':b.dataset.e;draw()};
 function 결그리기(){const 지금=fe;fe='';const n={};for(const r of L)if(r.지도표시&&hit(r))n[r.시대]=(n[r.시대]||0)+1;fe=지금;for(const b of $('#era').children){b.setAttribute('aria-pressed',[].concat(지금||[]).includes(b.dataset.e));b.lastChild.textContent=(n[b.dataset.e]||0).toLocaleString()}$('#era').classList.toggle('has',!!지금);$('#fnum').textContent=['fk','fe','fn','fc'].reduce((n,i)=>n+[...$('#'+i).selectedOptions].filter(o=>o.value).length,0)||'';고른것();if(!shown.length)$('#list li')?.prepend(띠('빈들'))}
-$('#find').onclick=()=>{$('#t2').click();$('#q').focus()};if(innerHeight>940&&innerWidth>820)$('#flt').open=true;
+$('#find').onclick=()=>{$('#t2').click();$('#q').focus()};
 const 좌표=r=>r.지도표시?(d=>`${r.위도.toFixed(d)}°N &nbsp;${r.경도.toFixed(d)}°E`)(r.위치정확도=='정확'?5:3):'';
 // 눈금: 지금 보이는 지도의 위도·경도를 둘레에 새긴다
 let 눈금예약=0;const 도=(v,s)=>{let d=Math.floor(v+1e-9),m=(v-d)*60,x=Math.round(m*100)/100;if(x>=60){d++;x=0}return d+'°'+(s<1?String(Math.floor(x+1e-6)).padStart(2,'0')+'′':'')+(s<1/60?String(Math.round((x%1)*60)).padStart(2,'0')+'″':'')};

@@ -18,14 +18,16 @@ function 띠그리기(){const t=지금();if(!t){띠.hidden=true;띠글='';return
 // 놓을 자리: 지도 왼쪽 위 단추 줄의 오른쪽(휴대폰은 위쪽 단추 아래). 둘레에 있는 것을 그때그때 재서 가리지 않는다
 function 띠자리(){if(띠.hidden)return;const W=$('#wrap').getBoundingClientRect(),보=q=>{const e=$(q);return e?.checkVisibility?.({visibilityProperty:true})===false?null:(b=>b?.width?b:null)(e?.getBoundingClientRect())},좁=innerWidth<=820;let 왼,위,폭;
  if(좁){왼=12;폭=W.width-24;위=Math.max(12,...['#leg','#find','#nearhint','#vs-only'].map(보).filter(Boolean).map(b=>b.bottom-W.top+8))}
- else{const 줄=보('.maplibregl-ctrl-top-left .maplibregl-ctrl-group'),카=보('#card'),온=보('#vs-only');왼=(줄?줄.right-W.left:0)+14;위=줄?줄.top-W.top:42;폭=Math.min(440,(카?$('#card').offsetLeft:W.width-41)-왼-14);if(온)위=Math.max(위,온.bottom-W.top+10)}
- 띠.classList.toggle('no',폭<250);띠.style.cssText=`left:${Math.round(왼)}px;top:${Math.round(위)}px;width:${Math.round(폭)}px`}
-if(window.ResizeObserver){const o=new ResizeObserver(띠자리);for(const q of['#wrap','#leg','#card','#nearhint','#vs-only'])$(q)&&o.observe($(q))}new MutationObserver(띠자리).observe($('#wrap'),{childList:true});new MutationObserver(띠자리).observe($('#card'),{attributes:true,attributeFilter:['hidden']});
+ else{const 줄=보('.maplibregl-ctrl-top-left .maplibregl-ctrl-group'),카=보('#card'),온=보('#vs-only');왼=(줄?줄.right-W.left:0)+14;위=parseFloat($('#wrap').style.getPropertyValue('--ft'))||(줄?줄.top-W.top:42);const F=$('#fbar'),필=F&&/w[123]/.test(F.className)?Math.min(434,F.offsetWidth):434;폭=Math.min(필,(카?$('#card').offsetLeft:W.width-41)-왼-14);if(온)위=Math.max(위,온.bottom-W.top+10)}
+ 띠.classList.toggle('no',폭<250);띠.style.cssText=`left:${Math.round(왼)}px;top:${Math.round(위)}px;width:${Math.round(폭)}px`;if(!좁&&폭>=250){const 밑=Math.min(...['#vs-bar','#leg','#bg1'].map(보).filter(Boolean).map(b=>b.top));띠.classList.toggle('no',띠.getBoundingClientRect().bottom>밑-8)}}
+if(window.ResizeObserver){const o=new ResizeObserver(띠자리);for(const q of['#wrap','#leg','#card','#nearhint','#vs-only','#fbar','#fbar .fb'])$(q)&&o.observe($(q))}new MutationObserver(띠자리).observe($('#wrap'),{childList:true,attributes:true,attributeFilter:['style']});new MutationObserver(띠자리).observe($('#card'),{attributes:true,attributeFilter:['hidden']});
 띠.addEventListener('click',e=>{if(e.target.closest('button')){고르기('');단.offsetParent?단.focus({preventScroll:true}):$('#t2').focus({preventScroll:true})}});
 // 고른 유적이 모두 보이게. 설명, 단추 줄, 표시 설명이 덮는 만큼은 비운다
 function 맞추기(){if(!map)return;const a=shown.filter(r=>r.지도표시);if(!a.length)return;띠자리();const x=a.map(r=>r.경도),y=a.map(r=>r.위도),W=$('#map').getBoundingClientRect(),좁=innerWidth<=820,띠b=띠.hidden?0:Math.max(0,띠.getBoundingClientRect().bottom-W.top),설=좁?0:Math.max(0,W.bottom-$('#leg').getBoundingClientRect().top);
  map.resize();if(좁&&W.height<520)map.setMinZoom(4.4); // 세로가 짧은 휴대폰에서는 제주까지 다 보이려면 조금 더 멀어져야 한다
- map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:좁?{top:띠b+34,bottom:34,left:64,right:34}:{top:띠b+36,bottom:설+(설>120?20:44),left:70,right:70},maxZoom:13,duration:0})}
+ const 맞=위=>map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:좁?{top:위+34,bottom:34,left:64,right:34}:{top:위+36,bottom:설+(설>120?20:44),left:70,right:70},maxZoom:13,duration:0});
+ if(!좁){맞(parseFloat($('#wrap').style.getPropertyValue('--ft')||93)-27-26);const D=['#thb','#fbar .fb','#chips','#lang','#bgm','.maplibregl-ctrl-top-left'].map($).filter(e=>e?.checkVisibility()).map(e=>e.getBoundingClientRect());if(!a.some(r=>{const p=map.project([r.경도,r._y]),X=p.x+W.left,Y=p.y+W.top;return D.some(d=>X>d.left-14&&X<d.right+14&&Y>d.top-6&&Y<d.bottom+26)}))return}
+ 맞(띠b)}
 const 주소=k=>{try{history.replaceState(history.state,'',location.pathname+location.search+'#'+(k?'theme='+k:'map'))}catch{}for(const a of document.querySelectorAll('#lang a'))a.hash=k?'theme='+k:''};
 function 고르기(k,{주소바꿈=true}={}){const 앞=고른('ft')?.[0]||'',다른=고름칸.some(i=>i!='ft'&&고른(i))||!!$('#q').value.trim()||$('#fv')?.checked;for(const o of 칸.options)o.selected=!!k&&o.value==k;주소바꿈&&주소(k);
  if(k&&!$('#card').hidden)$('#x').click();if(k&&innerWidth<=820&&document.body.classList.contains('listing'))$('#t1').click();draw();
