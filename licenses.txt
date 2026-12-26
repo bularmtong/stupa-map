@@ -2,7 +2,7 @@
 © 불암통(bularmtong). 모두가 자유롭게 쓸 수 있는 사진이 아닙니다. 허락 없이 옮기거나 쓸 수 없습니다.
 Photographs © bularmtong. All rights reserved. Not covered by the open licenses below.
 
-글꼴: 고운바탕(Gowun Batang), Instrument Sans. 둘 다 SIL Open Font License 1.1
+글꼴: Pretendard, Pretendard JP(StupaGothic 이라는 이름으로, 쓰는 글자만 추리고 굵기 폭을 줄임), Instrument Sans. 둘 다 SIL Open Font License 1.1
 표고 자료: Terrain Tiles on AWS (SRTM, GMTED2010, ETOPO1). 지도의 산 그늘과 첫 장면의 등고선을 이 공개 자료로 그렸습니다.
 배경 지도: OpenFreeMap (openfreemap.org), © OpenMapTiles, Data from OpenStreetMap (ODbL). 지도 프로그램은 MapLibre GL JS입니다.
 
@@ -12,11 +12,11 @@ Photographs © bularmtong. All rights reserved. Not covered by the open licenses
 위키미디어 공용 commons.wikimedia.org: 사진마다 적힌 크리에이티브 커먼즈 조건, 공공누리 제1유형, 저작권이 끝난 사진
 
 배경 소리 / Background sound
-"Forest with birds and wind 12am (Oak, Pinacease, Parus major)" by Bendegúz Gombár (Gombar_Bendeguz)
-https://freesound.org/people/Gombar_Bendeguz/sounds/817944/
-CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
-고친 점: 소리 키움, 잡음 줄임, 일부를 자름, 처음과 끝을 서서히, 압축
-Changes: volume raised, noise reduced, trimmed, faded in and out to loop, compressed
+"nature ambience, Cyprus, Troodos mountains, Mount Olympus" by gladkiy
+https://freesound.org/people/gladkiy/sounds/393693/
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+고친 점: 일부를 자름, 낮은 울림과 잡음 줄임, 크기 맞춤, 처음과 끝을 서서히, 압축
+Changes: trimmed, low rumble and noise reduced, level adjusted, faded in and out to loop, compressed
 
 ------------------------------------------------------------
 MapLibre GL JS 5.24.2
@@ -141,14 +141,14 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ------------------------------------------------------------
-Gowun Batang
+Pretendard
 
-Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
-
+Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
+with Reserved Font Name Pretendard.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -237,7 +237,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
 
 ------------------------------------------------------------
 Instrument Sans

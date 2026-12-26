@@ -26,3 +26,5 @@ document.addEventListener('click',e=>{const a=e.target.closest?.('a[data-tmap],a
 // 심층 정보의 사진: 서버가 답하지 않으면 잠시 뒤 한 번만 다시 묻고, 그래도 안 되면 깨진 표시 대신 빈 칸과 안내 한 줄만 둔다
 {const 묶음=document.querySelector('.mos');if(묶음){const 그만=f=>{f.classList.add('x');if(묶음.parentNode.querySelector('.mosx'))return;const p=document.createElement('p');p.className='mosx';p.setAttribute('role','status');p.textContent='사진을 보관하는 곳이 지금 답하지 않아 보이지 않는 사진이 있습니다. 잠시 뒤 다시 열어 보세요.';묶음.after(p)};
  for(const i of 묶음.querySelectorAll('img')){const f=i.closest('figure');let 번=0;const 안됨=()=>{f.classList.add('w');if(번++)그만(f);else setTimeout(()=>{i.src=i.src},2500)};i.addEventListener('error',안됨);i.addEventListener('load',()=>f.classList.remove('w'));if(i.complete&&!i.naturalWidth&&i.currentSrc)안됨()}}}
+// 출처를 펴면 펼친 글이 보이는 만큼만 굴린다
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('.srcx')&&d.open)requestAnimationFrame(()=>d.scrollIntoView({block:d.offsetHeight>innerHeight*.6?'start':'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}))},true);

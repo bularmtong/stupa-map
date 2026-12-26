@@ -10,7 +10,7 @@ for(const r of L){r._d=지정칸(r);r._f=층칸(r);r._1=첫.has(r.id)?'1':''}
 // 거르기 두 칸(지정·층수): 지도의 여럿 고르기(고름칸·단추들·고른·바꾸기·판펴기)에 칸만 더한다. 고르는 목록, 고른 조건, 모두 지우기는 지도 것이 그대로 맡는다
 const 선택={fd:['_d',[['국보','국보'],['보물','보물'],['사적','사적'],['유형문화유산','시도 유형문화유산'],['기념물','시도 기념물'],['문화유산자료','시도 문화유산자료'],['그 밖의 지정','그 밖의 지정'],['비지정','지정 안 됨']]],
  fs:['_f',[['3','3층'],['5','5층'],['7','7층'],['9','9층'],['10','10층 이상'],['x','그 밖이거나 일부만 남음'],['n','층수 기록 없음']]],
- ff:['_1',[['1','첫걸음']]]},더한칸=Object.keys(선택).filter(i=>$('#'+i));
+ ff:['_1',[['1','추천 첫걸음']]]},더한칸=Object.keys(선택).filter(i=>$('#'+i));
 for(const i of 더한칸){const s=$('#'+i),[k,목]=선택[i];s.innerHTML='<option value="">전체</option>'+목.map(([v,t])=>[v,t,L.filter(r=>r.지도표시&&r[k]==v).length]).filter(x=>x[2]).map(([v,t,n])=>`<option value="${v}">${t} (${n.toLocaleString()})</option>`).join('');
  s.addEventListener('change',()=>draw());고름칸.push(i);const b=단추들[i]=document.createElement('button');if(i=='ff'){b.innerHTML='<span></span><i></i>';$('#fo').onchange=()=>바꾸기('ff','1');continue} // 첫걸음은 고를 것이 하나라 목록 대신 네모 칸으로 켜고 끈다
  b.type='button';b.className='sel';b.dataset.f=i;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><i></i>';s.tabIndex=-1;s.setAttribute('aria-hidden','true');const w=document.createElement('span');w.className='selw';s.replaceWith(w);w.append(b,s);

@@ -1,6 +1,5 @@
 /* 유적별 페이지. 색·글자·선은 새디자인/틀/모양.css 와 같은 값 */
-@font-face{font-family:유적이름;font-weight:400 700;src:url(names.woff2) format('woff2');font-display:swap}
-:root{--bg:#f1f0ec;--card:#f8f7f4;--ink:#1d1d1b;--sub:#55544f;--line:#d3d1ca;--soft:#e6e4de;--red:#a13c27;--myeong:유적이름,"Gowun Batang","AppleMyungjo","Nanum Myeongjo",Batang,serif;--go:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+:root{--bg:#f1f0ec;--card:#f8f7f4;--ink:#1d1d1b;--sub:#55544f;--line:#d3d1ca;--soft:#e6e4de;--red:#a13c27;--go:StupaGothic,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;--myeong:var(--go)}
 *{box-sizing:border-box}body{margin:0;font-family:var(--go);color:var(--ink);background:var(--bg);line-height:1.75;font-size:17px;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#9a978e}a:hover{text-decoration-color:currentColor}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
 .top,main,footer{max-width:1180px;margin:0 auto;padding-left:36px;padding-right:36px}
@@ -77,3 +76,9 @@ article .g>h2,article .g>h3,article .side h2,article .side h3{margin-bottom:var(
  .idx .kind button{min-height:48px;padding:4px 9px;gap:4px;letter-spacing:-.02em}.idx .kind button span{display:none}.idx section{scroll-margin-top:72px}.idx section+section{scroll-margin-top:48px}
  .idx ul{gap:var(--s3) 12px}.idx b{font-size:var(--f6);margin-top:var(--s1)}.idx b span+span{font-size:var(--f3)}.idx li.d{width:calc(50% - 6px)}.idx li.d .ph{aspect-ratio:var(--q)}.idx li.d img{object-fit:cover;object-position:50% var(--y)}.idx li.w{width:100%}
  .idx li.o{width:100%}.idx li.o a{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:0 12px}.idx li.o .ph{grid-row:1/4}.idx li.o b{margin-top:-3px}}
+/* 소제목은 굵게, 내용은 보통 굵기로 갈라 보인다 */
+article .g>h2,article .g>h3,article .side h2,article .side h3{font-weight:700;color:var(--ink)}article .g div>h3,article .g div>h4{font-weight:700;color:var(--ink);margin-top:var(--s3)}article .g div>h3:first-child,article .g div>h4:first-child{margin-top:0}article p,article dd,article li{font-weight:400}
+/* 출처: 맨 뒤의 작은 한 줄. 누르면 그 자리에서 펴진다 */
+.srcx>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-size:12px;line-height:1.55;color:var(--sub);cursor:pointer;list-style:none}.srcx>summary::-webkit-details-marker{display:none}.srcx>summary b{font-weight:600}.srcx>summary span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9a978e}.srcx>summary:hover span{text-decoration-color:currentColor}.srcx[open]>summary .so,.srcx:not([open])>summary .sx{display:none}
+article .src{margin-top:var(--s3);padding-top:6px}article .src,article .src :is(h2,p,li,a){font-size:12px;line-height:1.6;color:var(--sub)}article .src h2{font-weight:600}article .srcx p{margin:6px 0 0}article .src ul+.srcx{margin-top:4px}article .src ul+.srcx::before{content:none}
+main.idx .src{margin-top:var(--s4);padding-top:6px;border-top:1px solid var(--line)}main.idx .src :is(p,a){font-size:12px;line-height:1.6;color:var(--sub);margin:0 0 6px}

@@ -6,7 +6,7 @@
 const 설정=Object.assign({
  파일:new URL('sound.mp3',document.currentScript?.src||document.baseURI).href,  // 이 파일과 같은 폴더의 sound.mp3. en/, ja/ 에서 불러도 맞다
  지도에서:'작게',        // '작게' 지도에서는 줄여 이어 튼다 / '멈춤' 지도로 넘어가면 멈춘다
- 크기:1, 지도크기:matchMedia('(hover:none)').matches?.6:.35,  // 휴대폰 스피커는 작아서 덜 줄인다. iOS는 줄지 않는다
+ 크기:1, 지도크기:.6,  // 첫 화면보다 조금 작게. iOS는 코드로 줄지 않아 파일 자체를 작게 만들었다
  켜는초:1.5, 끄는초:1, 지도로갈때초:7
 },window.배경음악설정);
 const H=document.documentElement,열쇠='bgm',말=({
