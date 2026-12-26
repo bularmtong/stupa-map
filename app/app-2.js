@@ -183,6 +183,7 @@ const LBL=()=>['coalesce',['get','name:ko'],['get','name']];
 // ── 유적 사진: 카드에는 이 사이트에 담은 작은 사진(app/pic)을 먼저 쓰고, 없는 것만 원본 서버(국가유산청·위키미디어 공용)의 작은 그림을 받는다. 큰 그림은 누를 때 원본 서버에서 받고, 거절되면 작은 사진을 그대로 보여 준다 ──
 const KH='https://www.khs.go.kr/unisearch/images/',WT='https://thumb.wikimedia.org/wikipedia/commons/thumb/',WO='https://upload.wikimedia.org/wikipedia/commons/',WP='https://commons.wikimedia.org/wiki/File:';
 const 사진풀기=c=>{if(c[0]=='k'){const [,p,k,t,w,h,kb,y,d,s]=c,q=k.split('-'),n=p.lastIndexOf('/');return{w,h,kb,d,작은:KH+p.slice(0,n)+'/thumb'+p.slice(n),큰:KH+p,이:'국가유산청'+(s?` (${s})`:'')+(y?`, ${y}년`:''),조건:`공공누리 제${t}유형`+(t==2?' (상업 이용 안 됨)':''),조건주소:`https://www.kogl.or.kr/info/licenseType${t}.do`,원본:`https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=${q[0]}&ccbaAsno=${q[1]}&ccbaCtcd=${q[2]}`,곳:'국가유산포털'}}
+ if(c[0]=='u'){const [,n,a,t,큰,원,w,h,kb,d]=c;return{w,h,kb,d,작은:BASE+'app/pic/'+n+'.webp',큰,이:a,조건:`공공누리 제${t}유형`,조건주소:`https://www.kogl.or.kr/info/licenseType${t}.do`,원본:원,곳:원.includes('//portal.nrich')?'국립문화유산연구원 경주남산유적':원.includes('//encykorea')?'한국민족문화대백과사전':'국가유산포털'}} // 따로 찾은 사진: 위치를 흐린 곳은 원본 주소가 없어 우리 사진만 크게 보이고 연결 줄이 없다
  const [,p,a,l,u,w,h,b,d]=c,n=p.slice(5);return{w,h,kb:0,d,작은:WT+p+'/330px-'+n,큰:b?WT+p+'/960px-'+n:WO+p,이:a,조건:l,조건주소:u,원본:WP+n,곳:'위키미디어 공용'}};
 const 밖=(u,t,c='')=>`<a target="_blank" rel="noopener"${c} href="${esc(u)}">${t}</a>`;
 const 사진목=(B,i)=>(B.p[i]||[]).map((c,k)=>{const a=사진풀기(c),n=B.s?.[i]?.[k];if(n)a.우리=BASE+'app/pic/'+n+'.webp';return a});
@@ -199,7 +200,7 @@ function 사진칸(r){const p=$('#pic');if(!p)return;const 글=$('#card .sum'),�
   const 칸=a=>{let b=그.get(a);if(b)return b;b=document.createElement('button');b.type='button';b.className='ph1';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',`${r.이름} 사진 크게 보기`+(모두.length>1?`, ${모두.indexOf(a)+1}번째`:''));b.style.setProperty('--r',(a.w/a.h).toFixed(4));
    const i=new Image(a.w,a.h);i.alt=r.이름;i.decoding='async';let 번=0;i.onload=()=>a.됨=1;i.onerror=()=>{if(!p.isConnected)return;if(a.우리&&i.dataset.우){delete i.dataset.우;i.src=a.작은;return}if(!번++){b.classList.add('w');setTimeout(()=>{if(p.isConnected){b.classList.remove('w');i.src=a.작은}},2500);return}a.됨=0;쓸=모두.filter(x=>그.has(x)&&x.됨!==0);놓기(true)}; // 서버가 거절하면 잠시 뒤 한 번만 다시 묻고, 그래도 안 되면 받은 사진으로만 채운다
    if(a.우리)i.dataset.우=1;i.src=a.우리||a.작은;b.append(i);b.onclick=()=>크게(r,모두,b,모두.indexOf(a));그.set(a,b);return b};
-  const 놓기=다시=>{if(cur!=r.id||!p.isConnected)return;if(!쓸.length){되돌();관.disconnect();return 링크칸(p,모두[0].원본,'사진을 불러오지 못했습니다','원본 페이지에서 보기')}
+  const 놓기=다시=>{if(cur!=r.id||!p.isConnected)return;if(!쓸.length){되돌();관.disconnect();if(!모두[0].원본){p.hidden=true;return}return 링크칸(p,모두[0].원본,'사진을 불러오지 못했습니다','원본 페이지에서 보기')}
    p.hidden=false;const w=p.clientWidth;if(!w||w==폭&&!다시)return;폭=w;const 담=쓸.filter(a=>a.우리),볼=담.length?담:쓸,줄=사진고름(볼,w),앞=document.activeElement?.closest?.('#pic')?document.activeElement:null;
    크.className='lk';크.textContent='크게 보기'+이름;const 틀=document.createElement('div');틀.className='ps';
    if(줄){p.className='pic row';되돌();틀.append(...줄.map(칸))}
@@ -218,12 +219,12 @@ function 크게(r,L,온,첫=0){let g=$('#pv');if(!g){g=document.createElement('d
  const q=s=>g.querySelector(s),칸=q('.pv-s');
  const 넘김=d=>{n=(n+d+L.length)%L.length;보임()};
  function 보임(){const a=L[n],내=a;q('#pvn').textContent=L.length>1?`${n+1} / ${L.length}`:'';
-  q('.pv-c').innerHTML=`${a.d?`<b>${esc(a.d)}</b>`:''}<p>찍은 이 ${esc(a.이)}</p><p>이용 조건 ${/^공공누리/.test(a.조건)?`<small>${esc(a.조건)}</small>`:밖(a.조건주소,esc(a.조건))}</p><p>${밖(a.원본,a.곳+'에서 원본 보기')}</p>`;
+  q('.pv-c').innerHTML=`${a.d?`<b>${esc(a.d)}</b>`:''}<p>찍은 이 ${esc(a.이)}</p><p>이용 조건 ${/^공공누리/.test(a.조건)?`<small>${esc(a.조건)}</small>`:밖(a.조건주소,esc(a.조건))}</p>${a.원본?`<p>${밖(a.원본,a.곳+'에서 원본 보기')}</p>`:''}`;
   칸.innerHTML='';const 앞=new Image(a.w,a.h);앞.alt=r.이름+(a.d?', '+a.d:'');앞.className='s';앞.src=a.우리||a.작은;칸.append(앞);
-  const 안됨=()=>{칸.querySelector('.pv-m')?.remove();칸.insertAdjacentHTML('beforeend',`<p class="pv-m">${a.우리?'큰 사진이 지금 열리지 않아 작은 사진을 보여 드립니다.':'큰 사진을 불러오지 못했습니다.'} ${밖(a.원본,'원본 페이지에서 보기')}</p>`)};
+  const 안됨=()=>{칸.querySelector('.pv-m')?.remove();칸.insertAdjacentHTML('beforeend',`<p class="pv-m">${a.우리?'큰 사진이 지금 열리지 않아 작은 사진을 보여 드립니다.':'큰 사진을 불러오지 못했습니다.'} ${a.원본?밖(a.원본,'원본 페이지에서 보기'):''}</p>`)};
   let 우=a.우리;앞.onerror=()=>{if(우){우='';앞.src=a.작은}else if(L[n]==내)앞.remove()};
   const 받기=()=>{const m=document.createElement('p');m.className='pv-m';m.setAttribute('role','status');m.textContent='큰 사진을 받고 있습니다';if(칸.contains(document.activeElement))q('#pvt').focus({preventScroll:true});칸.querySelector('.pv-m')?.remove();칸.append(m);const b=new Image(a.w,a.h);b.alt=앞.alt;b.onload=()=>{if(L[n]!=내||!g.open)return;칸.replaceChildren(b)};b.onerror=()=>{if(L[n]==내)안됨()};b.src=a.큰;g.멈춤=()=>{b.onload=b.onerror=null;if(!b.complete)b.src=''}};
-  g.멈춤?.();g.멈춤=null;if(큼(a)){const b=document.createElement('button');b.type='button';b.className='b pv-m';b.textContent='원본 크기로 보기'+(a.kb?` · ${a.kb<1024?a.kb+'KB':(a.kb/1024).toFixed(1)+'MB'}`:'');b.onclick=받기;칸.append(b)}else 받기()}
+  g.멈춤?.();g.멈춤=null;if(!a.큰)return;if(큼(a)){const b=document.createElement('button');b.type='button';b.className='b pv-m';b.textContent='원본 크기로 보기'+(a.kb?` · ${a.kb<1024?a.kb+'KB':(a.kb/1024).toFixed(1)+'MB'}`:'');b.onclick=받기;칸.append(b)}else 받기()}
  q('.pv-x').onclick=()=>g.close();const [앞단추,뒤단추]=g.querySelectorAll('.pv-b button');if(앞단추){앞단추.onclick=()=>넘김(-1);뒤단추.onclick=()=>넘김(1)}
  g.onkeydown=e=>{if(L.length>1&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){e.preventDefault();넘김(e.key=='ArrowLeft'?-1:1)}};
  let x0=null,y0;칸.ontouchstart=e=>{x0=e.touches.length==1?e.touches[0].clientX:null;y0=e.touches[0].clientY};칸.ontouchend=e=>{if(x0==null||L.length<2||window.visualViewport?.scale>1.05)return;const d=e.changedTouches[0].clientX-x0,h=e.changedTouches[0].clientY-y0;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(h)*1.5)넘김(d>0?-1:1)};

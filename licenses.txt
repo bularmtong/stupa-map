@@ -10,6 +10,8 @@ Photographs © bularmtong. All rights reserved. Not covered by the open licenses
 일부는 크기만 줄여 이 사이트에 담았고(app/pic), 나머지와 큰 사진은 원본 서버에서 바로 불러옵니다. 찍은 이, 이용 조건, 원본 페이지는 사진마다 화면에 적혀 있습니다.
 국가유산청 www.khs.go.kr: 공공누리 제1유형, 제2유형(상업 이용 안 됨)
 위키미디어 공용 commons.wikimedia.org: 사진마다 적힌 크리에이티브 커먼즈 조건, 공공누리 제1유형, 저작권이 끝난 사진
+국립문화유산연구원 portal.nrich.go.kr: 공공누리 제1유형
+한국학중앙연구원 encykorea.aks.ac.kr: 공공누리 제1유형
 
 배경 소리 / Background sound
 "nature ambience, Cyprus, Troodos mountains, Mount Olympus" by gladkiy
