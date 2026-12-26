@@ -1,7 +1,7 @@
 // 답사 전에 유적을 담아 둔 사람에게만 붙는다(화면/담기.js). 하는 일은 넷뿐이다.
 // 1. 쪽을 열 때 언제나 웹에 먼저 묻는다. 연결되지 않거나 10초 안에 답이 없을 때만 담아 둔 유적 화면(saved.html)을 대신 연다. 지도 화면은 담아 두지 않으므로 옛 지도가 남을 수 없다
 // 2. saved.html 이 쓰는 파일(지문이 붙은 주소)을 준다   3. 담아 둔 유적의 사진을 준다   4. 우리 프로그램과 꾸밈 파일이 새 판인지 묻는다. 그 밖의 요청은 건드리지 않는다
-const 껍질 = [["saved.html","4db776275b2fccae"],["app/maplibre.js","e9981d3455ab05bc"],["app/names.woff2","942251f3be8e2c1b"],["app/visit.woff2","d68e6716ebfae768"]], 판 = 'cb246c093b225e8b';
+const 껍질 = [["saved.html","cdb4c868e5386635"],["app/maplibre.js","e9981d3455ab05bc"],["app/names.woff2","cafeb928f567f48b"],["app/visit.woff2","d68e6716ebfae768"]], 판 = 'c35e66df03373ca7';
 const 뿌리 = new URL('./', self.location).href, 앞 = 'stupa-shell-', 칸 = 앞 + 판, 담은칸 = 'stupa-saved', 주소 = ([p, h]) => `${뿌리}${p}?v=${h}`, 첫쪽 = 주소(껍질[0]), 껍질주소 = new Set(껍질.map(주소));
 const 지문 = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
 // 파일마다 지문이 맞을 때만 받는다. 새 판이 웹에 퍼지는 동안 앞뒤 판이 섞이면 그만두고, 옛것을 그대로 두었다가 다음에 다시 한다

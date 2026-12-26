@@ -144,3 +144,5 @@ html:root:lang(ja) #more :is(p,li,li a),html:root:lang(en) #more :is(p,li,li a),
 @media(max-width:380px){:root:root .crit li,:root:root #dlg .crit li+li{font-size:13px;line-height:1.4;margin:0 0 4px}:root:root #dlg:has(.crit) h2{margin-bottom:var(--s1)}:root:root #dlg:has(.crit) .fine{font-size:13px;line-height:1.4}:root:root #dlg .crit.two{margin-top:8px!important;padding-top:8px!important}:root:root #dlg:has(.crit) h3{margin-top:8px;padding-top:8px}:root:root dialog:has(.crit){padding-top:12px;padding-bottom:12px}}
 /* 화면 밖 목록 줄의 어림 높이: 위 규칙의 실제 줄 높이와 같아야 돌아왔을 때 목록 자리가 어긋나지 않는다 */
 :root:root #list li{contain-intrinsic-size:auto 57.6px}html:root:root:lang(ja) #list li{contain-intrinsic-size:auto 66.4px}html:root:root:lang(en) #list li{contain-intrinsic-size:auto 63.8px}
+/* 좁은 PC 창의 영어판: 긴 표시 이름이 접는 단추를 덮지 않게 */
+@media(min-width:821px) and (max-width:900px){:root:root #leg:not(.shut) #lb{position:relative;z-index:1;background:var(--card)}:root:root #leg:not(.shut) #lg{min-width:0;flex-wrap:wrap}}

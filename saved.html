@@ -33,7 +33,7 @@ html:lang(en) .mk{width:max-content;max-width:116px;font-size:13px;text-wrap:bal
 <script>
 (async()=>{'use strict';
 // 통신이 없을 때 sw.js 가 여는 화면. 이 휴대폰의 저장 칸(stupa-saved)만 읽는다. 방문자의 위치는 읽지 않는다
-const 뿌리=navigator.serviceWorker?.controller?new URL('./',navigator.serviceWorker.controller.scriptURL).href:new URL('./',location.href).href,앞=뿌리+'__saved/',파일={"app/maplibre.js":"e9981d3455ab05bc","app/names.woff2":"942251f3be8e2c1b","app/visit.woff2":"d68e6716ebfae768"},$=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const 뿌리=navigator.serviceWorker?.controller?new URL('./',navigator.serviceWorker.controller.scriptURL).href:new URL('./',location.href).href,앞=뿌리+'__saved/',파일={"app/maplibre.js":"e9981d3455ab05bc","app/names.woff2":"cafeb928f567f48b","app/visit.woff2":"d68e6716ebfae768"},$=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const 말표={
 ko:{제목:'담아 둔 유적',열기:'지도 열기',지도:'index.html#map',끊김:'인터넷에 연결되어 있지 않아 담아 둔 유적만 보입니다.',느림:'연결이 느려 담아 둔 유적을 먼저 보입니다.',다시:'다시 연결되었습니다. 「지도 열기」를 누르면 전체 지도를 볼 수 있습니다.',없음:'이 휴대폰에 담아 둔 유적이 없습니다. 인터넷이 연결된 곳에서 유적을 열고 「담아 두기」를 눌러 주세요.',모두:'← 담아 둔 유적 모두',
  두손:'두 손가락으로 지도를 움직여 주세요',크게:'크게',작게:'작게',둘레:'둘레 지도',못그림:'이 휴대폰에서는 둘레 지도를 그리지 못했습니다. 아래 방향과 거리를 봐 주세요.',사진크게:'사진 {수} 크게 보기',닫기:'닫기',가기전:'가기 전에',없는까닭:'지도에 없는 이유',찾아가기:'찾아가기',지금곳:'지금 있는 곳',주소:'주소',좌표:'좌표',위치:'위치',물속:'댐 물속에 잠겨 직접 가 볼 수 없습니다.',등고선:'등고선이 없는 지도라 산길에서는 등산 앱을 함께 써 주세요.',
