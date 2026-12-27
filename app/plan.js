@@ -6,7 +6,7 @@ const 네모=q=>{const e=typeof q=='string'?$(q):q;if(!e||e.checkVisibility?.({v
 // ── 휴대폰 뒤로 가기 ── 카드의 높이(1 작게, 2 절반, 3 전체)와 그 위에 덮은 것(찾기 결과, 겹친 표시 목록)의 수만큼 이 쪽의 기록을 쌓는다. 뒤로 가기를 누르면 하나씩 풀리고, 다 풀린 다음에야 지도를 떠난다.
 // 답사 창과 방명록 창은 저마다 기록을 하나씩 더 쌓는다({답사},{방명록}). 그 창이 열려 있는 동안에는 건드리지 않고 닫힌 다음에 맞춘다
 let 층=0,덮=null; // 덮={닫기}
-const 깊이=()=>폰()?(카.hidden?0:층)+(덮?1:0):0;
+const 깊이=()=>폰()?(카.hidden||document.body.classList.contains('listing')?0:층)+(덮?1:0):0; // 목록이 지도를 덮은 동안 그 뒤에 남은 카드는 보이지 않으므로 세지 않는다. 지도로 돌아오면 다시 쌓는다
 let 상태=history.state,주소=location.href,가는중=0,손댐=!!navigator.userActivation?.hasBeenActive;
 const 원래쌓기=history.pushState.bind(history),원래바꾸기=history.replaceState.bind(history),남의창=s=>!!(s&&(s.답사||s.방명록));
 history.pushState=(s,...a)=>{원래쌓기(s,...a);상태=s;주소=location.href};history.replaceState=(s,...a)=>{원래바꾸기(s,...a);상태=s;주소=location.href};
@@ -22,6 +22,7 @@ addEventListener('popstate',e=>{const 앞=상태;상태=e.state;if(남의창(앞
  if(!깊이()){if(n&&by[상태.곳]){다음층=Math.min(3,n);show(상태.곳,false)}return} // 앞으로 가기
  if(덮&&깊이()>n)덮.닫기();if(!카.hidden&&층!=n&&!덮){if(n)높이로(Math.min(3,n));else $('#x').click()}});
 let 다음층=0;const 덮기=닫기=>{덮={닫기:()=>{덮=null;닫기();기록맞춤()}};기록맞춤();return 덮};
+new MutationObserver(()=>기록맞춤()).observe(document.body,{attributes:true,attributeFilter:['class']});
 setTimeout(()=>{if(!깊이()&&상태?.층)기록맞춤()},1000); // 새로고침으로 카드가 닫혔으면 남은 기록을 치운다
 
 // ════ 01_카드높이와뒤로 ════

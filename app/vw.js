@@ -18,13 +18,14 @@ const 왼위=$('#map .maplibregl-ctrl-top-left'),들이기=()=>{if(왼위)for(co
  const b=틀.querySelector(':scope>#vs-bar');if(b){묶음.append(b);b.querySelectorAll('button:not(#ctb,#hgb)').forEach((x,n)=>{if(n&&!x.querySelector('.vwl'))x.append(만('span','',['',말('순위','Ranking','ランキング'),말('순례록','Log','巡礼記録')][n],'vwl'))})}};
 들이기();new MutationObserver(들이기).observe(틀,{childList:true});if(왼위)new MutationObserver(들이기).observe(왼위,{childList:true});
 const 출처=$('#map .maplibregl-ctrl-bottom-right');
-function 자리(){const W=틀.getBoundingClientRect();if(!W.width)return;const 출=네(출처),출위=출?출.top:W.bottom-(폰()?50:45);
+let 곁폭=0;function 자리(){const W=틀.getBoundingClientRect();if(!W.width)return;const 출=네(출처),출위=출?출.top:W.bottom-(폰()?50:45);
  if(!폰()){const 온=$('#vs-only');if(온)온.style.top=온.style.visibility='';묶음.className='';const 밑=Math.max(71,Math.round(W.bottom-출위+5));값놓기(틀,'--vb',밑+'px');let 올=밑;const 나=묶음.getBoundingClientRect();for(const q of['#leg','#gd1','#bg1']){const r=네(q);if(r&&r.right+8>나.left)올=Math.max(올,Math.round(W.bottom-r.top+8))}
   값놓기(틀,'--vr',올+'px');값놓기(틀,'--cm',Math.max(220,Math.round(W.height-올-묶음.offsetHeight-43-10))+'px');const m=묶음.getBoundingClientRect();묶음.style.visibility=$('#flt')?.open&&['#flt>.f','#chips'].some(q=>{const r=네(q);return r&&r.right+4>m.left&&r.bottom+4>m.top})?'hidden':''}
  else{묶음.style.visibility="";const 카b=카.hidden||!카.offsetHeight?null:{top:W.top+카.offsetTop},바닥=카b?Math.min(카b.top,출위):출위,높=도구줄.children.length?[...도구줄.querySelectorAll('button,summary')].filter(e=>!e.closest('#lang div')).length*44+2:0,온=$('#vs-only'),온있=온&&!온.hidden;if(온있){const 곁줄=네('#nearhint');온.style.top=곁줄?Math.round(곁줄.bottom-W.top+8)+'px':'';온.style.visibility=카b&&바닥-온.getBoundingClientRect().bottom<66?'hidden':''}
-  const 위=Math.max(W.top,...['#mq .mr','#mq .mc','#leg','#find','.vwd:not([hidden])','#nearhint'].map(q=>네(q)?.bottom||0),온있&&온.style.visibility!='hidden'?온.getBoundingClientRect().bottom:0);
-  값놓기(틀,'--vr',Math.round(W.bottom-바닥+8)+'px');const 방=바닥-위-8;묶음.className=((카b||네('#thb'))&&방<높+70?'few':방<높+70?'row':'')+(바닥-W.top<120?' none':'')}
- for(const e of document.querySelectorAll('.vwd'))설명자리(e);글자리()}
+  const 설들=[...document.querySelectorAll('.vwd:not([hidden])')];곁폭=0;틀.classList.remove('vwlow');설들.forEach(설명자리);const 빼고=Math.max(W.top,...['#mq .mr','#mq .mc','#leg','#find','#nearhint'].map(q=>네(q)?.bottom||0),온있&&온.style.visibility!='hidden'?온.getBoundingClientRect().bottom:0);
+  값놓기(틀,'--vr',Math.round(W.bottom-바닥+8)+'px');const 위=Math.max(빼고,...설들.map(e=>네(e)?.bottom||0)),방=바닥-위-8,설=!카b&&설들.length>0&&방<높+70,빈=바닥-빼고-8;묶음.className=(카b&&방<높+70?'few':설?(빈>=높+70?'':빈>=240?'row':'few'):방<높+70?'row':'')+(바닥-W.top<120?' none':'');
+  if(설){const t=네(도구줄),눕=묶음.classList.contains('row'),b=네(눕?도구줄:'#vs-bar');if(t&&!눕)곁폭=Math.floor(t.left-W.left-20);if(W.height<600||눕||!t){틀.classList.add('vwlow');값놓기(틀,'--vd',Math.floor((b?b.top:바닥)-Math.max(빼고,W.top+12)-16)+'px')}}}
+ for(const e of document.querySelectorAll('.vwd'))설명자리(e);글자리();const 더=테설?.querySelector('.ko-m'),글=테설?.querySelector('p');if(폰()&&더&&카.hidden&&글.clientHeight)더.hidden=!(테설.classList.contains('ko-o')||글.scrollHeight>글.clientHeight+1)}
 // 휴대폰 위쪽의 안내 글(#msg)이 오른쪽 단추 묶음과 같은 높이에 오면 단추 왼쪽까지만 쓴다(화면이 낮은 휴대폰에서 위성을 켤 때)
 function 글자리(){const 글=$('#msg');if(!글)return;const s=글.style;s.left=s.right=s.width=s.maxWidth=s.transform='';if(!폰())return;const a=네(글),b=네(도구줄);if(!a||!b||a.bottom+8<=b.top||a.top>=b.bottom||a.right+8<=b.left)return;const W=틀.getBoundingClientRect(),폭=b.left-8-W.left-12;if(폭<180)return;s.left='12px';s.right='auto';s.width=s.maxWidth=Math.floor(폭)+'px';s.transform='none'}
 {const 글=$('#msg');글&&new MutationObserver(글자리).observe(글,{attributes:true,attributeFilter:['hidden'],childList:true})}
@@ -72,7 +73,7 @@ if($('#ff')&&$('#fo')){첫설=만('section','vwf','','vwd');첫설.hidden=true;�
 const 테설=$('#thb');테설?.classList.add('vwd');
 // 테마와 첫걸음의 설명은 같은 자리, 같은 모양이다: 필터 바로 밑(휴대폰은 위쪽 줄 바로 밑). 좁으면 짧게 보인다
 function 설명자리(e){if(!e||e.hidden)return;const p=e.querySelector('p');if(e==테설&&p&&!p.firstElementChild){const t=p.textContent,m=t.match(/^.+?[.。](?=\s|$|[^\d\s])/)?.[0];if(m&&m.length<t.length-2){p.textContent='';p.append(만('span','','','가'),만('span','','','짧'));p.firstChild.textContent=t;p.lastChild.textContent=m}}
- const W=틀.getBoundingClientRect();let 왼,위,폭;if(폰()){왼=12;폭=W.width-24;위=Math.max(12,...['#leg','#find','#mq .mr','#mq .mc','#nearhint','#vs-only'].map(네).filter(Boolean).map(b=>b.bottom-W.top+8))}
+ const W=틀.getBoundingClientRect();let 왼,위,폭;if(폰()){왼=12;폭=곁폭||W.width-24;위=Math.max(12,...['#leg','#find','#mq .mr','#mq .mc','#nearhint','#vs-only'].map(네).filter(Boolean).map(b=>b.bottom-W.top+8))}
  else{왼=41;위=parseFloat(틀.style.getPropertyValue('--ft'))||90;폭=Math.min(434,(카.hidden?W.width-41:카.offsetLeft-14)-왼);if(!필.classList.contains('mini')&&필.offsetWidth>200)폭=Math.min(폭,필.offsetWidth);const 온=네('#vs-only');if(온)위=Math.max(위,온.bottom-W.top+8)}
  e.classList.toggle('sm',!폰()&&폭<250);const c=`left: ${Math.round(왼)}px; top: ${Math.round(위)}px; width: ${Math.round(폭)}px;`;if(e.style.cssText!=c)e.style.cssText=c;
  e.classList.remove('no');if(!폰()){const 밑=Math.min(...['#vwr','#lw'].map(네).filter(b=>b&&b.left<W.left+왼+폭&&b.right>W.left+왼).map(b=>b.top),W.bottom);if(폭<140||e.getBoundingClientRect().bottom>밑-6)e.classList.add('no')}}

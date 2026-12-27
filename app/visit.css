@@ -43,7 +43,7 @@ dialog.vs .vs-ask{border:1px solid #8b8980;padding:var(--s2);flex:1 0 100%;backg
 /* 카드 */
 #vs-card{margin-top:18px;padding-top:18px;border-top:1px solid var(--ink)}.vs-go{width:100%;justify-content:center;min-height:52px;font-size:17px}.vs-been{display:flex;gap:16px;align-items:center;margin:2px 0 14px}.vs-been p{margin:0;display:grid}.vs-been b{font-weight:400;font-family:var(--vm);font-size:20px}.vs-been span:not(.vs-stamp){font-size:15px;color:var(--sub)}#vs-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:18px}#vs-card h3 small{font-family:var(--go);letter-spacing:0}
 /* 고른 항목(접근성, 분위기 등): 메인 후기보다 작고 조금 흐리게, 사진과 글 뒤 맨 끝에(12-27). 작은 설명보다 한 단계 작은 유일한 자리 */
-:root:root:root :is(#vs-card,dialog.vs) .vs-pk{margin:4px 0 0;font-size:calc(var(--f4) - 1px);line-height:1.5;font-weight:400;color:#696861}.vs-pk span{white-space:nowrap}.vs-pk b{font-weight:500;margin-right:8px}:root:root:root #vs-card .vs-cl>.vs-pk{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+:root:root:root :is(#vs-card,dialog.vs) .vs-pk{margin:4px 0 0;font-size:calc(var(--f4) - 1px);line-height:1.5;font-weight:400;color:#696861}.vs-pk{clip-path:inset(0 0 -4px 0);word-spacing:.5em}.vs-pk>*{word-spacing:0}.vs-pk span{white-space:nowrap}.vs-pd::before{content:'·';display:inline-block;width:.8em;margin-left:-.8em;text-align:center}.vs-pk b{font-weight:500;margin-right:8px}:root:root:root #vs-card .vs-cl>.vs-pk{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
 dialog.vs #vs-min.no{color:var(--red)}
 .vs-list .vs-r+.vs-r{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 /* 기록 한 장 */
