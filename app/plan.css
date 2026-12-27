@@ -13,7 +13,7 @@
 :root:root #card h2{touch-action:none}
 /* 작게: 이름, 한 줄, 단추만 */
 :root:root:root #card[data-h="1"]{overflow:hidden;padding-bottom:0}
-:root:root:root #card[data-h="1"]>*:not(#sh,h2,#one,.btns){display:none}
+:root:root:root #card[data-h="1"]>*:not(#sh,#x,h2,#one,.btns){display:none}
 :root:root:root #card[data-h="1"] h2{margin-right:44px;font-size:20px;line-height:28px;gap:8px}
 :root:root:root #card[data-h="1"] h2>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}:root:root:root #card[data-h="1"] h2 .ko{display:none}
 :root:root:root #card[data-h="1"] h2 .ic{width:22px;height:22px;flex:none}

@@ -15,7 +15,7 @@ window.vw알림=(t,쉼=2200)=>{clearTimeout(알림표);알림.textContent="";req
 // ── 6·12 지도 오른쪽 아래 묶음 ── 위 줄=지도 도구(확대·축소·현재 위치·위성·소리·언어), 아래 줄=머문 자리·순위·순례록. 두 줄의 폭이 같다
 const 묶음=만('div','vwr'),도구줄=만('div','vwt');도구줄.setAttribute('role','group');도구줄.setAttribute('aria-label',말('지도 도구','Map tools','地図の操作'));묶음.append(도구줄);카.before(묶음);
 const 왼위=$('#map .maplibregl-ctrl-top-left'),들이기=()=>{if(왼위)for(const e of[...왼위.children])도구줄.append(e);for(const q of['#bgm','#lang']){const e=$(q);if(e&&e.parentNode!=도구줄&&!(q=='#bgm'&&e.dataset.at=='scene')){도구줄.append(e);if(q=='#bgm')e.dataset.at='map'}}
- const b=틀.querySelector(':scope>#vs-bar');if(b){묶음.append(b);b.querySelectorAll('button').forEach((x,n)=>{if(n&&!x.querySelector('.vwl'))x.append(만('span','',['',말('순위','Ranking','ランキング'),말('순례록','Log','巡礼記録')][n],'vwl'))})}};
+ const b=틀.querySelector(':scope>#vs-bar');if(b){묶음.append(b);b.querySelectorAll('button:not(#ctb,#hgb)').forEach((x,n)=>{if(n&&!x.querySelector('.vwl'))x.append(만('span','',['',말('순위','Ranking','ランキング'),말('순례록','Log','巡礼記録')][n],'vwl'))})}};
 들이기();new MutationObserver(들이기).observe(틀,{childList:true});if(왼위)new MutationObserver(들이기).observe(왼위,{childList:true});
 const 출처=$('#map .maplibregl-ctrl-bottom-right');
 function 자리(){const W=틀.getBoundingClientRect();if(!W.width)return;const 출=네(출처),출위=출?출.top:W.bottom-(폰()?50:45);
@@ -82,7 +82,7 @@ new MutationObserver(지움표).observe(틀,{childList:true,subtree:true,attribu
 
 // ── 12 머문 자리·순위·순례록 창의 바탕 ── 창 머리의 이름으로 알아보고 표만 단다. 모양은 돌결.css, 속 내용은 건드리지 않는다
 let 머리그림=null;const 창봄=new MutationObserver(m=>{for(const x of m)창표(x.target.closest('dialog.vs'))});
-function 창표(d){if(!d)return;const h=d.querySelector('#vs-t')?.textContent,b=$('#vs-bar'),B=b&&[...b.children],n=h&&B?[B[0].textContent,B[1].title,B[2].title].indexOf(h):-1,k=['stay','rank','log'][n]||'';if(d.dataset.vw!=k)k?d.dataset.vw=k:delete d.dataset.vw;d.classList.toggle('dol',!!k);if(k&&!d.querySelector(':scope>.ph')){머리그림??=띠('안내');d.prepend(머리그림)}}
+function 창표(d){if(!d)return;const h=d.querySelector('#vs-t')?.textContent,b=$('#vs-bar'),B=b&&[...b.children].filter(e=>!e.matches('#ctb,#hgb')),n=h&&B?[B[0].textContent,B[1].title,B[2].title].indexOf(h):-1,k=['stay','rank','log'][n]||(h&&h==$('#hg-h')?.textContent?'note':'');if(d.dataset.vw!=k)k?d.dataset.vw=k:delete d.dataset.vw;d.classList.toggle('dol',!!k);if(k&&!d.querySelector(':scope>.ph')){머리그림??=띠('빈들');d.prepend(머리그림)}}
 new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.matches?.('dialog.vs')){창봄.observe(n,{childList:true});창표(n)}}).observe(document.body,{childList:true});
 자리();requestAnimationFrame(자리);document.fonts?.ready.then(자리);if(map)map.once('load',자리);
 })();

@@ -3,7 +3,7 @@
 {
 const F=window.필터통,B=F.querySelector('.fb'),Q=$('#flt'),작=document.createElement('button');작.type='button';작.id='fmini';작.hidden=true;작.innerHTML=`<span>${{en:'Filters',ja:'フィルター'}[document.documentElement.lang]||'필터'}</span><i></i>`;F.append(작);
 작.onclick=()=>{$('#x')?.click();B.querySelector('button,input')?.focus({preventScroll:true})};
-const 셈=()=>{const n=고름칸.reduce((n,i)=>n+(고른(i)?.length||0),0)+($('#fv')?.checked?1:0);작.lastChild.textContent=n||''};
+const 셈=()=>{const n=고름칸.reduce((n,i)=>n+(고른(i)?.length||0),0)+($('#fv')?.checked?1:0)+($('#ds')?.checked?1:0);작.lastChild.textContent=n||''};
 function 자리(){if(innerWidth<=820)return;const W=$('#wrap'),줄=W.querySelector('.maplibregl-ctrl-top-left .maplibregl-ctrl-group'),카=$('#card'),w=W.getBoundingClientRect(),z=줄?.getBoundingClientRect(),왼=z?.width?z.right-w.left+14:41,위=z?.width?z.top-w.top:42,폭=(카.hidden?W.clientWidth-41:카.offsetLeft-14)-왼;
  F.style.left=왼+'px';F.style.top=위+'px';for(const k of['w0','w1','w2','w3','mini']){F.className=k;작.hidden=k!='mini';if(F.offsetWidth<=폭)break;if(k=='mini')F.className='mini off'}
  F.style.setProperty('--pn',(Q.open?Q.querySelector('.f').offsetHeight-1:0)+'px');

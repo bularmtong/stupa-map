@@ -10,13 +10,13 @@ const 내리기=a=>{const s=box();if(!a){s.scrollTop=0;return}const n=shown.find
 let 예약=null; // 휴대폰에서 접혀 있던 목록은 펼칠 때 자리를 맞춘다
 $('#t2').addEventListener('click',()=>{if(예약){const a=예약;예약=null;내리기(a);requestAnimationFrame(()=>requestAnimationFrame(()=>내리기(a)))}});
 const 적기=()=>{if(document.documentElement.classList.contains('s'))return;재기();const c=$('#card'),m=map?.getCenter(),거={};for(const i of 고름칸){const a=고른(i);if(a)거[i]=a}
- const o={거,q:$('#q').value,v:+!!$('#fv')?.checked,o:+$('#flt').open,g:+$('#leg').classList.contains('shut'),l:+document.body.classList.contains('listing'),s:$('#nearbar')?.hidden===false?null:예약||내린,m:m&&!window.내위치씀&&[+m.lng.toFixed(6),+m.lat.toFixed(6),+map.getZoom().toFixed(4)]};
+ const o={거,q:$('#q').value,v:+!!$('#fv')?.checked,w:+!!$('#ds')?.checked,o:+$('#flt').open,g:+$('#leg').classList.contains('shut'),l:+document.body.classList.contains('listing'),s:$('#nearbar')?.hidden===false?null:예약||내린,m:m&&!window.내위치씀&&[+m.lng.toFixed(6),+m.lat.toFixed(6),+map.getZoom().toFixed(4)]};
  if(cur&&!c.hidden)Object.assign(o,{c:cur,d:+($('#more')?!$('#more').hidden:0),y:Math.round(c.scrollTop),p:[...c.querySelectorAll('.fold[aria-expanded=true]')].map(b=>b.getAttribute('aria-controls'))});
  try{sessionStorage.setItem(열쇠,JSON.stringify({...읽(),[권]:o,권}))}catch{}};
 addEventListener('pagehide',적기);document.addEventListener('visibilitychange',()=>document.hidden&&적기());
 document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))적기()},true);
 const 되살리기=(z,그곳)=>{for(const i of 고름칸){const s=$('#'+i);for(const o of s.options)o.selected=!!o.value&&!!z.거[i]?.includes(o.value)}
- $('#q').value=z.q;if($('#fv'))$('#fv').checked=!!z.v;$('#flt').open=!!z.o;draw();
+ $('#q').value=z.q;if($('#fv'))$('#fv').checked=!!z.v;if($('#ds'))$('#ds').checked=!!z.w;$('#flt').open=!!z.o;draw();
  const 카=그곳||z.c;if(카&&by[카]){show(카,!!그곳||!z.m,!그곳&&!!z.d);if(!그곳){const c=$('#card');for(const p of z.p||[])c.querySelector(`.fold[aria-controls="${p}"]`)?.click();c.scrollTop=z.y;사진자리(c,z.y)}}else{cur=null;$('#card').hidden=true;mark()}
  if(!그곳){접기(!!z.g);if(map&&z.m)map.jumpTo({center:[z.m[0],z.m[1]],zoom:z.m[2]});document.body.classList.toggle('listing',!!z.l);tabs()}
  if(좁()&&!document.body.classList.contains('listing'))예약=z.s;else{내리기(z.s);document.fonts?.ready.then(()=>{if(!만짐)내리기(z.s)})}

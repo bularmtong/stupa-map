@@ -31,7 +31,7 @@ function 맞추기(){if(!map)return;const a=shown.filter(r=>r.지도표시);if(!
   // 설명 상자가 지도를 많이 덮는 낮은 휴대폰: 유적이 밖으로 나가면 다 보일 때까지 조금씩 더 멀리서 본다
   const 밖=()=>a.some(r=>{const p=map.project([r.경도,r._y]);return p.x<0||p.x>W.width||p.y<띠b||p.y>W.height-밑+2});for(let z=map.getMinZoom();z>3.6&&밖();){z=Math.max(3.6,z-.15);map.setMinZoom(z);맞(띠b)}}}
 const 주소=k=>{try{history.replaceState(history.state,'',location.pathname+location.search+'#'+(k?'theme='+k:'map'))}catch{}for(const a of document.querySelectorAll('#lang a'))a.hash=k?'theme='+k:''};
-function 고르기(k,{주소바꿈=true}={}){const 앞=고른('ft')?.[0]||'',다른=고름칸.some(i=>i!='ft'&&고른(i))||!!$('#q').value.trim()||$('#fv')?.checked;for(const o of 칸.options)o.selected=!!k&&o.value==k;주소바꿈&&주소(k);
+function 고르기(k,{주소바꿈=true}={}){const 앞=고른('ft')?.[0]||'',다른=고름칸.some(i=>i!='ft'&&고른(i))||!!$('#q').value.trim()||$('#fv')?.checked||$('#ds')?.checked;for(const o of 칸.options)o.selected=!!k&&o.value==k;주소바꿈&&주소(k);
  if(k&&!$('#card').hidden)$('#x').click();if(k&&innerWidth<=820&&document.body.classList.contains('listing'))$('#t1').click();draw();
  if(k)requestAnimationFrame(맞추기);else if(앞)다른?fit():home()}
 칸.addEventListener('change',()=>{const k=고른('ft')?.[0];주소(k);draw();if(!k)고름칸.some(고른)?fit():home()}); // 고른 조건 줄에서 뺄 때
