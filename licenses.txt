@@ -143,6 +143,12 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 ------------------------------------------------------------
+한국의 사지 아카이브 사진 (카드의 절터 사진 일부)
+국가유산청·(재)불교문화유산연구소, 한국의 사지 아카이브 https://templesite.co.kr/
+공공누리 제4유형(출처 표시, 비상업적 이용, 변경 금지) https://www.kogl.or.kr/info/licenseType4.do
+사진 파일은 이 사이트에 담지 않고 아카이브 서버의 것을 그대로 불러옵니다.
+
+------------------------------------------------------------
 Pretendard
 
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),

@@ -19,7 +19,7 @@ const 시군=r=>r.시군구==r.시도+'시'?'시':' '+esc(r.시군구);
 const kname=r=>r.구분=='절터'?r.부름+(r.종류=='절터(탑 있음)'?' · '+M.탑있음:r.종류=='절터(탑 돌 남음)'?' · '+M.탑돌남음:''):r.종류=='탑재만 남음'?M.석탑+' · 탑 돌만 남음':(r.종류.includes('석탑')?'':M.석탑+' · ')+r.종류;
 const kinds=SUB?[['','전체'],...D.갈래.map(k=>['@'+k,k])]:[['','전체'],['탑','석탑 전체'],['t','석탑(탑 돌만 남은 곳 빼고)'],['석탑','석탑(보통 모양)'],['모전석탑','모전석탑(벽돌탑 모양)'],['전탑','전탑(벽돌탑)'],['청석탑','청석탑(검은 점판암)'],['특이한 형식','특이한 형식의 탑'],['탑재만 남음','탑 돌만 남은 곳'],['절터','폐사지(절터) 전체'],['절터(탑 있음)','폐사지(절터) · 탑 있음'],['절터(탑 돌 남음)','폐사지(절터) · 탑 돌 남음'],['옛 절터(현재 사찰)','옛 절터(현재 사찰)']];
 $('#ln').textContent=M.거르기부름;$('#lc').textContent=M.거르기상태;
-const 묶=s=>SUB?`<option value="">${M.전체}</option>`+s:`<option value="">${M.전체석탑}</option><optgroup label="${M.석탑빠짐}">${s}</optgroup>`;
+const 묶=s=>SUB?`<option value="">${M.전체}</option>`+s:`<option value="">${M.전체}</option><optgroup label="${M.석탑빠짐}">${s}</optgroup>`;
 $('#fn').innerHTML=묶(['사지','절터'].map(k=>`<option value="${k}">${M.부름[k].띠}</option>`).join(''));
 $('#fc').innerHTML=묶(`<option value="v">${M.볼것있음}</option>`+M.칸.map((k,i)=>i==4?'':`<option value="${i+1}">${k.이름}</option>`).join(''));
 // 설명 상자와 나눈 기준: 글은 모두 도구/웹재료/현장상태_문구.json 에서 온다
@@ -36,11 +36,12 @@ const tally=(a,k)=>{const o=new Map;for(const r of a)if(r[k])o.set(r[k],(o.get(r
 $('#fa').innerHTML=`<option value="">전국</option>`+[...tally(L,'시도')].sort((x,y)=>D.시도차례.indexOf(x[0])-D.시도차례.indexOf(y[0])).map(([k,n])=>`<option value="${k}">${k} (${n})</option>`).join('');
 
 $('#ti').textContent=$('#tt').textContent=D.제목;$('#su').textContent=D.설명;
-for(const r of L)r._t=[r._kt,r.이름,...r.다른이름,r.시도,r.시군구,r.주소,r.요약,...r.상세].join(' ').replace(/\s/g,'').toLowerCase();
+lt.글=()=>{for(const r of L)r._t=[r._kt,r.이름,...r.다른이름,r.시도,r.시군구,r.주소,r.요약,...r.상세].join(' ').replace(/\s/g,'').toLowerCase();
 // 옛 시도 이름으로 찾아도 나오게 한다. 합쳐진 곳은 「전남」이면 옛 전라남도, 「광주」면 옛 광주광역시만 나온다
 for(const r of L){const o={강원:'강원도',전북:'전라북도',제주:'제주도'}[r.시도]||(r.시군구=='군위군'?'경상북도경북':'');r._t+=' '+o;if(r.시도=='전남광주'){const[a,b]=/구$/.test(r.시군구)?['광주광역시','광주']:['전라남도','전남'];r._n=r._t+' 광주특별시';r._t=r._t.replace(/전남광주통합특별시/g,a).replace(/전남광주/g,b)+' '+a+b}}
+};lt.글();
 for(const r of L)r._nm=[r._ko,r.이름,...r.다른이름].join(' ').replace(/\s/g,'').toLowerCase();
-const 맞=(r,w)=>r._t.includes(w)||!!r._n&&/남광주|통합|광주특별/.test(w)&&r._n.includes(w);
+const 맞=(r,w)=>lt.찾기()||r._t.includes(w)||!!r._n&&/남광주|통합|광주특별/.test(w)&&r._n.includes(w);
 // 폐사지는 넓은 터라 점 하나로 딱 떨어지지 않는다. 40m 안에 그 절터의 탑이 있으면 탑 표시에 가리지 않게 가장 남쪽 탑의 발치에 그린다(지도 링크와 좌표 자료는 그대로)
 for(const r of L){r._y=r.위도;if(r.구분=='절터'&&r.지도표시)for(const i of r.연결){const t=by[i];if(t&&t.구분=='탑'&&t.지도표시&&t.위도<r._y&&Math.hypot((t.위도-r.위도)*111195,(t.경도-r.경도)*111195*Math.cos(r.위도*Math.PI/180))<=40)r._y=t.위도}}
 // 자료는 놓인 차례가 곧 목록 차례다. 표시 크기는 차례를 따라 끊김 없이 조금씩 작아진다
@@ -55,7 +56,7 @@ const more=n=>{if(drawn>=shown.length)return;$('#list').insertAdjacentHTML('befo
 const box=()=>innerWidth<=820?$('#side'):$('#list');
 $('#list').onscroll=$('#side').onscroll=()=>{const l=box();if(l.scrollTop+l.clientHeight>l.scrollHeight-900)more(60)};
 function draw(keep){q=$('#q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!q.length)q=null;[fk,fe,fa,fn,fc]=['fk','fe','fa','fn','fc'].map(고른);
- const a=L.filter(hit),m=a.filter(r=>r.지도표시),top=box().scrollTop,was=drawn;shown=q?a.filter(r=>r.지도표시||별만(r)||q.every(w=>r._nm.includes(w))):a.filter(r=>r.지도표시||별만(r));
+ const a=L.filter(hit),m=a.filter(r=>r.지도표시),top=box().scrollTop,was=drawn;shown=q?a.filter(r=>r.지도표시||별만(r)||q.every(w=>r._nm.includes(w))):a.filter(r=>r.지도표시||별만(r));if(window.plArea)shown=shown.filter(plArea);
  const c={t:0,j:0,사지:0,절터:0};for(const r of shown)c[r.부름||cls(r)]++;$('#cnt').innerHTML=[c.t&&`석탑 ${c.t.toLocaleString()}기`,c.j&&`탑 돌만 남은 곳 ${c.j}`,c.사지+c.절터&&`${M.폐사지} ${(c.사지+c.절터).toLocaleString()}곳(${['사지','절터'].filter(k=>c[k]).map(k=>k+' '+c[k].toLocaleString()).join(', ')})`].filter(Boolean).map(곳수).join('')||'맞는 곳 없음';
  $('#list').innerHTML=shown.length?'':'<li class="none"><p>맞는 곳이 없습니다. 조건을 줄여 보세요.</p></li>';drawn=0;more(keep===true?Math.max(60,was):60);if(keep===true)box().scrollTop=top;else if(innerWidth>820)$('#list').scrollTop=0;
 
@@ -71,19 +72,19 @@ const alt=r=>!r.찾는말?'':`<div class="alt">${r.지도표시?`<span><b>위치
 const PO={흐림:"훼손을 막으려고 대략의 위치만 보입니다.",정확:'두 자료 이상이 서로 맞는 위치입니다.',추정:'한 자료에만 있거나 어림한 위치입니다. 현장에서 조금 다를 수 있습니다.',불명:'믿을 만한 좌표가 없습니다.'};
 let 온곳=null;
 function show(id,fly,full){const r=by[id];if(!r)return;const 새=cur!=id;if(새)온곳=document.activeElement;cur=id;const c=$('#card');document.body.classList.remove('listing');tabs();if(innerWidth<1560)접기(true);
- c.innerHTML=`<button id="x" aria-label="닫기">×</button><p class="co">${좌표(r)}</p><h2>${ico(cls(r),28)}<span>${esc(r.이름)}${KO(r)}</span></h2><p class="meta">${esc(kname(r))} · ${곳말(r)}${' · '+(r.시대상세=='알 수 없음'?'시대 미상':esc(r.시대상세))}${r.지정!='비지정'?' · '+esc(r.지정):''}</p><div id="pic" class="pic" hidden></div>
- ${r.칸?`<div class="now">${ico(cls(r),24)}<span><b>${상태글(r.칸)}</b><br>${esc(r.이유)}</span></div>`:''}${r.별책이유?`<p class="no"><b>별책에 둔 이유</b><br>${esc(r.별책이유)}</p>`:''}${r.알림?`<p class="no"><b>${r.지도표시?'가기 전에':'지도에 없는 이유'}</b><br>${esc(r.알림)}</p>`:''}${r.위치안내?`<p class="cau">${esc(r.위치안내)}</p>`:''}<p class="sum">${esc(r.요약)}</p>
+ c.innerHTML=`<button id="x" aria-label="닫기">×</button><p class="co">${곳말(r)}</p><h2>${ico(cls(r),28)}<span>${esc(r.이름)}${KO(r)}</span></h2><p class="meta">${esc(kname(r))}${' · '+(r.시대상세=='알 수 없음'?'시대 미상':esc(r.시대상세))}${r.지정!='비지정'?' · '+esc(r.지정):''}</p><div id="pic" class="pic" hidden></div>
+ ${r.칸?`<div class="now">${ico(cls(r),24)}<span><b>${상태글(r.칸)}</b><br>${esc(r.이유)}</span></div>`:''}${r.별책이유?`<p class="no"><b>별책에 둔 이유</b><br>${esc(r.별책이유)}</p>`:''}${r.알림?`<p class="no"><b>${r.지도표시?'가기 전에':'지도에 없는 이유'}</b><br>${esc(r.알림)}</p>`:''}${r.위치안내?`<p class="cau">${r.지도표시?esc(r.위치안내):"좌표가 없어 목록에만 실었습니다."}</p>`:''}<p class="sum">${esc(r.요약)}</p>
  <div class="btns"><button class="b p" id="dm" aria-expanded="false">상세보기</button>${maps(r)}</div>${alt(r)}${r.지도표시&&r._물?'<p class="cau">댐 물속에 잠겨 직접 가 볼 수 없습니다.</p>':''}
- <div id="more" hidden>${r.상세.length?`<h3>내력</h3>${r.상세.map(p=>`<p>${esc(p)}</p>`).join('')}`:''}${r.볼것?`<h3>가서 볼 것</h3><p>${esc(r.볼것)}</p>`:''}
- <h3>기본 정보</h3><dl><dt>지금 상태</dt><dd>${esc(r.현존상태)}</dd>${r.높이||r.층수?`<dt>크기</dt><dd>${esc([r.층수,r.높이&&'높이 '+r.높이].filter(Boolean).join(', '))}</dd>`:''}${rem(r)}${r.원래자리?`<dt>원래 자리</dt><dd>${esc(r.원래자리)}</dd>`:''}<dt>${r.원래자리?'지금 있는 곳':'주소'}</dt><dd>${esc(r.주소)}${KA(r)}</dd>${r.다른이름.length?`<dt>다른 이름</dt><dd>${esc(r.다른이름.join(', '))}</dd>`:''}<dt>위치</dt><dd>${PO[r.위치정확도]}</dd></dl>
+ <div id="more" hidden>${lt.늦(r,()=>r.상세.length?`<h3>내력</h3>${r.상세.map(p=>`<p>${esc(p)}</p>`).join('')}`:'')}${r.볼것?`<h3>가서 볼 것</h3><p>${esc(r.볼것)}</p>`:''}
+ <h3>기본 정보</h3><dl><dt>지금 상태</dt><dd>${esc(r.현존상태)}</dd>${r.높이||r.층수?`<dt>크기</dt><dd>${esc([r.층수,r.높이&&'높이 '+r.높이].filter(Boolean).join(', '))}</dd>`:''}${lt.늦(r,()=>rem(r))}${r.원래자리?`<dt>원래 자리</dt><dd>${esc(r.원래자리)}</dd>`:''}<dt>${r.원래자리?'지금 있는 곳':'주소'}</dt><dd>${esc(r.주소)}${KA(r)}</dd>${r.다른이름.length?`<dt>다른 이름</dt><dd>${esc(r.다른이름.join(', '))}</dd>`:''}<dt>위치</dt><dd>${PO[!r.지도표시&&r.위치정확도=="흐림"?"불명":r.위치정확도]}</dd></dl>
  ${r.연결.length?`<h3>이어진 곳</h3><ul>${r.연결.map(i=>by[i]?`<li><button class="lk" data-go="${i}">${esc(by[i].이름)}</button></li>`:`<li><a href="${encodeURI(D.다른쪽.파일)}#${i}">${esc(D.다른쪽이름[i])}</a> (${SUB?'본편':'별책'}에 있음)</li>`).join('')}</ul>`:''}
- <details class="srcx"><summary><b>자료 출처</b><span class="so">더보기</span><span class="sx">접기</span></summary><ul class="src">${r.출처.map(i=>D.출처표[i]).map(s=>`<li><a target="_blank" rel="noopener" href="${esc(s.주소)}">${esc(s.이름)}</a></li>`).join('')}</ul></details></div>`;
+ <details class="srcx"><summary><b>자료 출처</b><span class="so">더보기</span><span class="sx">접기</span></summary><ul class="src">${lt.늦(r,()=>r.출처.map(i=>D.출처표[i]).map(s=>`<li><a target="_blank" rel="noopener" href="${esc(s.주소)}">${esc(s.이름)}</a></li>`).join(''))}</ul></details></div>`;
  c.hidden=false;c.scrollTop=0;사진칸(r);c.classList.remove('full');if(새){c.classList.remove('new');void c.offsetWidth;c.classList.add('new');c.focus({preventScroll:true})}
  $('#x').onclick=()=>{c.hidden=true;cur=null;mark();const 갈=온곳&&온곳.isConnected&&온곳.offsetParent?온곳:$('#t2');if(갈.offsetParent)갈.focus({preventScroll:true})};
  $('#dm').onclick=e=>{const m=$('#more');m.hidden=!m.hidden;c.classList.toggle('full',!m.hidden);$('#dm').textContent=m.hidden?'상세보기':'접기';$('#dm').setAttribute('aria-expanded',!m.hidden);if(!m.hidden&&e?.isTrusted)requestAnimationFrame(()=>c.scrollTo({top:m.offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}))};
  c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go,true));
  if(full)$('#dm').click();
- if(fly&&map&&r.지도표시){const mob=innerWidth<=820;map.easeTo({center:[r.경도,r.위도],zoom:Math.max(map.getZoom(),14),offset:mob?[0,-innerHeight*.2]:[-200,0],duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:700})}
+ if(fly&&map&&r.지도표시){const mob=innerWidth<=820;map.easeTo({center:[r.경도,r.위도],zoom:Math.max(map.getZoom(),14),offset:mob?[0,-innerHeight*.235]:[-200,0],duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:700})}
  mark()}
 function rem(r){const x=r.남은것;if(!x)return'';const a=[...x.유산,...x.돌,...x.터];return(a.length?`<dt>남은 것</dt><dd>${esc(a.join(', '))}</dd>`:'')+(x.옮겨간곳.length?`<dt>옮겨 간 유물</dt><dd>${esc(x.옮겨간곳.join(', '))}에 있습니다.</dd>`:'')}
 const note=t=>{const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>m.hidden=true,7000)};
@@ -92,15 +93,15 @@ $('#t1').onclick=()=>{document.body.classList.remove('listing');tabs()};$('#t2')
 $('#list').onclick=e=>{const li=e.target.closest('li[data-id]');if(li)show(li.dataset.id,true)};
 ['fk','fe','fn','fc'].forEach(i=>$('#'+i).onchange=()=>{const 탑=k=>k&&!/^@|절터/.test(k);if((i=='fn'||i=='fc')&&고른(i))for(const o of $('#fk').options)if(탑(o.value))o.selected=false;if(i=='fk'&&고른('fk')?.some(탑))$('#fn').value=$('#fc').value='';draw()});$('#q').oninput=()=>{clearTimeout(draw.t);draw.t=setTimeout(draw,120)};
 $('#fa').onchange=()=>{draw();fit()};
-const fit=()=>{const a=shown.filter(r=>r.지도표시);if(!map||!a.length)return;if(!fa)return home();const x=a.map(r=>r.경도),y=a.map(r=>r.위도);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:innerWidth<=820?40:70,maxZoom:14,duration:0})};
+const fit=()=>{const a=shown.filter(r=>r.지도표시);if(!map||!a.length)return;if(!fa)return home();const x=a.map(r=>r.경도),y=a.map(r=>r.위도);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:window.vw여백?.()||(innerWidth<=820?40:70),maxZoom:14,duration:0})};
 $('#reset').onclick=()=>{$('#q').value='';['fk','fe','fa','fn','fc'].forEach(i=>$('#'+i).value='');draw();home()};
 $('#bn1').onclick=$('#bn2').onclick=()=>{$('#dlg').innerHTML=`<button class="dx" aria-label="닫기" onclick="this.closest('dialog').close()">×</button>${G.about.replaceAll('@ROOT@',BASE).replace('@CRIT@',()=>기준()).split('@BTN@')[0]}<div class="btns"><button type="button" class="b" id="bg2" aria-haspopup="dialog">남기는 말·건의하기</button><button class="b" id="again">메인 화면 가기</button><button class="b" onclick="this.closest('dialog').close()">닫기</button></div>${G.about.replaceAll('@ROOT@',BASE).split('@BTN@')[1]}`;$('#dlg').setAttribute('aria-labelledby','dh');$('#dlg').showModal();$('#dh').focus({preventScroll:true});$('#dlg').scrollTop=0};
-const home=()=>map&&map.fitBounds([[126.1,33.2],[129.6,38.35]],{padding:innerWidth<=820?{top:80,bottom:20,left:10,right:10}:{top:parseFloat($("#wrap").style.getPropertyValue("--ft")||93)-19,bottom:$('#leg').classList.contains('shut')?24:$('#leg').offsetHeight+42,right:24,left:24},duration:0});
+const home=()=>map&&map.fitBounds([[126.1,33.2],[129.6,38.35]],{padding:innerWidth<=820?{top:112,bottom:20,left:10,right:54}:{top:parseFloat($("#wrap").style.getPropertyValue("--ft")||93)-19,bottom:$('#leg').classList.contains('shut')?(innerWidth<1200?78:24):$('#leg').offsetHeight+42,right:24,left:24},duration:0})&&(window.vw집=map.getCenter().toArray().join());
 
 const BASE=new URL('..',location.href).href;
 // ── 새 화면의 결: 띠 사진, 시대 띠, 눈금, 종이 지도 ──
 // 띠 사진은 여덟 조각을 섞어 둔 것을 캔버스에 맞춰 그린다. 사진에서만 오른쪽 단추·끌기를 막는다
-const 조각차례=[5,2,7,0,4,6,1,3],띠이름=['머리','별책머리','안내','방명록','빈들'],받는중={};const 사진들=이름=>받는중[이름]??=new Promise((f,x)=>{const s=document.createElement('script');s.src=BASE+'app/photo-'+(띠이름.indexOf(이름)+1)+'.js';s.onload=()=>f(window.띠사진);s.onerror=x;document.head.append(s)});
+const 조각차례=[5,2,7,0,4,6,1,3],띠이름=['머리','별책머리','안내','방명록','빈들'],받는중={};const 사진들=이름=>받는중[이름]??=new Promise((f,x)=>{const s=document.createElement('script');s.src=lt.u(BASE+'app/photo-'+(띠이름.indexOf(이름)+1)+'.js');s.onload=()=>f(window.띠사진);s.onerror=x;document.head.append(s)});
 const 띠=이름=>{const c=document.createElement('canvas');c.className='ph';c.setAttribute('aria-hidden','true');for(const k of['contextmenu','dragstart'])c.addEventListener(k,e=>e.preventDefault());
  const 보이면=new Promise(f=>{const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}});o.observe(c)}); // 보일 때 그 한 장만 받는다
  보이면.then(()=>사진들(이름)).then(async p=>{const[src,w,h]=p[이름],i=new Image;i.src=src;await i.decode();c.width=w;c.height=h;const x=c.getContext('2d'),s=w/8;조각차례.forEach((k,n)=>x.drawImage(i,n*(s+8)+4,0,s,h,k*s,0,s,h));x.globalCompositeOperation='multiply';x.fillStyle='#fffdf6';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';
@@ -132,7 +133,7 @@ const 종이=s=>{const P={park:'#d9ddd0',landcover_wood:'#c9cfbe',landcover_gras
   else if(l.type=='line'&&/casing/.test(i))p['line-color']=/motorway|trunk|secondary|link/.test(i)?'#c3bcad':'#d1cec6';else if(l.type=='line'&&/motorway(?!_link)|motorway_link/.test(i))p['line-color']='#ece1c9';else if(l.type=='line'&&/trunk|secondary|(road|bridge|tunnel)_link/.test(i))p['line-color']='#f6f1e3';
   if(l.type=='symbol'&&JSON.stringify(l.layout?.['text-field']||'').includes('name')){l.layout['text-field']=LBL();p['text-halo-color']='rgba(243,242,237,.9)';if(/^label/.test(i))p['text-color']=/city|state|country/.test(i)?'#2b2a27':'#4a4944';if(/^water/.test(i))p['text-color']='#5b7079'}}
  return s};
-const 산그늘=()=>{const s=document.createElement('script');s.src=BASE+'app/hill.js';s.onload=()=>{map.addSource('san',{type:'image',url:산그늘그림[0],coordinates:산그늘그림[1]});const b=map.getStyle().layers.find(l=>/^(waterway|water$)/.test(l.id));map.addLayer({id:'san',type:'raster',source:'san',maxzoom:12,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],5,.62,8.5,.5,11,.18,12,0],'raster-fade-duration':500,'raster-resampling':'linear'}},b?.id)};document.head.append(s)};
+const 산그늘=()=>{const 놓=()=>{map.addSource('san',{type:'image',url:산그늘그림[0],coordinates:산그늘그림[1]});const b=map.getStyle().layers.find(l=>/^(waterway|water$)/.test(l.id));map.addLayer({id:'san',type:'raster',source:'san',maxzoom:12,paint:{'raster-opacity':['interpolate',['linear'],['zoom'],5,.62,8.5,.5,11,.18,12,0],'raster-fade-duration':500,'raster-resampling':'linear'}},b?.id)};lt.산때().then(o=>{if(o){window.산그늘그림=[lt.u(BASE+'app/hill.avif'),lt.산자리];return 놓()}const s=document.createElement('script');s.src=lt.u(BASE+'app/hill.js');s.onload=놓;document.head.append(s)})};
 
 // 고른 곳의 둥근 표시: 가까이에서는 탑은 발치, 터는 위쪽 끝이 실제 자리라 그림의 한가운데가 자리에서 비켜난다. 그만큼 원을 옮긴다. 지도는 붙는 자리(icon-anchor)를 확대 단계의 정수로만 따져서, 9.5로 적혀 있어도 실제로는 10부터 바뀐다
 const 먹가운데={};function 가운데(k,A){const q=(A==FAR?'f':'i')+k;if(먹가운데[q])return 먹가운데[q];const d=paint(k,A),w=d.width;let a=w,b=0,c=w,e=0;for(let y=0;y<w;y++)for(let x=0;x<w;x++)if(d.data[(y*w+x)*4+3]>127){a=Math.min(a,x);b=Math.max(b,x+1);c=Math.min(c,y);e=Math.max(e,y+1)}return 먹가운데[q]=[(a+b)/8-14,(c+e)/8-14]}
@@ -178,25 +179,25 @@ $('#chips').addEventListener('wheel',e=>{const c=e.currentTarget;if(c.scrollWidt
 const LBL=()=>LC=='en'?['coalesce',['get','name:en'],['get','name:latin'],['get','name']]:['coalesce',['get','name:ja'],['get','name:en'],['get','name:latin'],['get','name']];
 // ── 유적 사진: 카드에는 이 사이트에 담은 작은 사진(app/pic)을 먼저 쓰고, 없는 것만 원본 서버(국가유산청·위키미디어 공용)의 작은 그림을 받는다. 큰 그림은 누를 때 원본 서버에서 받고, 거절되면 작은 사진을 그대로 보여 준다 ──
 const KH='https://www.khs.go.kr/unisearch/images/',WT='https://thumb.wikimedia.org/wikipedia/commons/thumb/',WO='https://upload.wikimedia.org/wikipedia/commons/',WP='https://commons.wikimedia.org/wiki/File:';
-const 사진풀기=c=>{if(c[0]=='k'){const [,p,k,t,w,h,kb,y,d,s]=c,q=k.split('-'),n=p.lastIndexOf('/');return{w,h,kb,d,작은:KH+p.slice(0,n)+'/thumb'+p.slice(n),큰:KH+p,이:'국가유산청'+(s?` (${s})`:'')+(y?`, ${y}년`:''),조건:`공공누리 제${t}유형`+(t==2?' (상업 이용 안 됨)':''),조건주소:`https://www.kogl.or.kr/info/licenseType${t}.do`,원본:k&&`https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=${q[0]}&ccbaAsno=${q[1]}&ccbaCtcd=${q[2]}`,곳:'국가유산포털'}}
+const 사진풀기=c=>{if(c[0]=='s')return sj풀기(c);if(c[0]=='k'){const [,p,k,t,w,h,kb,y,d,s]=c,q=k.split('-'),n=p.lastIndexOf('/');return{w,h,kb,d,작은:KH+p.slice(0,n)+'/thumb'+p.slice(n),큰:KH+p,이:'국가유산청'+(s?` (${s})`:'')+(y?`, ${y}년`:''),조건:`공공누리 제${t}유형`+(t==2?' (상업 이용 안 됨)':''),조건주소:`https://www.kogl.or.kr/info/licenseType${t}.do`,원본:k&&`https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=${q[0]}&ccbaAsno=${q[1]}&ccbaCtcd=${q[2]}`,곳:'국가유산포털'}}
  if(c[0]=='u'){const [,n,a,t,큰,원,w,h,kb,d]=c;return{w,h,kb,d,작은:BASE+'app/pic/'+n+'.webp',큰,이:a,조건:`공공누리 제${t}유형`,조건주소:`https://www.kogl.or.kr/info/licenseType${t}.do`,원본:원,곳:원.includes('//portal.nrich')?'국립문화유산연구원 경주남산유적':원.includes('//encykorea')?'한국민족문화대백과사전':'국가유산포털'}} // 따로 찾은 사진: 위치를 흐린 곳은 원본 주소가 없어 우리 사진만 크게 보이고 연결 줄이 없다
  const [,p,a,l,u,w,h,b,d]=c,n=p.slice(5);return{w,h,kb:0,d,작은:WT+p+'/330px-'+n,큰:b?WT+p+'/960px-'+n:WO+p,이:a,조건:l,조건주소:u,원본:WP+n,곳:'위키미디어 공용'}};
 const 밖=(u,t,c='')=>`<a target="_blank" rel="noopener"${c} href="${esc(u)}">${t}</a>`;
 const 사진목=(B,i)=>(B.p[i]||[]).map((c,k)=>{const a=사진풀기(c),n=B.s?.[i]?.[k];if(n)a.우리=BASE+'app/pic/'+n+'.webp';return a});
-let 사진책;const 사진책받기=()=>사진책??=new Promise((g,b)=>{if(window.유적사진)return g(window.유적사진);const s=document.createElement('script');s.src=BASE+'app/pics-'+(SUB?2:1)+'.js';s.onload=()=>g(window.유적사진);s.onerror=()=>{s.remove();사진책=null;b()};document.body.append(s)});
+const 사진책받기=(r=by[cur])=>lt.칸(r).then(()=>window.유적사진);
 const 링크칸=(p,u,g,t='사진 보러 가기')=>{p.className='pic l';p.innerHTML=밖(u,t)+`<span>${esc(g)}</span>`;p.hidden=false};
 // 카드의 사진 칸은 안쪽 폭을 꽉 채운다. 자르지 않고 폭과 높이의 비율대로 한 줄에 놓는다(1~3장). 한 줄로 채우면 너무 높아지는 곳(세로 사진 한 장 따위)은 사진 옆에 요약 글을 놓는다
 const 사진높이=()=>innerWidth<=820?[84,132,132]:[120,250,184]; // 한 줄의 가장 낮은·높은 높이, 글을 옆에 둘 때의 높이
 const 사진고름=(L,폭)=>{const [낮,높]=사진높이(),비=a=>a.w/a.h,재=x=>(폭-6*(x.length-1))/x.reduce((s,a)=>s+비(a),0),맞=x=>재(x)>=낮&&재(x)<=높,N=L.slice(0,9);if(!L.length)return null;
- if(재([L[0]])>=낮&&재([L[0]])<=높*(innerWidth<=820?1:1.16))return[L[0]];let 답=null;const 봄=x=>{if(맞(x)&&(!답||재(x)>재(답)+8))답=x};
+ if(재([L[0]])>=낮&&재([L[0]])<=높*(innerWidth<=820?1:1.16))return[L[0]];if(L[0].sj&&재([L[0]])<낮)return[L[0]];let 답=null;const 봄=x=>{if(맞(x)&&(!답||재(x)>재(답)+8))답=x};
  for(let i=1;i<N.length;i++)봄([N[0],N[i]]);if(!답)for(let i=1;i<N.length;i++)for(let j=i+1;j<N.length;j++)봄([N[0],N[i],N[j]]);return 답};
 function 사진칸(r){const p=$('#pic');if(!p)return;const 글=$('#card .sum'),자리=글&&document.createComment('');글?.before(자리);const 상태=$('#card>.now'),상자리=상태&&document.createComment('');상태?.before(상자리);const 되돌림상태=()=>{상자리&&상자리.after(상태)},되돌=()=>{자리&&자리.after(글);되돌림상태()}; // 옆에 놓았던 글을 제자리로
- const 그림=B=>{if(cur!=r.id||!p.isConnected)return;const 모두=사진목(B,r.id),g=B.l[r.id];if(!모두.length)return g?링크칸(p,g[1],g[0]):0;
+ const 그림=B=>{if(cur!=r.id||!p.isConnected)return;const 모두=사진목(B,r.id),g=B.l[r.id];if(!모두.length){if(g)링크칸(p,g[1],g[0]);sj받기(r.id).then(L=>{if(L&&cur==r.id&&p.isConnected){B.p[r.id]=L;p.innerHTML='';p.className='pic';p.hidden=true;그림(B)}});return}
   const 이름=모두.length>1?` · ${모두.length}장`:'',그=new Map(); let 폭=0,쓸=모두;
   const 칸=a=>{let b=그.get(a);if(b)return b;b=document.createElement('button');b.type='button';b.className='ph1';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',`${r.이름} 사진 크게 보기`+(모두.length>1?`, ${모두.indexOf(a)+1}번째`:''));b.style.setProperty('--r',(a.w/a.h).toFixed(4));
-   const i=new Image(a.w,a.h);i.alt=r.이름;i.decoding='async';let 번=0;i.onload=()=>a.됨=1;i.onerror=()=>{if(!p.isConnected)return;if(a.우리&&i.dataset.우){delete i.dataset.우;i.src=a.작은;return}if(!번++){b.classList.add('w');setTimeout(()=>{if(p.isConnected){b.classList.remove('w');i.src=a.작은}},2500);return}a.됨=0;쓸=모두.filter(x=>그.has(x)&&x.됨!==0);놓기(true)}; // 서버가 거절하면 잠시 뒤 한 번만 다시 묻고, 그래도 안 되면 받은 사진으로만 채운다
-   if(a.우리)i.dataset.우=1;i.src=a.우리||a.작은;b.append(i);b.onclick=()=>크게(r,모두,b,모두.indexOf(a));그.set(a,b);return b};
-  const 놓기=다시=>{if(cur!=r.id||!p.isConnected)return;if(!쓸.length){되돌();관.disconnect();if(!모두[0].원본){p.hidden=true;return}return 링크칸(p,모두[0].원본,'사진을 불러오지 못했습니다','원본 페이지에서 보기')}
+   const i=new Image(a.w,a.h);i.alt=r.이름;i.decoding='async';if(a.sj){i.loading='lazy';b.classList.add('sj')}let 번=0;i.onload=()=>a.됨=1;i.onerror=()=>{if(!p.isConnected||lt.되돌(i,a))return;if(a.우리&&i.dataset.우){delete i.dataset.우;i.src=a.작은;return}if(!번++){b.classList.add('w');setTimeout(()=>{if(p.isConnected){b.classList.remove('w');i.src=a.작은}},2500);return}a.됨=0;쓸=모두.filter(x=>그.has(x)&&x.됨!==0);놓기(true)}; // 서버가 거절하면 잠시 뒤 한 번만 다시 묻고, 그래도 안 되면 받은 사진으로만 채운다
+   if(a.우리)i.dataset.우=1;b.append(i);lt.고르기(i,a);b.onclick=()=>크게(r,모두,b,모두.indexOf(a));그.set(a,b);return b};
+  const 놓기=다시=>{if(cur!=r.id||!p.isConnected)return;if(!쓸.length){되돌();관.disconnect();if(모두[0].sj){delete B.p[r.id];p.replaceChildren();p.className='pic';p.hidden=true;return g?링크칸(p,g[1],g[0]):0}if(!모두[0].원본){p.hidden=true;return}return 링크칸(p,모두[0].원본,'사진을 불러오지 못했습니다','원본 페이지에서 보기')}
    p.hidden=false;const w=p.clientWidth;if(!w||w==폭&&!다시)return;폭=w;const 담=쓸.filter(a=>a.우리),볼=담.length?담:쓸,줄=사진고름(볼,w),앞=document.activeElement?.closest?.('#pic')?document.activeElement:null;
    크.className='lk';크.textContent='크게 보기'+이름;const 틀=document.createElement('div');틀.className='ps';
    if(줄){p.className='pic row';되돌();틀.append(...줄.map(칸))}
@@ -204,20 +205,20 @@ function 사진칸(r){const p=$('#pic');if(!p)return;const 글=$('#card .sum'),�
     // 글이 짧아 옆이 비면 절터는 상태 설명을, 석탑은 「볼 것」이나 층수·높이·지금 상태를 채운다. 들어갈 때만
     const 덧=r.볼것||[r.층수,r.높이,r.현존상태].filter(Boolean).join(' · ');let v=상태;if(!v&&덧){v=document.createElement('p');v.className='see';v.textContent=덧}
     if(v){곁.append(v);if(!맞춤()){if(v==상태)되돌림상태();else v.remove();맞춤()}}곁.style.setProperty('--ph',b.offsetHeight+'px')}
-   if(줄)p.replaceChildren(틀,크);
+   if(줄)p.replaceChildren(틀,크);if(모두[0].sj)크.after(sj줄());
    if(앞?.isConnected&&앞!=document.activeElement)앞.focus({preventScroll:true})};
   const 크=document.createElement('button');크.type='button';크.onclick=()=>크게(r,모두,크,0);
   const 관=new ResizeObserver(()=>{if(!p.isConnected)관.disconnect();else 놓기()});놓기();관.observe(p)};
- window.유적사진?그림(window.유적사진):사진책받기().then(그림,()=>{})}
+ r._lt?그림(window.유적사진):사진책받기(r).then(그림,()=>{})}
 function 크게(r,L,온,첫=0){let g=$('#pv');if(!g){g=document.createElement('dialog');g.id='pv';document.body.append(g);g.addEventListener('click',e=>{if(e.target==g)g.close()})}
  let n=첫;const 아낌=navigator.connection?.saveData,큼=a=>a.kb>1500||아낌;
  g.setAttribute('aria-labelledby','pvt');g.innerHTML=`<div class="pv-h"><h2 id="pvt" tabindex="-1">${esc(r.이름)}</h2><span id="pvn" aria-live="polite"></span><button type="button" class="pv-x" aria-label="닫기">×</button></div><div class="pv-s"></div><div class="pv-f"><div class="pv-c"></div>${L.length>1?'<div class="pv-b"><button type="button" class="b" aria-label="앞 사진">←</button><button type="button" class="b" aria-label="다음 사진">→</button></div>':''}</div>`;
  const q=s=>g.querySelector(s),칸=q('.pv-s');
  const 넘김=d=>{n=(n+d+L.length)%L.length;보임()};
  function 보임(){const a=L[n],내=a;q('#pvn').textContent=L.length>1?`${n+1} / ${L.length}`:'';
-  q('.pv-c').innerHTML=`${a.d?`<b>${esc(a.d)}</b>`:''}<p>찍은 이 ${esc(a.이)}</p><p>이용 조건 ${/^공공누리/.test(a.조건)?`<small>${esc(a.조건)}</small>`:밖(a.조건주소,esc(a.조건))}</p>${a.원본?`<p>${밖(a.원본,a.곳+'에서 원본 보기')}</p>`:''}`;
-  칸.innerHTML='';const 앞=new Image(a.w,a.h);앞.alt=r.이름+(a.d?', '+a.d:'');앞.className='s';앞.src=a.우리||a.작은;칸.append(앞);
-  const 안됨=()=>{칸.querySelector('.pv-m')?.remove();칸.insertAdjacentHTML('beforeend',`<p class="pv-m">${a.우리?'큰 사진이 지금 열리지 않아 작은 사진을 보여 드립니다.':'큰 사진을 불러오지 못했습니다.'} ${a.원본?밖(a.원본,'원본 페이지에서 보기'):''}</p>`)};
+  q('.pv-c').innerHTML=a.sj?sj설명(a):`${a.d?`<b>${esc(a.d)}</b>`:''}<p>찍은 이 ${esc(a.이)}</p><p>이용 조건 ${/^공공누리/.test(a.조건)?`<small>${esc(a.조건)}</small>`:밖(a.조건주소,esc(a.조건))}</p>${a.원본?`<p>${밖(a.원본,a.곳+'에서 원본 보기')}</p>`:''}`;
+  칸.innerHTML='';const 앞=new Image(a.w,a.h);앞.alt=r.이름+(a.d?', '+a.d:'');앞.className='s';lt.앞(앞,a,!!a.큰&&!큼(a));칸.append(앞);
+  const 안됨=()=>{앞._lt?.();칸.querySelector('.pv-m')?.remove();칸.insertAdjacentHTML('beforeend',`<p class="pv-m">${a.우리?'큰 사진이 지금 열리지 않아 작은 사진을 보여 드립니다.':'큰 사진을 불러오지 못했습니다.'} ${a.원본?밖(a.원본,'원본 페이지에서 보기'):''}</p>`)};
   let 우=a.우리;앞.onerror=()=>{if(우){우='';앞.src=a.작은}else if(L[n]==내)앞.remove()};
   const 받기=()=>{const m=document.createElement('p');m.className='pv-m';m.setAttribute('role','status');m.textContent='큰 사진을 받고 있습니다';if(칸.contains(document.activeElement))q('#pvt').focus({preventScroll:true});칸.querySelector('.pv-m')?.remove();칸.append(m);const b=new Image(a.w,a.h);b.alt=앞.alt;b.onload=()=>{if(L[n]!=내||!g.open)return;칸.replaceChildren(b)};b.onerror=()=>{if(L[n]==내)안됨()};b.src=a.큰;g.멈춤=()=>{b.onload=b.onerror=null;if(!b.complete)b.src=''}};
   g.멈춤?.();g.멈춤=null;if(!a.큰)return;if(큼(a)){const b=document.createElement('button');b.type='button';b.className='b pv-m';b.textContent='원본 크기로 보기'+(a.kb?` · ${a.kb<1024?a.kb+'KB':(a.kb/1024).toFixed(1)+'MB'}`:'');b.onclick=받기;칸.append(b)}else 받기()}
@@ -226,6 +227,17 @@ function 크게(r,L,온,첫=0){let g=$('#pv');if(!g){g=document.createElement('d
  let x0=null,y0;칸.ontouchstart=e=>{x0=e.touches.length==1?e.touches[0].clientX:null;y0=e.touches[0].clientY};칸.ontouchend=e=>{if(x0==null||L.length<2||window.visualViewport?.scale>1.05)return;const d=e.changedTouches[0].clientX-x0,h=e.changedTouches[0].clientY-y0;if(Math.abs(d)>50&&Math.abs(d)>Math.abs(h)*1.5)넘김(d>0?-1:1)};
  g.onclose=()=>{g.멈춤?.();g.멈춤=null;g.innerHTML='';온?.isConnected&&온.focus({preventScroll:true})};
  보임();g.showModal();q('#pvt').focus({preventScroll:true})}
+
+// ── 한국의 사지 아카이브 사진(공공누리 제4유형): 파일을 옮겨 담지 않고 아카이브 서버의 것을 그대로 불러온다. 자르거나 덧입히지 않는다. 다른 사진이 없는 곳에서만 쓴다 ──
+const sj뿌리='https://d133rm4ogbfdzw.cloudfront.net/memex/',sj첫='https://templesite.co.kr/';
+const sj받음={};const sj글=이름=>sj받음[이름]??=new Promise((g,b)=>{const s=document.createElement('script');s.src=lt.u(BASE+'app/'+이름+'.js');s.onload=()=>g();s.onerror=()=>{s.remove();delete sj받음[이름];b()};document.body.append(s)});
+// 목록: {곳:묶음 번호}, 묶음: {곳:[아카이브 쪽 번호('' 는 첫 화면), [[보통,큰,폭,높이]…]]}
+const sj받기=id=>Promise.reject().then(()=>{const n=window.사지목?.[id];if(n==null)return null;return sj글('sj-'+n).then(()=>{const v=window.사지칸?.[id];return v?v[1].map(([m,l,w,h])=>['s',m,l,w,h,v[0]]):null})}).catch(()=>null);
+const sj주소=t=>t?sj뿌리+t.replace('?','?Expires=').replace('&','&Signature=')+'&Key-Pair-Id=K2ACQX3DHH72RZ':'';
+const sj풀기=c=>{const [,m,l,w,h,u]=c;return{sj:1,w,h,kb:0,d:'',작은:sj주소(m),큰:sj주소(l),이:'국가유산청·(재)불교문화유산연구소',조건:'공공누리 제4유형',원본:u?sj첫+'search/'+u:sj첫,곳:'한국의 사지 아카이브'}};
+const sj줄=()=>{const s=document.createElement('span');s.className='sjs';s.textContent='사지 아카이브 · 공공누리 4유형';return s};
+const sj설명=a=>`<p>출처: 국가유산청·(재)불교문화유산연구소, 한국의 사지 아카이브</p><p>${밖('https://www.kogl.or.kr/info/licenseType4.do','공공누리 제4유형')} (출처 표시, 비상업적 이용, 변경 금지)</p><p>${밖(a.원본,a.원본==sj첫?'한국의 사지 아카이브 첫 화면':'아카이브의 이 유적 쪽 보기')}</p>`;
+document.head.insertAdjacentHTML('beforeend','<style>.pic .ph1.sj img,.pv-s img{object-fit:contain}.pic .sjs{display:block;width:0;min-width:100%;margin:-5px 0 4px;font-size:12px;line-height:1.5;color:var(--sub)}</style>');
 
 draw();
 try{map=new maplibregl.Map({container:'map',...(LC=='ja'&&{locale:{'NavigationControl.ZoomIn':'拡大','NavigationControl.ZoomOut':'縮小','GeolocateControl.FindMyLocation':'現在地','GeolocateControl.LocationNotAvailable':'現在地を使えません','AttributionControl.ToggleAttribution':'地図の出典','Map.Title':'地図'}}),center:[127.9,36],zoom:7,minZoom:5,maxZoom:18,attributionControl:{compact:false},dragRotate:false,pitchWithRotate:false,localIdeographFontFamily:(LC=='ja'?'StupaGothicJP,':'')+'StupaGothic,"Apple SD Gothic Neo","Noto Sans KR",sans-serif'});
@@ -251,6 +263,6 @@ map.on('load',()=>{for(const k in ART)map.addImage('i-'+k,paint(k),{pixelRatio:4
  lab('l5',10.5,['all',T,['<',['get','o'],50]],1);lab('lt',12.5,['all',T,['>=',['get','o'],50]],1);lab('ls',12.8,S,0);
  const mid=window.__mid=id=>{const r=by[id],k=무리(cls(r)),q=map.project([r.경도,r._y]),h=px(k,r._s,map.getZoom())*14/12/2;if(map.getZoom()<10)return{x:q.x,y:q.y};return{x:q.x,y:q.y+(k=='t'?-h:h)}};
  ready=true;map.__지도됨=1;map.once("idle",산그늘);눈금청();draw(true);mark();window.__map=map;
- map.on('click',e=>{const p=e.point,f=map.queryRenderedFeatures([[p.x-9,p.y-9],[p.x+9,p.y+9]],{layers:['tap','site','hall','weak','dot'].filter(l=>map.getLayer(l))});if(!f.length)return;const d=x=>{const q=mid(x.properties.id);return Math.hypot(q.x-p.x,q.y-p.y)};f.sort((a,b)=>d(a)-d(b));const id=f[0].properties.id;show(id,false);if(map.getZoom()<9)return map.easeTo({center:[by[id].경도,by[id].위도],zoom:9.8,duration:500,offset:innerWidth<=820?[0,-innerHeight*.18]:[-200,0]});const h=map.getContainer().clientHeight,q=map.project([by[id].경도,by[id].위도]);if(innerWidth<=820&&q.y>h*.36)map.panBy([0,q.y-h*.25],{duration:300})});
+ map.on('click',e=>{const p=e.point,f=map.queryRenderedFeatures([[p.x-9,p.y-9],[p.x+9,p.y+9]],{layers:['tap','site','hall','weak','dot'].filter(l=>map.getLayer(l))});if(!f.length)return;const d=x=>{const q=mid(x.properties.id);return Math.hypot(q.x-p.x,q.y-p.y)};f.sort((a,b)=>d(a)-d(b));if(map.getZoom()>=9&&window.plPick?.(f,p))return;const id=f[0].properties.id;show(id,false);if(map.getZoom()<9)return map.easeTo({center:[by[id].경도,by[id].위도],zoom:9.8,duration:500,offset:innerWidth<=820?[0,-innerHeight*.18]:[-200,0]});const h=map.getContainer().clientHeight,q=map.project([by[id].경도,by[id].위도]);if(innerWidth<=820&&q.y>h*.36)map.panBy([0,q.y-h*.25],{duration:300})});
  for(const l of['tap','site','hall','weak','dot']){map.on('mouseenter',l,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',l,()=>map.getCanvas().style.cursor='')}})}catch(e){note('이 브라우저에서는 지도를 그릴 수 없습니다. 목록과 설명은 보실 수 있습니다.')}
 const go=()=>{let i='';try{i=decodeURIComponent(location.hash.slice(1))}catch{}if(by[i])show(i,true);else if(D.옮김.includes(i))location.replace('others.html#'+encodeURIComponent(i))};addEventListener('hashchange',go);go();window.__draw=()=>drawn;

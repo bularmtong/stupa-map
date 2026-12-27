@@ -47,7 +47,7 @@ const 꾸밈=()=>{const c=$('#card'),r=by[cur],b=c.querySelector('.btns');if(r&&
  const 적힘=/대략의 위치만/.test(c.textContent),알=!r.지도표시?'정확한 자리를 몰라 이름으로만 찾습니다. 다른 곳이 나올 수 있습니다.':r.위치정확도!='정확'?(r.위치정확도=='흐림'?적힘?'':'훼손을 막으려고 대략의 위치만 보입니다. ':'어림한 위치라 ')+'길찾기가 끝나는 곳이 실제 자리와 다를 수 있습니다.':'';
  // 자리를 모른다는 안내는 길찾기 안으로 옮겼으니 밖의 같은 줄은 뺀다. 옮긴 유물의 지금 주소는 밖에 둔다
  if(!r.지도표시&&안)for(const p of c.querySelectorAll(':scope>p.nt')){if(!/정확한 자리를 몰라/.test(p.textContent))continue;if(r.원래자리)p.textContent='지금 있는 곳: '+r.주소;else p.remove()}
- b.insertAdjacentHTML('beforeend',(안?길찾기.펼침('gr',길찾기.그림.길,'길찾기',안+(알?`<p class="nt">${알}</p>`:'')):'')+길찾기.위키('wk',window.위키정보?.[r.id],esc)+(쪽?`<a class="b" id="pg" href="${BASE}place/${쪽}.html">심층 정보</a>`:''));길찾기.보이기(b)};
+ b.insertAdjacentHTML('beforeend',(안?길찾기.펼침('gr',길찾기.그림.길,'길찾기',안+(알?`<p class="nt">${알}</p>`:'')):'')+길찾기.위키('wk',lt.위키(r),esc)+(쪽?`<a class="b" id="pg" href="${BASE}place/${쪽}.html">심층 정보</a>`:''));길찾기.보이기(b);lt.위키칸(c)};
 const 본show=show;show=(...a)=>{본show(...a);꾸밈()};if(cur)꾸밈();
 draw();
 }

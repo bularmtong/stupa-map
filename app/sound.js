@@ -4,7 +4,7 @@
    바꿀 것은 아래 설정뿐이다. 페이지에서 window.배경음악설정 으로 덮을 수도 있다. */
 (()=>{'use strict';
 const 설정=Object.assign({
- 파일:new URL('bgm-33bdebb1.m4a',document.currentScript?.src||document.baseURI).href,  // 이 파일과 같은 폴더. en/, ja/ 에서 불러도 맞다. 만들기.py 가 이름에 내용의 지문을 넣어(bgm-지문.m4a), 소리를 바꾸면 주소도 바뀌고 옛 소리가 남지 않는다
+ 파일:lt.u(new URL('bgm-33bdebb1.m4a',document.currentScript?.src||document.baseURI).href),  // 이 파일과 같은 폴더. en/, ja/ 에서 불러도 맞다. 만들기.py 가 이름에 내용의 지문을 넣어(bgm-지문.m4a), 소리를 바꾸면 주소도 바뀌고 옛 소리가 남지 않는다
  지도에서:'작게',        // '작게' 지도에서는 줄여 이어 튼다 / '멈춤' 지도로 넘어가면 멈춘다
  크기:1, 지도크기:.6,  // 첫 화면보다 조금 작게. iOS는 코드로 줄지 않아 파일 자체를 작게 만들었다
  켜는초:1.5, 끄는초:1, 지도로갈때초:7
@@ -32,7 +32,7 @@ const 단추=document.createElement('button');단추.type='button';단추.id='bg
 단추.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><g class="물결"><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18 6.800a7.400 7.400 0 0 1 0 10.400"/></g><path class="빗금" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span aria-hidden="true"></span>';
 const 글=단추.lastChild;
 function 그리기(새){if(새)꼴=새;const on=꼴==='남',받=꼴==='받는중';단추.className=on?'on':받?'load':'';단추.title=꼴==='오류'?말.오류:on?말.끄기:받?말.받는중:말.켜기;단추.setAttribute('aria-label',단추.title);글.textContent=on?말.켜짐:받?말.받음:말.꺼짐}
-function 자리(){const 띠=좁음.matches&&document.querySelector('#top'),곳=!첫장면()&&(띠||document.querySelector('#wrap'))||document.body;if(단추.parentNode!==곳){const f=document.activeElement===단추;곳.insertBefore(단추,곳===띠?띠.querySelector('.tb'):null);if(f)단추.focus({preventScroll:true})}단추.dataset.at=곳===document.body?'scene':곳===띠?'top':'map'}
+function 자리(){const 띠=좁음.matches&&document.querySelector('#top'),곳=!첫장면()&&(document.querySelector('#vwt')||띠||document.querySelector('#wrap'))||document.body;if(단추.parentNode!==곳){const f=document.activeElement===단추;곳.insertBefore(단추,곳===띠?띠.querySelector('.tb'):null);if(f)단추.focus({preventScroll:true})}단추.dataset.at=곳===document.body?'scene':곳===띠?'top':'map'}
 
 // ── 소리 ──
 const 알맞은=()=>첫장면()?설정.크기:설정.지도크기,그만=()=>{clearInterval(움직임);움직임=0};
