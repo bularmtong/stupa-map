@@ -241,7 +241,7 @@ const sj주소=t=>t?sj뿌리+t.replace('?','?Expires=').replace('&','&Signature=
 const sj풀기=c=>{const [,m,l,w,h,u]=c;return{sj:1,w,h,kb:0,d:'',작은:sj주소(m),큰:sj주소(l),이:'국가유산청·(재)불교문화유산연구소',조건:'공공누리 제4유형',원본:u?sj첫+'search/'+u:sj첫,곳:'한국의 사지 아카이브'}};
 const sj줄=()=>{const s=document.createElement('span');s.className='sjs';s.textContent='사지 아카이브 · 공공누리 4유형';return s};
 const sj설명=a=>`<p>출처: 국가유산청·(재)불교문화유산연구소, 한국의 사지 아카이브</p><p>${밖('https://www.kogl.or.kr/info/licenseType4.do','공공누리 제4유형')} (출처 표시, 비상업적 이용, 변경 금지)</p><p>${밖(a.원본,a.원본==sj첫?'한국의 사지 아카이브 첫 화면':'아카이브의 이 유적 쪽 보기')}</p>`;
-document.head.insertAdjacentHTML('beforeend','<style>.pic .ph1.sj img,.pv-s img{object-fit:contain}.pic .sjs{display:block;width:0;min-width:100%;margin:-5px 0 4px;font-size:12px;line-height:1.5;color:var(--sub)}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.pic .ph1.sj img,.pv-s img{object-fit:contain}.pic .sjs{display:block;width:0;min-width:100%;margin:4px 0;font-size:12px;line-height:1.5;color:var(--sub)}</style>');
 
 draw();
 try{map=new maplibregl.Map({container:'map',center:[127.9,36],zoom:7,minZoom:5,maxZoom:18,attributionControl:{compact:false},dragRotate:false,pitchWithRotate:false,localIdeographFontFamily:'StupaGothic,"Apple SD Gothic Neo","Noto Sans KR",sans-serif'});

@@ -8,7 +8,9 @@ const 값놓기=(e,k,v)=>{if(e.style.getPropertyValue(k)!=v)e.style.setProperty(
 
 // ── 1 가운데 알림 ── 늘 놓여 있는 칸의 글만 바꿔야 화면 읽기가 읽는다. 누름은 뒤로 그대로 지나간다
 const 알림=만('div','vwn');알림.setAttribute('role','status');document.body.append(알림);let 알림표=0;
-window.vw알림=(t,쉼=2200)=>{clearTimeout(알림표);알림.textContent="";requestAnimationFrame(()=>{알림.textContent=t;알림.classList.add('on')});알림표=setTimeout(()=>알림.classList.remove('on'),쉼)};
+// 넓은 화면은 지도 칸의 가운데, 필터 줄 바로 아래. 그 자리에 다른 상자가 있으면 그 밑. 휴대폰은 화면 가운데 그대로
+const 알림자리=()=>{const W=틀.getBoundingClientRect();if(폰()||!W.width){알림.style.cssText='';return}알림.style.width='max-content';알림.style.maxWidth=Math.max(240,Math.round(W.width-82))+'px';알림.style.left=Math.round(W.left+W.width/2)+'px';const n=알림.offsetWidth/2,중=W.left+W.width/2;let 위=네(필)?.bottom??W.top;for(const q of['#vs-only','#thb','#vwf','#msg']){const r=네(q);if(r&&r.left<중+n&&r.right>중-n&&r.top<위+60)위=Math.max(위,r.bottom)}알림.style.top=Math.round(위+12)+'px';알림.style.transform='translateX(-50%)'};
+window.vw알림=(t,쉼=2200)=>{clearTimeout(알림표);알림.textContent="";requestAnimationFrame(()=>{알림.textContent=t;알림자리();알림.classList.add('on')});알림표=setTimeout(()=>알림.classList.remove('on'),쉼)};
 
 // ── 6·12 지도 오른쪽 아래 묶음 ── 위 줄=지도 도구(확대·축소·현재 위치·위성·소리·언어), 아래 줄=머문 자리·순위·순례록. 두 줄의 폭이 같다
 const 묶음=만('div','vwr'),도구줄=만('div','vwt');도구줄.setAttribute('role','group');도구줄.setAttribute('aria-label',말('지도 도구','Map tools','地図の操作'));묶음.append(도구줄);카.before(묶음);
@@ -22,7 +24,12 @@ function 자리(){const W=틀.getBoundingClientRect();if(!W.width)return;const �
  else{묶음.style.visibility="";const 카b=카.hidden||!카.offsetHeight?null:{top:W.top+카.offsetTop},바닥=카b?Math.min(카b.top,출위):출위,높=도구줄.children.length?[...도구줄.querySelectorAll('button,summary')].filter(e=>!e.closest('#lang div')).length*44+2:0,온=$('#vs-only'),온있=온&&!온.hidden;if(온있){const 곁줄=네('#nearhint');온.style.top=곁줄?Math.round(곁줄.bottom-W.top+8)+'px':'';온.style.visibility=카b&&바닥-온.getBoundingClientRect().bottom<66?'hidden':''}
   const 위=Math.max(W.top,...['#mq .mr','#mq .mc','#leg','#find','.vwd:not([hidden])','#nearhint'].map(q=>네(q)?.bottom||0),온있&&온.style.visibility!='hidden'?온.getBoundingClientRect().bottom:0);
   값놓기(틀,'--vr',Math.round(W.bottom-바닥+8)+'px');const 방=바닥-위-8;묶음.className=((카b||네('#thb'))&&방<높+70?'few':방<높+70?'row':'')+(바닥-W.top<120?' none':'')}
- for(const e of document.querySelectorAll('.vwd'))설명자리(e)}
+ for(const e of document.querySelectorAll('.vwd'))설명자리(e);글자리()}
+// 휴대폰 위쪽의 안내 글(#msg)이 오른쪽 단추 묶음과 같은 높이에 오면 단추 왼쪽까지만 쓴다(화면이 낮은 휴대폰에서 위성을 켤 때)
+function 글자리(){const 글=$('#msg');if(!글)return;const s=글.style;s.left=s.right=s.width=s.maxWidth=s.transform='';if(!폰())return;const a=네(글),b=네(도구줄);if(!a||!b||a.bottom+8<=b.top||a.top>=b.bottom||a.right+8<=b.left)return;const W=틀.getBoundingClientRect(),폭=b.left-8-W.left-12;if(폭<180)return;s.left='12px';s.right='auto';s.width=s.maxWidth=Math.floor(폭)+'px';s.transform='none'}
+{const 글=$('#msg');글&&new MutationObserver(글자리).observe(글,{attributes:true,attributeFilter:['hidden'],childList:true})}
+// 위성을 끄거나 목록으로 옮기면 위성 안내 글을 바로 닫는다(7초 동안 목록 글을 가리지 않게)
+addEventListener('click',e=>{const 글=$('#msg');if(글&&!글.hidden&&e.target.closest?.('#t2,#sat[aria-pressed=false]')&&(e.target.closest('#t2')||!$('#map').classList.contains('sat')))글.hidden=true});
 {const o=new ResizeObserver(()=>requestAnimationFrame(자리));for(const e of[틀,$('#lw'),$('#leg'),묶음,카,출처,필,필?.querySelector('.fb')])e&&o.observe(e);new MutationObserver(자리).observe(카,{attributes:true,attributeFilter:['hidden']});new MutationObserver(자리).observe(틀,{attributes:true,attributeFilter:['style','data-h']})}
 // 시도나 묶음에 맞춰 지도를 옮길 때 필터와 오른쪽 아래 묶음이 덮는 만큼은 비운다
 window.vw여백=()=>{const W=틀.getBoundingClientRect(),M=$('#map').getBoundingClientRect(),r=네(묶음);return 폰()?{top:Math.max(40,...['#mq .mc','#leg','.vwd:not([hidden])'].map(q=>(네(q)?.bottom||0)-M.top+26)),bottom:r?Math.round(M.bottom-r.bottom+62):40,left:34,right:62}:{top:(parseFloat(틀.style.getPropertyValue('--ft'))||90)+4,bottom:r?Math.round(M.bottom-r.top+22):70,left:70,right:70}};
