@@ -199,4 +199,9 @@ html:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(254
 /* ── 세 묶음 맞춤(12-28) ── 5묶음의 좁은 필터 꼴에서도 남는 폭을 칸에 나눠 오른쪽 끝을 도구 묶음과 맞춘다. 5묶음이 정한 폭은 가장 작은 폭으로 지킨다 */
 :root:root #fbar.full.w2:has(#ffl) .fb{width:100%}
 @media(min-width:1262px) and (max-width:1399px){:root:root:root #fbar.full.w1 .fb{grid-template-columns:minmax(194px,2fr) minmax(100px,1fr) auto auto auto minmax(112px,1fr)}:root:root:root #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(225px,2fr) minmax(144px,1fr) auto auto minmax(132px,1fr)}html:root:root:root:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(200px,2fr) minmax(130px,1fr) auto auto minmax(156px,1fr)}}
+
+/* ── 작은 흠(12-28) ── 영어 한 줄 필터의 테마와 지역 글이 잘리지 않게, 찾기 칸에 가던 남는 폭을 두 칸에 나눈다. .vw-1w는 줄이 나뉘지 않을 한 덩이 */
+html:lang(en) #fbar.full.w0:has(.fth):not(:has(#ffl)) .fb{grid-template-columns:minmax(190px,2fr) minmax(256px,1.4fr) minmax(164px,1fr) auto auto minmax(140px,1fr) auto}
+.vw-1w{white-space:nowrap}
+:root:root #card .pic.side .ph1.sj img{object-fit:contain}   /* 사지 아카이브 사진은 변경 금지(공공누리 4유형)라 칸이 좁아져도 자르지 않는다 */
 :root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}

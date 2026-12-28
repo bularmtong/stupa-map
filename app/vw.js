@@ -50,7 +50,7 @@ let 걸렸음=true;addEventListener('click',e=>{if(e.target.closest?.('#reset'))
 
 // ── 3·4 펼친 필터를 세 묶음으로 ── 값과 거르는 방식은 그대로, 차례와 머리만 바꾼다
 {const f=$('#flt>.f'),칸=i=>$('#'+i)?.closest('label'),머=(k,a,b)=>{const p=만('p','',`<b>${a}</b>${b?`<span>${b}</span>`:''}`,'vwg g-'+k);return p};
- if(SUB)f.prepend(머('s','폐사지만','별책은 모두 폐사지입니다'));
+ if(SUB)f.prepend(머('s','폐사지·탑 돌 함께',''));
  else{const 놓=(...e)=>f.append(...e.filter(Boolean));놓(머('a',말('석탑·폐사지 함께','Pagodas and temple sites','石塔・廃寺址の両方')),칸('fk'),칸('fe'),칸('fd'),머('t',말('석탑만','Pagodas only','石塔だけ'),말('고르면 폐사지는 빠짐','hides temple sites','選ぶと廃寺址は除外')),칸('fs'),머('s',말('폐사지만','Temple sites only','廃寺址だけ'),말('고르면 석탑은 빠짐','hides pagodas','選ぶと石塔は除外')),칸('fn'),칸('fc'))}
  for(const i of['fk','fe','fd','fs','fn','fc'])칸(i)?.classList.add('c-'+i);
  if(!SUB&&document.documentElement.lang=='ko'){const l=칸('fs');for(const n of l.childNodes)if(n.nodeType==3&&n.data.trim()){n.data='층수';break}}}
