@@ -1,0 +1,116 @@
+/* 글자와 간격의 기준(12-28). 모든 창이 여기 값만 쓴다. 맨 끝에 읽힌다
+   글자 다섯 단계: 1 이름, 2 창 제목, 3 소제목, 4 본문, 5 보조. --z0 은 PC 목록 머리의 쪽 제목. 크기(--z)와 줄 높이(--y)는 늘 짝이다(css 마다 짝을 넣는 일은 글자간격.py 가 한다)
+   간격은 4의 배수: --s1 문단과 줄 사이 8, --s2 첫 묶음 위와 마지막 아래 16, --s3 묶음 선의 위아래 20, --mx 창 양옆(휴대폰 16, 넓은 화면 24), --hh 제목 줄 52, --bh 누르는 줄 44
+   :is(#_,html) 은 다른 파일의 규칙보다 앞서게 하는 표시다 */
+:root:root:root:root{--z0:26px;--y0:32px;--z1:22px;--y1:30px;--z2:18px;--y2:26px;--z3:16px;--y3:24px;--z4:14px;--y4:22px;--z5:12px;--y5:18px;--s1:8px;--s2:16px;--s3:20px;--s4:16px;--mx:24px;--hh:52px;--bh:44px;
+--ix:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 2l12 12M14 2L2 14'/%3E%3C/svg%3E");--ib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M15 8H2M7.5 2.5L2 8l5.5 5.5'/%3E%3C/svg%3E")}
+@media(max-width:820px){:root:root:root:root{--z1:20px;--y1:28px;--z2:17px;--y2:24px;--z3:15px;--y3:22px;--z4:14px;--y4:22px;--z5:12px;--y5:18px;--mx:16px}}
+/* ── 창의 제목 줄: 높이 52, 제목은 --mx 에서, × 는 44 칸에 16px 그림 하나로 ── */
+:is(#_,html) :is(.mb-h,dialog.vs .vs-h,.gb .gb-h,.pv-h,.pick>.pk-h){box-sizing:border-box;height:var(--hh);min-height:var(--hh);flex:none;align-items:center;gap:8px;padding:0 calc(var(--mx) - 14px) 0 var(--mx);margin:0;border-bottom:1px solid var(--line)}
+:is(#_,html) .pick:not(.thp)>.pk-h{padding-right:var(--mx)}
+:is(#_,html) :is(.mb-h h2,dialog.vs .vs-h h2,.gb .gb-h h2,#pv h2,#dlg #dh,#dlg #gh,.pk-h>b,#ct-h){font-size:var(--z2);line-height:var(--y2);font-weight:700;letter-spacing:-.02em;font-family:var(--go)}
+:is(#_,html) :is(.mb-h h2,dialog.vs .vs-h h2,.gb .gb-h h2,#pv h2){flex:1;min-width:0;margin:0;padding:0}
+:is(#_,html) :is(.mb-x,.vs-i,.gb-x,.pv-x,.thx,.dx,.ox){display:block;flex:none;box-sizing:border-box;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;background:none;font-size:0;line-height:0;color:var(--ink)}
+:is(#_,html) :is(.mb-x,.pv-x,.gb-x,.thx) svg{display:none}
+:is(#_,html) :is(.mb-x,.vs-i,.gb-x,.pv-x,.thx,.dx,.ox)::before{content:"";display:block;position:static;width:16px;height:16px;margin:auto;background:var(--ink);-webkit-mask:var(--ix) center/16px no-repeat;mask:var(--ix) center/16px no-repeat}
+:is(#_,html) .vs-h>.vs-i:not(.vs-x){margin-left:-14px}:is(#_,html) .vs-h>.vs-i:not(.vs-x)::before{-webkit-mask-image:var(--ib);mask-image:var(--ib)}
+@media(hover:hover){:is(#_,html) :is(.mb-x,.vs-i,.gb-x,.pv-x,.thx,.dx,.ox):hover{background:var(--soft)}}
+/* 안내와 표시 기준(#dlg): 제목 줄이 위에 붙어 있고 몸만 흐른다 */
+:is(#_,html) dialog#dlg{padding:0 var(--mx) var(--s2)}:is(#_,html) #dlg>.ph{margin:0 calc(-1*var(--mx));width:calc(100% + 2*var(--mx))}
+:is(#_,html) #dlg :is(#dh,#gh){position:sticky;top:0;z-index:2;box-sizing:border-box;height:var(--hh);margin:0 calc(-1*var(--mx)) var(--s2);display:flex;align-items:center;padding:0 60px 0 var(--mx);border-bottom:1px solid var(--line);background:var(--card);outline:0}
+:is(#_,html) #dlg .dx::before{margin:calc((var(--hh) - 16px)/2) auto}:is(#_,html) #dlg .dx{position:sticky;top:0;z-index:3;float:right;height:var(--hh);margin:0 -14px calc(-1*var(--hh)) 0}
+:is(#_,html) #dlg h3{margin:var(--s3) 0 var(--s1);padding:var(--s3) 0 0;border-top:1px solid var(--line);font-size:var(--z3);line-height:var(--y3);font-weight:700}
+:is(#_,html) #dlg :is(#dh,#gh)+h3{margin-top:0;padding-top:0;border:0}
+:is(#_,html) #dlg :is(p,ul,.crit):not(.srcs *){margin:0!important;padding:0!important;font-size:var(--z4);line-height:var(--y4)}
+:is(#_,html) #dlg :is(p,ul):not(.srcs *)+:is(p,ul):not(.crit){margin-top:var(--s1)!important}
+:is(#_,html) #dlg :is(.crit.two,#dhp){margin-top:var(--s3)!important;padding-top:var(--s3)!important;border-top:1px solid var(--line)}
+:is(#_,html) #dlg :is(.fine,.cau,.nt,#mbo):not(.srcs *){font-size:var(--z5);line-height:var(--y5);color:var(--sub)}
+:is(#_,html) #dlg #mbo a{white-space:nowrap}
+:is(#_,html) #dlg .btns{margin:var(--s3) 0 0}@media(max-width:820px){:is(#_,html) #dlg .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1)}:is(#_,html) #dlg .btns .b:first-child:nth-last-child(odd){grid-column:1/-1}:is(#_,html) #dlg .btns .b{min-width:0;width:auto}}:is(#_,html) dialog.vs .vs-b>.btns+.vs-sum{margin-top:var(--s3)}:is(#_,html) #dlg>.b{margin-top:var(--s3)}
+/* 그림과 글이 나란한 줄: 그림 칸 24, 글까지 12, 그림 가운데=글 첫 줄 가운데 */
+:is(#_,html) #dlg .crit li{display:flex;gap:12px;margin:0 0 var(--s1);padding:0;font-size:var(--z4);line-height:var(--y4)}:is(#_,html) #dlg .crit li:last-child{margin-bottom:0!important}
+:is(#_,html) #dlg .crit li>svg{flex:none;width:22px;height:22px;margin:calc((1lh - 22px)/2) 1px 0}
+/* 출처와 개인정보 */
+:is(#_,html) #dlg .srcs{margin:var(--s3) 0 0;padding:var(--s1) 0 0;border-top:1px solid var(--line)}
+:is(#_,html) #dlg .srcx>summary{min-height:44px;margin:0;font-size:var(--z5);line-height:var(--y5)}
+:is(#_,html) #dlg .srcs :is(p,ul,li,a,span,b){font-size:var(--z5);line-height:var(--y5)}
+:is(#_,html) #dlg .srcs :is(p,ul){margin:0 0 var(--s1)!important}:is(#_,html) #dlg .srcs ul{padding:0 0 0 16px!important}:is(#_,html) #dlg .srcs li{margin:0 0 4px}
+:is(#_,html) #card #x{font-size:0;padding:0}:is(#_,html) #card #x svg{display:none}:is(#_,html) #card #x::before,:is(#_,html) .mr #mx::before{content:"";display:block;width:16px;height:16px;margin:auto;background:var(--ink);-webkit-mask:var(--ix) center/16px no-repeat;mask:var(--ix) center/16px no-repeat}:is(#_,html) .mr #mx{font-size:0}:is(#_,html) .mr #mx::before{position:absolute;inset:0}
+/* ── 창의 몸 ── */
+:is(#_,html) .vs-dg b{font-size:var(--z4);line-height:var(--y4)}:is(#_,html) #card :is(#vs-fav,#sr) span{line-height:var(--y5)}
+@media(max-width:820px){:is(#_,html) #cnt :is(b,b small){font-size:var(--z5);line-height:var(--y5)}}
+:is(#_,html) dialog.vs .vs-b,:is(#_,html) .gb .gb-s,:is(#_,html) .mb-s .mb-b{padding:var(--s2) var(--mx)}
+:is(#_,html) .mb-s .mbs-h{padding:var(--s2) calc(var(--mx) - 14px) 0 var(--mx)}
+:is(#_,html) .mb-s h3{margin:var(--s2) 0 var(--s1);font-size:var(--z5);line-height:var(--y5);font-weight:700}:is(#_,html) .mb-s .mb-b>h3:first-child{margin-top:0}
+:is(#_,html) .mb-s .mb-f{padding:var(--s2) var(--mx) calc(var(--s2) + env(safe-area-inset-bottom))}
+:is(#_,html) .gb .gb-pv{margin:var(--s3) 0 0;padding:var(--s1) 0 0}
+:is(#_,html) .gb .gb-b{padding:4px 16px}:is(#_,html) #more h3{margin:var(--s3) 0 var(--s1);padding-top:var(--s3)}:is(#_,html) #hgw .hg-x{padding:0 8px}@media(min-width:821px){:is(#_,html) #card{padding-top:8px}}
+:is(#_,html) #ov .oh{height:44px;box-sizing:border-box}
+:is(#_,html) .fine .txt{font-size:var(--z5);line-height:var(--y5)}:is(#_,html) .pv-f{padding-top:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}:is(#_,html) .mb-f .b{font-weight:500}
+@media(min-width:821px){:is(#_,html) #fbar#fbar .fb :is(.fth label,.fq label,#ffl,#fvl,#dsl,#flt>summary,#flt>.f>label){padding:0 8px;gap:4px!important}:is(#_,html) #list li{contain-intrinsic-size:auto 60px}:is(#_,html):lang(ja) #list li{contain-intrinsic-size:auto 77px}:is(#_,html):lang(en) #list li{contain-intrinsic-size:auto 116px}:is(#_,html) :is(#ct-h,#hg-h){font-size:var(--z4);line-height:var(--y4);font-weight:700}html:is(:lang(en),:lang(ja)) #side#side#side #list .n,html:is(:lang(en),:lang(ja)) #side#side#side #list .n>span{font-size:var(--z4);line-height:var(--y4)}}   /* 지도 위 작은 상자의 머리는 본문 굵게. 영어와 일본어 이름은 길어 목록에서 한 단계 작게 */
+@media(max-width:820px){html:not(:lang(ko)):is(#_,html) #wrap #lg :is(button.n,.tn){font-size:var(--z5);line-height:var(--y5)}}   /* 긴 외국어 표시 이름이 두 칸에 들어가게 */
+/* 고르는 판과 테마 */
+:is(#_,html) .pick:not(.thp) .pk-l{padding:var(--s1) 0}:is(#_,html) .pick>.pk-h .b{min-height:36px;padding:0 12px;font-size:var(--z4);line-height:var(--y4);font-weight:500}
+@media(max-width:820px){:is(#_,html) .pick:not(.thp) .pk-l>div{min-height:44px;padding:0 var(--mx);gap:12px}:is(#_,html) .thp .pk-l{padding:0 8px var(--s1)}:is(#_,html) .thp [role=group]{padding:0 0 var(--s1)}:is(#_,html) .thp .thg{padding:var(--s2) 8px 4px}}
+@media(min-width:821px){:is(#_,html) .pick:not(.thp) .pk-l>div{padding:0 24px 0 12px;gap:12px}:is(#_,html) .thp .pk-l{padding:var(--s1) 0}:is(#_,html) .thp [role=group]{padding:0 var(--s1)}:is(#_,html) .thp .thg{padding:var(--s1) 12px}:is(#_,html) .thp [role=option]{padding:0 12px;gap:16px}}
+/* 지도 위의 띠(테마 설명, 알림) */
+:is(#_,html) #thb{padding:var(--s1) 44px var(--s1) 12px}:is(#_,html) #thb h2{font-size:var(--z4);line-height:var(--y4);font-weight:700}:is(#_,html) #thb div{gap:0 8px}:is(#_,html) #thb p{margin:0;font-size:var(--z5);line-height:var(--y5)}:is(#_,html) #thb p span{padding:0}
+:is(#_,html) #thb>button:not([class*=ko-]){top:0;right:0;width:44px;height:44px;padding:0;font-size:0}:is(#_,html) #thb>button:not([class*=ko-])::before{content:"";display:block;width:16px;height:16px;margin:auto;background:var(--ink);-webkit-mask:var(--ix) center/16px no-repeat;mask:var(--ix) center/16px no-repeat}
+/* ── 표시 설명: 묶음 셋(석탑, 폐사지 이름, 폐사지 상태), 묶음마다 위에 이름표, 그림과 글의 시작이 위아래로 같다. 재건 묶음도 .lgr 하나로 들어간다. 「지정」(아이콘 톤 꾸러미의 국보·보물, 누르지 않는 줄 .tn)은 어느 폭에서나 가운데에 둔다: 석탑, 지정, 폐사지 상태 ── */
+:is(#_,html) #wrap #leg:not(.shut){position:relative;display:block;overflow:auto}
+:is(#_,html) #wrap #leg:not(.shut) #lb{position:absolute;z-index:1;right:0;top:0;width:44px;height:44px;min-height:0;padding:0;justify-content:center;background:none}:is(#_,html) #wrap #leg:not(.shut) #lb::after{margin:6px 0 0}
+:is(#_,html) #leg:not(.shut) #lg{padding:0;animation:none}
+:is(#_,html) #lg .lh{display:flex;align-items:center;box-sizing:border-box;height:44px;padding:0 44px 0 12px}:is(#_,html) #lg .lh b{flex:1;font-size:var(--z3);line-height:var(--y3);font-weight:700}
+:is(#_,html) #wrap #lg #lm{position:static;order:0;box-sizing:border-box;min-height:28px;margin:0;padding:0 8px;font-size:var(--z5);line-height:var(--y5);font-weight:500}
+:is(#_,html) #leg:not(.shut) #lg{display:block}:is(#_,html) #lg .lgr{display:block}:is(#_,html) #lg .lt{display:block;font-size:var(--z5);line-height:var(--y5);font-weight:700;color:var(--sub)}
+:is(#_,html) #lg .li{display:grid}
+:is(#_,html) #wrap #lg :is(button.n,.tn){display:flex;align-items:center;gap:8px;grid-column:auto;box-sizing:border-box;min-width:0;margin:0;padding:0 8px 0 4px;order:0;font-size:var(--z5);line-height:var(--y5);font-weight:400;letter-spacing:-.02em;text-align:left}
+:is(#_,html) #wrap #lg :is(button.n,.tn) .ic{flex:none;width:20px;height:20px;margin:0 2px}:is(#_,html) #lg button.n{position:relative}:is(#_,html) #lg .rd{position:absolute;left:21px;bottom:6px;margin:0;width:6px;height:6px}
+@media(max-width:820px){:is(#_,html) #wrap #leg:not(.shut){position:absolute}:is(#_,html) #lg .lgs{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 12px}:is(#_,html) #lg .li{display:grid}:is(#_,html) #lg .lgr{padding-top:var(--s1);border-top:1px solid var(--line)}:is(#_,html) #lg .lgr+.lgr{margin-top:var(--s1)}:is(#_,html) #lg .lt{padding:0 12px}:is(#_,html) #lg .li{grid-template-columns:1fr 1fr;padding:0 8px}:is(#_,html) #wrap #lg :is(button.n,.tn){min-height:40px;font-size:var(--z4);line-height:var(--y4)}:is(#_,html) #lg .rd{bottom:10px}}
+@media(min-width:821px){:is(#_,html) #wrap #leg:not(.shut){max-width:100%}:is(#_,html) #lg .lh{position:absolute;right:0;top:0;padding-left:0}:is(#_,html) #lg .lh b{display:none}:is(#_,html) #lg .lgs{display:flex;flex-wrap:wrap;gap:var(--s1) 0;padding:12px 4px var(--s1) 0}:is(#_,html) #lg .lgr{padding:0 5px 0 12px}:is(#_,html) #leg:not(.shut) #lg{overflow:hidden}:is(#_,html) #lg .lgs{margin-left:-1px}:is(#_,html) #lg .lgr{border-left:1px solid var(--line)}:is(#_,html) #lg .lt{padding:0 4px;margin-bottom:4px}:is(#_,html) #lg .li{grid-template:repeat(2,28px)/auto;grid-auto-flow:column;grid-auto-columns:auto}:is(#_,html) #lg .lgr:last-child{padding-right:var(--s1)}:is(#_,html) #lg .lgr:has(.tn){padding-right:5px}}
+:is(#_,html) #lg .lgr:has(.tn){order:1}:is(#_,html) #lg .lgr:has(.tn)~.lgr,:is(#_,html) #lg .lgr:nth-child(n+2):not(:has(.tn)){order:2}
+/* 별책: 안내에서 큰 제목 바로 밑에 작은 제목이 이어진다. 목록 머리의 책 이름은 소제목 */
+:is(#_,html) #dlg h3+h3{margin-top:var(--s1);padding-top:0;border-top:0}@media(min-width:821px){:is(#_,html) #su{font-size:var(--z3);line-height:var(--y3)}}
+/* 그림과 글의 가운데(배치검사가 잡은 것): 즐겨찾기의 별, 「첫걸음」 표, 글 갈래 단추의 그림, PC 카드의 네 단추 폭, 찾기 창의 고르는 칸 묶음 */
+:is(#_,html) #card #vs-fav .vs-ic{display:grid;line-height:0}:is(#_,html) #card .meta .fm{vertical-align:-1px}@media(min-width:821px){:is(#_,html):lang(ko) #card .meta .fm{vertical-align:0}}:is(#_,html) .mj-tabs .mj-i{top:0}
+@media(min-width:821px){:is(#_,html) #card .btns>.b{padding:0 2px}}@media(max-width:820px){:is(#_,html) #mbs #ml{margin-bottom:var(--s2)}}
+@media(min-width:821px){:is(#_#_,html):lang(en) #list li[data-id] .m.s2{--ds:1.4px}}:is(#_,html):lang(ja) .mj-a .mj-n>.mj-i{top:0}
+/* 글 줄: 연필 그림과 글이 사람 얼굴과 같은 세로선에서 시작한다(최신 답사 후기 창과 같게) */
+:is(#_,html) dialog.vs .mj-a :is(.mj-n,.mj-b){padding-left:0}:is(#_,html) dialog.vs .mj-a .mj-n>.mj-i{margin-left:-1.6px}
+
+/* 지도 위 알림 셋: 영어와 일본어에만 따로 있던 크기를 없앤다 */
+@media(min-width:821px){:is(#_,html) #wrap :is(#msg,#vs-only,#nearhint){font-size:var(--z4);line-height:var(--y4)}}
+/* 지도 위의 작은 창 셋(채팅, 최신 답사 후기, 겹친 표시)은 제목도 본문 크기에 굵게. 휴대폰의 채팅은 큰 창이라 창 제목 크기 */
+:is(#_,html) #ov .oh{font-size:var(--z4);line-height:var(--y4)}:is(#_,html) #ov .oh b{font-weight:700}@media(min-width:821px){:is(#_,html) #ctw #ct-h{font-size:var(--z4);line-height:var(--y4)}}
+/* 영어 도장: 큰 글자가 원보다 넓어 끊기던 것 */
+:is(#_,html:lang(en)) .vs-stamp b{font-size:14px;letter-spacing:0;padding:0;white-space:nowrap}:is(#_,html:lang(en)) .vs-stamp i{max-width:56px}:is(#_,html:lang(en)) .vs-done .vs-stamp b{font-size:22px}
+/* 좁은 PC 창의 영어: 「기준」 단추가 길어 이름표를 덮으므로 한 줄 아래에서 시작한다 */
+@media(min-width:821px) and (max-width:960px){:is(#_#_,html):lang(en) #lg .lgs{padding-top:44px}}
+/* 쓰는 칸은 휴대폰에서 늘 16px: 더 작으면 휴대폰이 화면을 키운다 */
+@media(max-width:820px){:is(#_#_#_#_,input,textarea):not([type=checkbox],[type=radio],[type=file],[type=range]){font-size:16px;line-height:24px}}
+/* 작은 칸(첫걸음, 회원, 지금 여기·지났음·아직): 글자가 칸 한가운데. --d=아래로, --x=오른쪽으로 옮기는 만큼, --e=칸 높이에 더하는 1px. 글꼴이 글자를 칸보다 낮게, 크롬은 위로 붙여 놓아 말마다 폭마다 값이 다르다. 값은 검사/칸재기.py 로 크롬과 사파리에서 잰 것(위아래, 양옆 차 0.5px 안) */
+:is(#_#_,html):root :is(.fm,.cm-m),:is(#_#_,html):root .gr-l em{box-sizing:border-box;height:calc(var(--h) + var(--e));margin-top:var(--e);line-height:var(--l);white-space:nowrap;padding:calc(var(--p) + var(--d)) calc(var(--a) - var(--x)) calc(var(--p) - var(--d) + var(--e)) calc(var(--a) + var(--x))}
+:is(#_#_,html):root #list .fm{vertical-align:0}
+:root{--e:0px;--d:0px}:root:not(:lang(ko)){--e:1px;--d:.75px}.fm{--h:17px;--l:12px;--p:1.5px;--a:4px;--d:.15px;--x:0px;--e:0px}.cm-m{--h:20px;--l:14px;--p:2px;--a:8px;--x:.25px}.gr-l em{--h:22px;--l:14px;--p:3px;--a:8px;--x:0px}
+:lang(en) .cm-m{--x:-.35px}:lang(ja) .cm-m{--x:.1px}:lang(ko) .gr-l :is(.now,.yet) em{--x:.4px}:lang(ja) .gr-l .now em{--x:.2px}:lang(ja) .gr-l .yet em{--x:-.5px}:lang(en) .gr-l .now em{--x:.2px}:lang(en) .gr-l .yet em{--x:-.05px}:lang(en) .gr-l .did em{--x:.1px}
+@media(min-width:821px){:root{--d:0px}:root:lang(en){--d:.55px}:root:lang(ja){--e:0px;--d:.2px}.fm{--d:0px}#list .fm{--d:.15px}:lang(ko) .cm-m{--x:.25px}:lang(ja) .gr-l .yet em{--x:-.25px;--d:.55px}:lang(en) .gr-l .yet em{--x:-.3px}}
+/* ── PC: 다섯 단계 밖에 있던 글자도 같은 값을 쓴다(12-28 오후). 목록 머리, 위 필터, 지도 단추, 시대 줄, 쓰는 칸 ── */
+@media(min-width:821px){:is(#_#_,html) #side header h1#home#home,:is(#_#_,html) #side header h1 #ti{font-size:var(--z0);line-height:var(--y0)}:is(#_#_,html) #cnt#cnt span>b{font-size:var(--z2);line-height:var(--y2)}:is(#_#_,html) #cnt#cnt b>small{font-size:var(--z5)}
+:is(#_#_,html) #era button>i{font-size:var(--z5);line-height:var(--y4)}:is(#_#_,html) #leg.shut #lb,:is(#_#_,html) #two :is(#gd1,#bg1),:is(#_#_,html) #two #gd1 .짧{font-size:var(--z4)}:is(#_#_,html) #wrap .maplibregl-ctrl-attrib-inner{font-size:var(--z5)}:is(#_#_,html) .pick:not(.thp) .pk-l>div{min-height:26px}:is(#_#_,html) #vwr#vwr :is(#vs-bar button,#vs-bar .vwl){font-size:var(--z5)}
+:is(#_#_#_,html) :is(input,textarea):not([type=checkbox],[type=radio],[type=file],[type=range]){font-size:var(--z4)}}
+:is(#_,html) .vwm{position:relative;margin-left:4px;color:var(--ink);font-weight:500;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}:is(#_,html) .vwm::after{content:"";position:absolute;inset:-13px -8px}
+/* 별책의 고르는 칸 다섯: 넓은 화면에서는 필터 줄과 같은 폭에 같은 크기 다섯 칸 한 줄(마지막 「지정」만 넓던 것) */
+@media(min-width:821px){:is(#_#_#_,html) #fbar.w0:not(:has(.fth)):not(:has(#ffl)) #flt>.f:not(:has(.g-a)){left:-1px;right:-1px;width:auto;grid-template-columns:repeat(5,minmax(0,1fr))}:is(#_#_#_,html) #fbar.w0:not(:has(.fth)):not(:has(#ffl)) #flt>.f:not(:has(.g-a))>label:last-child{grid-column:auto}}
+@media(max-width:820px){.vwm{display:none}}   /* 휴대폰은 메뉴에 「첫걸음 유적지」가 있다. 확정된 화면이라 그대로 둔다 */
+/* ── 본편은 폐사지 하나(12-28): 「사지·절터」 칸이 없으니 「폐사지 상태」가 그 자리까지 쓴다 ── */
+@media(min-width:821px){:is(#_,html):root :is(#fbar.w0,#fbar.w1) .f:has(.g-a)>.c-fc{grid-area:4/2/5/4}:is(#_,html):root #fbar.w2 #flt>.f:has(.g-a)>.c-fc{grid-column:1/-1!important}}
+/* 폐사지에 지금 절이 다시 들어선 곳: 제목 오른쪽의 절 이름과 제목 밑 한 줄 */
+:is(#_,html) #card h2 .지금절{display:inline-block;max-width:100%;font-size:var(--z4);line-height:1.2;font-weight:400;letter-spacing:0;color:var(--sub);word-break:keep-all}
+/* 석탑 카드의 절 사진: 절 이야기 밑의 단추 하나와 출처 한 줄 */
+:is(#_,html) #card .절사{margin:0}:is(#_,html) #card .절사 .lk{display:block;min-height:var(--bh);padding:11px 0;border:0;color:var(--ink);font-size:var(--z4);line-height:var(--y4);text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:5px}:is(#_,html) #card .절사 small{display:block;margin:0 0 var(--s1);font-size:var(--z5);line-height:var(--y5);color:var(--sub)}
+/* 「크게 보기」 글줄이 18px 이 되어 누르는 자리가 42px 로 줄었다. 44px 를 지킨다 */
+:is(#_,html) #card .pic .lk::before{inset:-13px -8px}
+/* 폭 821~1160 의 카드 단추 넷: 그림·글·꺾쇠가 테두리에 3px 까지 붙던 것을 조금 모은다 */
+@media(min-width:821px) and (max-width:1160px){:is(#_,html) #card>.btns .gi{margin-right:2px}:is(#_,html) #card>.btns .fold::after{margin-left:3px}}
+/* 즐겨찾기 같은 잠깐 알림은 어느 폭에서나, 카드가 열려 있어도 화면 정가운데. vw.js 가 PC 에서 필터 밑으로 옮겨 적는 자리를 누른다 */
+:is(#_,html) #vwn{left:50%!important;top:50%!important;width:max-content!important;max-width:calc(100vw - 48px)!important;transform:translate(-50%,-50%)!important}

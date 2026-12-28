@@ -15,7 +15,7 @@ const 적기=()=>{if(document.documentElement.classList.contains('s'))return;재
  try{sessionStorage.setItem(열쇠,JSON.stringify({...읽(),[권]:o,권}))}catch{}};
 addEventListener('pagehide',적기);document.addEventListener('visibilitychange',()=>document.hidden&&적기());
 document.addEventListener('click',e=>{if(e.target.closest?.('a[href]'))적기()},true);
-const 되살리기=(z,그곳)=>{for(const i of 고름칸){const s=$('#'+i);for(const o of s.options)o.selected=!!o.value&&!!z.거[i]?.includes(o.value)}
+const 되살리기=(z,그곳)=>{for(const i of 고름칸){const s=$('#'+i);for(const o of s.options)o.selected=!!o.value&&!!z.거[i]?.map(v=>i=='fk'&&v=='탑'?'t':v).includes(o.value)}
  $('#q').value=z.q;if($('#fv'))$('#fv').checked=!!z.v;if($('#ds'))$('#ds').checked=!!z.w;$('#flt').open=!!z.o;draw();
  const 카=그곳||z.c;if(카&&by[카]){show(카,!!그곳||!z.m,!그곳&&!!z.d);if(!그곳){const c=$('#card');for(const p of z.p||[])c.querySelector(`.fold[aria-controls="${p}"]`)?.click();c.scrollTop=z.y;사진자리(c,z.y)}}else{cur=null;$('#card').hidden=true;mark()}
  if(!그곳){접기(!!z.g);if(map&&z.m)map.jumpTo({center:[z.m[0],z.m[1]],zoom:z.m[2]});document.body.classList.toggle('listing',!!z.l);tabs()}

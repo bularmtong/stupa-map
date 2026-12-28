@@ -6,13 +6,13 @@
 :root:root dialog.dol{background:#f3f1eb}
 :root:root dialog.dol>.ph{display:block;flex:none;width:100%;height:150px;margin:0;object-fit:cover;object-position:50% 55%}
 :root:root dialog.dol .vs-h{align-items:center;padding:8px calc(var(--mx) - 16px) 8px var(--mx);background:var(--dol) var(--dol-bg);border-top:1px solid #f7f5ef;border-bottom:4px solid var(--dol-foot);box-shadow:0 1px 0 #f3f1eb,0 3px 0 #cfcbc0}
-:root:root dialog.dol .vs-h h2{font-size:var(--f2);line-height:1.4}
+:root:root dialog.dol .vs-h h2{font-size:var(--z2);line-height:var(--y2);font-weight:700;}
 :root:root dialog.dol .vs-b{padding-top:calc(var(--s2) + 4px)}
 /* 칸 */
 .dol-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.dol-k,:root:root dialog.dol :is(.vs-r,.vs-sum>div){box-sizing:border-box;padding:12px 14px;background:var(--dol-in);border:1px solid var(--dol-line);border-bottom:4px solid var(--dol-foot)}
+.dol-k,:root:root dialog.dol :is(.vs-r,.vs-sum>div){box-sizing:border-box;padding:12px 12px;background:var(--dol-in);border:1px solid var(--dol-line);border-bottom:4px solid var(--dol-foot)}
 :root:root dialog.dol .vs-r:has(.vs-im){padding:0 0 12px}:root:root dialog.dol .vs-r:has(.vs-im) .vs-m{padding:var(--s1) 14px 0}
-.dol-t{margin:0;padding:6px 12px;background:var(--dol) var(--dol-bg);border-left:4px solid var(--dol-foot);font-size:var(--f4);font-weight:700}
+.dol-t{margin:0;padding:8px 12px;background:var(--dol) var(--dol-bg);border-left:4px solid var(--dol-foot);font-size:var(--z5);line-height:var(--y5);font-weight:700}
 /* 순위: 줄마다 층급처럼 가는 받침 */
 :root:root dialog.dol .vs-tabs button:not([aria-pressed=true]){background:var(--dol-in)}:root:root dialog.dol .vs-tabs button{border-color:var(--dol-line);border-bottom:3px solid var(--dol-foot)}:root:root dialog.dol .vs-tabs [aria-pressed=true]{border-color:var(--ink);border-bottom-color:#6d695e}
 :root:root dialog.dol .vs-rank{border-top:1px solid var(--dol-line)}:root:root dialog.dol .vs-rank button{border-bottom-color:var(--dol-line)}

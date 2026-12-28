@@ -28,13 +28,13 @@ setTimeout(()=>{if(!깊이()&&상태?.층)기록맞춤()},1000); // 새로고침
 // ════ 01_카드높이와뒤로 ════
 // 카드 높이 3단계(휴대폰): 손잡이나 제목을 끌거나 눌러서 바꾼다
 const 손잡=만들('div','sh','<button type="button" id="hd"><i></i></button>'),한줄=만들('p','one'),잡=손잡.firstChild;
-const 높이값=n=>{const H=innerHeight,W=판틀.clientHeight;return Math.min(W,n==1?Math.max(148,Math.round(H*.18)):n==2?Math.round(H*.5):W)};
+const 높이값=n=>{const H=innerHeight,W=판틀.clientHeight;return Math.min(W,n==1?140:n==2?Math.round(H*.5):W)};
 const 높이글=n=>말(['','작게','절반','전체'],['','small','half','full'],['','小','半分','全体'])[n];
 function 높이로(n,맞=true){층=n;if(!폰()||카.hidden)return;카.dataset.h=n;카.style.height='';카.style.setProperty('--ch',높이값(n)+'px');판틀.style.setProperty('--ch',높이값(n)+'px');판틀.dataset.h=n;if(n==1)카.scrollTop=0;잡.setAttribute('aria-label',말(`카드 높이 바꾸기, 지금 ${높이글(n)}`,`Change card height, now ${높이글(n)}`,`カードの高さを変える、今は${높이글(n)}`));if(맞)보이게();기록맞춤()}
 // 고른 유적이 카드나 위쪽 줄에 가리면 보이는 곳 가운데로 지도를 옮긴다
 function 보이게(){if(!map||!ready||카.hidden||층>2||!by[cur]?.지도표시)return;const 옮=()=>{if(!폰()||카.hidden||층>2||!by[cur]?.지도표시)return;const m=$('#map').getBoundingClientRect(),p=__mid(cur),위=Math.max(0,(네모('#mq .mr')?.bottom||m.top)-m.top)+34,밑=판틀.getBoundingClientRect().bottom-높이값(층)-m.top-34;if(p.x<0||p.x>m.width||p.y<-60||p.y>m.height+60)return;const dx=p.x<34?p.x-60:p.x>m.width-34?p.x-m.width+60:0,dy=p.y>밑||p.y<위?p.y-(위+밑)/2:0;if(dx||dy)map.panBy([dx,dy],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:260})};
  map.isMoving()?map.once('moveend',옮):옮()}
-function 카드꾸밈(){const x=카.querySelector(':scope>#x')||$('#x');if(!x)return;if(x.parentNode!=손잡)손잡.querySelector('#x')?.remove();if(폰()){if(!손잡.isConnected||손잡.parentNode!=카)카.prepend(손잡);if(손잡.nextSibling!=x)손잡.after(x);if(!카.querySelector('#one')){한줄.textContent=(by[cur]?.요약||'').match(/^.+?[.。!?](?=\s|$|[^\d\w])/)?.[0]||by[cur]?.요약||'';카.querySelector('h2').after(한줄)}}
+function 카드꾸밈(){const x=카.querySelector(':scope>#x')||$('#x');if(!x)return;if(x.parentNode!=손잡)손잡.querySelector('#x')?.remove();if(폰()){if(!손잡.isConnected||손잡.parentNode!=카)카.prepend(손잡);if(손잡.nextSibling!=x)손잡.after(x);if(!카.querySelector('#one')){한줄.textContent=by[cur]?.문장?.[0]||(by[cur]?.요약||'').match(/^.+?[.。!?](?=\s|$|[^\d\w])/)?.[0]||by[cur]?.요약||'';카.querySelector('h2').after(한줄)}}
  else{if(손잡.isConnected)카.prepend(x);손잡.remove();한줄.remove();delete 카.dataset.h;delete 판틀.dataset.h;카.style.height=''}}
 const 본show1=show;show=(id,...a)=>{const 열림=!카.hidden,앞층=층,받은=다음층;다음층=0;const 되=상태?.층&&상태.곳==id&&!열림&&!남의창(상태)?Math.min(3,상태.층):0;본show1(id,...a);if(카.hidden)return;카드꾸밈();if(!열림)층=0;높이로(받은||(a[1]?3:0)||되||(열림&&앞층==1?1:2))};
 new MutationObserver(()=>{if(카.hidden){층=0;delete 판틀.dataset.h;카.style.height='';기록맞춤()}}).observe(카,{attributes:true,attributeFilter:['hidden']});
@@ -96,7 +96,7 @@ function 가까운(){let 곳=null,잰=false;if(내자리&&!$('#nearbar').hidden)
  return 곳?[잰,L.filter(r=>r.지도표시&&r.칸!=4&&r.칸!=5).map(r=>[거리(곳,r),r]).sort((a,b)=>a[0]-b[0]).slice(0,5)]:null}
 const 빈판=만들('div','no0');빈판.hidden=true;판틀.append(빈판);
 function 없음그림(){const li=$('#list li.none');빈판.hidden=true;if(!li||shown.length)return;const 걸=조건들();if(!걸.length)return;
- const 단=걸.map(([글,꺼],k)=>{const 되돌림=꺼(),n=셈();되돌림();return[n,`<button type="button" class="b" data-k="${k}"><span>${esc(글)} ${말('빼기','remove','を外す')}</span><small>${곳글(n)}</small></button>`]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')+(걸.length>1?`<button type="button" class="txt" data-k="all">${말('조건 모두 지우기','Clear all filters','条件をすべて消す')}</button>`:'');
+ const 단=걸.map(([글,꺼],k)=>{const 되돌림=꺼(),n=셈();되돌림();return[n,`<button type="button" class="b" data-k="${k}"><span>${esc(글)} ${말('빼기','remove','を外す')}</span><small>${곳글(n)}</small></button>`]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')+(걸.length>1?`<button type="button" class="txt" data-k="all">${말('초기화','Reset','リセット')}</button>`:'');
  const 누름=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k==null)return;e.stopPropagation();if(k=='all')$('#reset').click();else 걸[+k][2]();(폰()&&!document.body.classList.contains('listing')?$('#mi'):$('#q')).blur()};
  const 글=말('맞는 곳이 없습니다. 조건을 하나씩 빼 보세요.','No places match. Try removing a filter.','合う場所がありません。条件を一つずつ外してみてください。');li.querySelector('p').textContent=글;
  li.insertAdjacentHTML('beforeend',`<div class="nb">${단}</div>`);li.onclick=누름;const 곁=가까운();
@@ -132,7 +132,7 @@ const 찾칸=만들('div','mq',`<div class="mr"><label class="mi"><svg width="19
 const 글칸=찾칸.querySelector('#mi'),빼기=찾칸.querySelector('#mx'),줄칸=찾칸.querySelector('.mc'),답칸=찾칸.querySelector('#ml');글칸.placeholder=말('이름, 동네, 인물로 찾기','Name, place or person','名前、地名、人物');글칸.setAttribute('aria-label',말('지도에서 유적 찾기','Find a place on the map','地図で遺跡を探す'));답칸.setAttribute('aria-label',말('찾은 유적','Places found','見つかった遺跡'));빼기.setAttribute('aria-label',말('찾기 지우기','Clear search','検索を消す'));줄칸.setAttribute('aria-label',말('빠른 필터','Quick filters','クイックフィルター'));
 // 빠른 필터: 값은 원래 고르기 칸에만 있다. 여기서는 그 칸을 켜고 끄기만 한다
 const 칸켬=(i,v)=>v.every(x=>고른(i)?.includes(x)),칸바꿈=(i,v)=>{const s=$('#'+i),켬=!칸켬(i,v);for(const o of s.options)if(!o.value)o.selected=false;else if(v.includes(o.value))o.selected=켬;s.dispatchEvent(new Event('change',{bubbles:true}))};
-const 빠른=[...(SUB?[[말('볼 것이 남은 곳'),'fc',['v']],['사지','fn',['사지']],['절터','fn',['절터']]]:[[말('국보·보물','Treasures','国宝・宝物'),'fd',['국보','보물']],$('#fo')&&['추천 첫걸음','ff',['1']],[말('석탑','Pagodas','石塔'),'fk',['탑']],[말('폐사지','Temple sites','廃寺址'),'fk',['절터']]]).filter(x=>x&&$('#'+x[1])),...($('#ft')?[[말('테마','Themes','テーマ'),'ft']]:[])];
+const 빠른=[...(SUB?[[말('볼 것이 남은 곳'),'fc',['v']],['사지','fn',['사지']],['절터','fn',['절터']]]:[[말('국보·보물','Treasures','国宝・宝物'),'fd',['국보','보물']],$('#fo')&&['추천 첫걸음','ff',['1']],[말('석탑','Pagodas','石塔'),'fk',['t']],[말('폐사지','Temple sites','廃寺址'),'fk',['절터']]]).filter(x=>x&&$('#'+x[1])),...($('#ft')?[[말('테마','Themes','テーマ'),'ft']]:[])];
 for(const [글,i,v] of 빠른){const b=만들('button','',esc(글));if(v){b.onclick=()=>칸바꿈(i,v)}else{b.className='th';b.setAttribute('aria-haspopup','dialog');b.onclick=e=>{e.stopPropagation();단추들.ft.click()}}b.dataset.q=i+(v||'');줄칸.append(b)}
 const 빠른표=()=>[...줄칸.children].forEach((b,k)=>{const [,i,v]=빠른[k];b.setAttribute('aria-pressed',v?칸켬(i,v):!!고른(i))});
 const 본draw9=draw;draw=k=>{본draw9(k);빠른표()};빠른표();

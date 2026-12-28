@@ -1,0 +1,80 @@
+:is(#_#_#_,html) #card{--g:16px;--k:36px;padding:0 var(--mx) var(--mx)}
+@media(min-width:821px){:is(#_#_#_,html) #card{padding-bottom:0}:is(#_#_#_,html) #card::after{content:"";display:block;flex:none;height:var(--mx);order:99}}
+:is(#_#_#_,html) #card>*{margin:0}
+:is(#_#_#_,html) #card>:is(.pic,.btns,#more,#vs-card,#jg-card,#cm){margin-top:var(--g)}
+:is(#_#_#_,html) #card>:is(.nt,.sj){margin-top:8px}
+:is(#_#_#_,html) #card>.co{display:none}
+#cdt{display:flex;justify-content:flex-end;position:sticky;top:0;z-index:5;box-sizing:border-box;height:calc(var(--mx) + var(--o) + var(--y1) + 4px);background:var(--card);padding-top:0}
+:is(#_#_#_,html) #card #cdt{margin:0 calc(-1*var(--mx)) calc(-4px - var(--y1));padding-right:calc(var(--mx) - 12px)}
+:is(#_#_#_,html) #card #cdt>button{position:static;translate:0 calc(var(--mx) + var(--o) + var(--y1)/2 - 22px);flex:none;display:flex;align-items:center;justify-content:center;width:40px;min-width:0;height:44px;margin:0;padding:0;border:0;background:none}
+:is(#_#_#_,html) #card #cdt>button svg{display:block;width:20px;height:20px;stroke-width:1.5}
+:is(#_#_#_,html) #card #cdt>button>span:not(.vs-ic){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(#_#_#_,html) #card #cdt>#x::before{width:20px;height:20px;margin:0;-webkit-mask-size:16px;mask-size:16px}
+@media(hover:hover){:is(#_#_#_,html) #card #cdt>button:hover{background:var(--soft)}}
+:is(#_#_#_,html) #card>h2{position:relative;z-index:6;margin:0 116px 0 0;font-size:var(--z1);line-height:var(--y1)}
+:is(#_#_#_,html) #card>.meta{margin-top:4px;padding:0;font-size:var(--z5);line-height:var(--y5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .fm{margin-left:6px}
+:is(#_#_#_,html) #card{--t1:5px;--t:-7.1px;--e:5px;--o:0px}:is(#_#_#_,html):lang(en) #card{--t1:6px;--t:-5.4px;--e:5.5px}
+:is(#_#_#_,html) #card>.meta{height:var(--y5)}:is(#_#_#_,html) #card>.meta+.meta{margin-top:var(--t1)}:is(#_#_#_,html) #card>.meta:not(:has(+.meta)){margin-bottom:var(--t)}
+:is(#_#_#_,html) #card>#sh{position:sticky;top:0;z-index:7;height:0;margin:0;background:none}
+:is(#_#_#_,html) #card #hd{height:20px;width:96px;margin-left:-48px}:is(#_#_#_,html) #card #hd i{margin-top:8px}
+:is(#_#_#_,html) #card>:is(.sum,.now,.no){position:relative;top:calc(-1*var(--e));margin-top:var(--g);margin-bottom:calc(-2*var(--e))}
+:is(#_#_#_,html) #card>.cau{position:relative;top:-3px;margin-top:var(--g);margin-bottom:-6px}
+:is(#_#_#_,html) #card :is(.sum,.now,.no,.see){font-size:var(--z4);line-height:var(--y4);padding:0}
+:is(#_#_#_,html) #card :is(.cau,.nt),:is(#_#_#_,html) #card .pic .lk,:is(#_#_#_,html) #card .sjs,:is(#_#_#_,html) #card .sjs *{font-size:var(--z5);line-height:var(--y5)}
+:is(#_#_#_,html) #card .pic .lk{margin:4px 0 0}
+:is(#_#_#_,html) #card .pic .ps{gap:8px}:is(#_#_#_,html) #card .pic.side .ps{gap:16px}
+:is(#_#_#_,html) #card .pic.side .sd{justify-content:center}:is(#_#_#_,html) #card .pic.side .sd>*{margin:0}:is(#_#_#_,html) #card .pic.side .sd>*+*{margin-top:8px}
+:is(#_#_#_,html) #card>.btns{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
+:is(#_#_#_,html) #card>.btns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#_#_#_,html) #card>.btns>.b{order:0;min-width:0;min-height:0;height:var(--k);padding:0 2px;font-size:var(--z5);line-height:var(--y5);font-weight:500;letter-spacing:-.02em;white-space:nowrap;border-color:#8b8980}
+:is(#_#_#_,html) #card>.btns>.pan{order:9;grid-column:1/-1}
+:is(#_#_#_,html) #card :is(.vs-go,.jg-go,#cm .b,.vs-more,#cm .cm-more){box-sizing:border-box;position:relative;height:auto;min-height:var(--k);margin:0;padding:0 8px;font-size:var(--z4);line-height:var(--y4);font-weight:500}
+:is(#_#_#_,html) #card :is(.btns>.b,.vs-go,.jg-go,#cm .cm-g .b)::before{content:"";position:absolute;inset:-4px 0}
+:is(#_#_#_,html) #card>.btns>.b .gi{display:none}:is(#_#_#_,html) #card #vs-card .vs-go{display:flex;justify-content:center;width:100%}
+:is(#_#_#_,html) #card .pan{font-size:var(--z4);line-height:var(--y4);padding:0 12px}:is(#_#_#_,html) #card .pan .go b,:is(#_#_#_,html) #card .pan .nt{font-size:var(--z5)!important;line-height:var(--y5)}:is(#_#_#_,html) #card .pan :is(a,button){font-size:var(--z4);line-height:var(--y4)}
+.cdq{display:inline-flex;align-items:center;min-height:44px;padding:0 0 0 16px;border:0;background:none;color:var(--ink);font:inherit;font-weight:500;white-space:nowrap;text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:4px}
+.cdqr{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:16px;padding:0 0 12px}.cdqr svg{display:block;width:112px;height:112px}.cdqr p{margin:0;font-size:var(--z5);line-height:var(--y5);color:var(--sub)}.pan .cdqr+.go{border-top:1px solid var(--line)}
+.pan .cdon{font-weight:700!important;text-decoration:underline;text-underline-offset:4px}
+:is(#_#_#_,html) #card :is(#vs-card,#cm){padding:0;border:0}
+:is(#_#_#_,html) #card #vs-card .vs-cl{margin-top:0}:is(#_#_#_,html) #card #vs-card>*+*{margin-top:8px}:is(#_#_#_,html) #card #vs-card>.vs-cl:empty{display:none}:is(#_#_#_,html) #card #vs-card>h3{margin-top:var(--g)}:is(#_#_#_,html) #card #vs-card>h3+*{margin-top:0}
+:is(#_#_#_,html) #card :is(#vs-card,#cm)>h3,:is(#_#_#_,html) #card #more>.cdh{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;margin-bottom:8px;padding:0 12px;border:0;box-shadow:inset 0 0 0 1px #c3c0b6;background:#eae8e1;font-family:var(--go);font-size:var(--z3);line-height:var(--y3);font-weight:700}
+:is(#_#_#_,html) #card :is(#vs-card,#cm)>h3 small,:is(#_#_#_,html) #card #vs-card h3 small{font-size:var(--z5);line-height:var(--y5);font-weight:400}
+:is(#_#_#_,html) #card :is(.vs-c1,.cm-b){font-size:var(--z4);line-height:var(--y4)}
+:is(#_#_#_,html) #card :is(.fine,.vs-pk,.cm-h,.cm-h b,.cm-u,.cm-x,.cm-w,.cm-ok,.vs-e,.cm-k .txt){font-size:var(--z5);line-height:var(--y5)}
+:is(#_#_#_,html) #card #vs-card .vs-cl>:is(.vs-pk,.fine),:is(#_#_#_,html) #card #vs-card .vs-list>.vs-r,:is(#_#_#_,html) #card #cm .cm-l>li{padding-left:12px;padding-right:12px}
+:is(#_#_#_,html) #card #cm .cm-f{gap:8px;margin:0;padding:0;border:0}:is(#_#_#_,html) #card #cm .cm-l:not(:empty)~.cm-f{margin-top:16px}
+:is(#_#_#_,html) #card #cm .cm-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:is(#_#_#_,html) #card #cm .cm-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}:is(#_#_#_,html) #card #cm .cm-g>input{grid-column:span 3}
+:is(#_#_#_,html) #card #cm input{box-sizing:border-box;height:var(--k);padding:0 11px}:is(#_#_#_,html) #card #cm input::placeholder{font-size:var(--z4)}
+:is(#_#_#_,html) #card #cm .cm-f:not(.on)>.fine:not(.cm-k){display:none}:is(#_#_#_,html) #card #cm .cm-f{display:grid}#cm .cm-f>*{scroll-margin-bottom:16px}#cm .cm-f>:not(.cm-2){order:2}#cm .cm-f>.fine:not(.cm-k){order:1}:is(#_#_#_,html) #card #cm .cm-k{margin:0}:is(#_#_#_,html) #card #cm .cm-k .txt{min-height:0;padding:0}
+@media(min-width:821px){:is(#_#_#_,html) #card>.now{order:0}:is(#_#_#_,html) #card #cm input{font-size:var(--z4)}}
+:is(#_#_#_,html) #card #more h3:not(.cdh){font-family:var(--go);font-size:var(--z3);line-height:var(--y3);margin:var(--g) 0 8px;padding:0;border:0}:is(#_#_#_,html) #card #more .cdh+h3{margin-top:0}
+:is(#_#_#_,html) #card #more :is(p,dl,dd,li,.lk,li a){font-size:var(--z4);line-height:var(--y4)}:is(#_#_#_,html) #card #more p{margin:0 0 8px}:is(#_#_#_,html) #card #more p:last-of-type{margin-bottom:0}
+:is(#_#_#_,html) #card #more dt{font-size:var(--z5);line-height:var(--y5)}:is(#_#_#_,html) #card #more dl{align-items:baseline}:is(#_#_#_,html) #card #more dl{gap:4px 16px}
+:is(#_#_#_,html) #card #more .srcx{margin:var(--g) 0 0;padding:0;border:0}:is(#_#_#_,html) #card #more .srcx b{font-size:var(--z3);line-height:var(--y3)}:is(#_#_#_,html) #card #more .srcx :is(li,li a,.so,.sx){font-size:var(--z5)!important;line-height:var(--y5)}
+:is(#_#_#_,html) #card>#more:last-child>:last-child{margin-bottom:0}
+:is(#_#_#_,html) #card #more>:not(.cdh,#_){padding-left:12px;padding-right:12px}
+@media(max-width:820px){:is(#_#_#_,html) #card{--o:12px}:is(#_#_#_,html) #card>.btns{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#_#_#_,html) #card>.btns.n3{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#_#_#_,html) #card>.btns>.b{order:3}:is(#_#_#_,html) #card>.btns>.b.w2{grid-column:span 2}
+:is(#_#_#_,html) #card>.btns>[aria-controls=gr]{order:0}:is(#_#_#_,html) #card>.btns>#mbgo{display:flex;align-items:center;justify-content:center;order:1;border-color:var(--ink);background:var(--ink);color:#f6f5f1}
+:is(#_#_#_,html) #card #vs-card .vs-go{display:none}:is(#_#_#_,html) #card #vs-card:not(:has(>:not(.vs-go,:empty))){margin-top:0}:is(#_#_#_,html) #card #vs-card>.vs-go+*{margin-top:0}}
+@media(max-width:820px){:is(#_#_#_,html) #card[data-h="1"]{padding-bottom:0}:is(#_#_#_,html) #card[data-h="1"]>*:not(#sh,#cdt,h2,#one,.btns){display:none}:is(#_#_#_,html) #card[data-h="1"]>#cdt{display:flex}:is(#_#_#_,html) #card[data-h="1"]>#one{margin:4px 0 var(--t);font-size:var(--z5);line-height:var(--y5)}
+:is(#_#_#_,html) #card[data-h="1"]>h2{margin-right:116px}:is(#_#_#_,html) #card[data-h="1"]>.btns{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#_#_#_,html) #card[data-h="1"]>.btns>.b.w2{grid-column:auto}:is(#_#_#_,html) #card[data-h="1"]>.btns>.b{min-height:0}:is(#_#_#_,html) #card[data-h="1"]>.btns>#mbgo{display:flex;order:1}:is(#_#_#_,html) #card[data-h="1"]>.btns>.b:not([aria-controls=gr],#mbgo){display:none}}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p){display:grid;grid-template-columns:auto 62px 22px 36px;grid-template-rows:22px;column-gap:0;align-items:center;justify-content:end;font-size:11px;line-height:22px;color:#6b6860;letter-spacing:0}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>*{grid-row:1;font-size:inherit;line-height:inherit}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>span{grid-column:2;justify-self:end;margin:0}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>:is(.vs-rt,.cm-x):not(.vs-si){grid-column:1;min-width:0;margin:0 8px 0 0;color:inherit;font-size:inherit;line-height:inherit;position:relative}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>:is(.vs-rt,.cm-x):not(.vs-si)::before{content:"";position:absolute;inset:0 -4px 0 -12px}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.vs-si{grid-column:3;width:13px;color:inherit;margin:0 0 0 5px;justify-self:start}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.vs-si::before{inset:0 -2px 0 -29px}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.mj-p{grid-column:4;display:grid;grid-template-columns:13px 21px;gap:2px;margin:0;padding:0;font-size:inherit;color:inherit}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.mj-p::before{inset:0 -8px 0 -2px}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.mj-p[aria-pressed=true]{color:#b0392b}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p) svg{position:relative;top:-.7px;width:13px;height:13px}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.vs-si svg path{transform:translateY(.9px)}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.mj-p b{font-weight:500;text-align:left;font-size:inherit;color:inherit}
+:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>span.n1{margin-right:-1.9px;letter-spacing:.15px}:is(#_#_#_#_,html) .vs-ft:has(.vs-si,.mj-p)>.mj-p b.n1{margin-left:-.7px}
+:is(#_#_#_,html) .vs-pk .vs-5{position:relative;top:2px}:is(#_#_#_,html) .vs-pk>span>.vs-star{position:relative;top:-.15px}
+:is(#_#_#_,html) .vs-bt{display:flex;align-items:center;justify-content:space-between;gap:8px;height:22px;margin-top:4px}:is(#_#_#_#_,html) .vs-bt>.vs-pk{flex:none;margin:0;font-size:11px;line-height:22px;clip-path:none}
+:is(#_#_#_,html) :is(.vs-tp,.mj-a) .vs-face:not(.vs-grid .vs-face){width:24px;height:24px}:is(#_#_#_,html) .vs-tp:not(.vs-grid .vs-tp){margin-bottom:4px}:is(#_#_#_,html) .vs-tp>.vs-by>.txt{flex:0 1 auto;margin:-10px 0;font-weight:700}:is(#_#_#_,html) .vs-by{align-items:center}:is(#_#_#_,html) :is(.vs-tp,.mj-f) .gr-b{--n:12px!important;right:-3px;bottom:-1px}
+:is(#_#_#_,html) #card #cm .cm-l .cm-b{margin-top:4px}
+:is(#_#_#_,html) #card #vs-card .vs-cl>.vs-pk:not(:first-child){margin-top:8px}
+.vs-mk{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:44px;margin:-11px 0 -11px -8px;padding:0;border:0;background:none;color:#6b6860;cursor:help}.vs-mk svg{display:block}
+.vs-mk>span{position:absolute;z-index:7;left:100%;top:10px;padding:0 8px;background:var(--ink);color:#fbfaf6;font-size:var(--z5);line-height:24px;font-weight:400;white-space:nowrap;visibility:hidden;pointer-events:none}.vs-mk:is(.on,:focus-visible)>span{visibility:visible}@media(hover:hover){.vs-mk:hover>span{visibility:visible}}
+:is(#_#_#_,html) #card #cm .cm-l .cm-h{min-height:24px}:is(#_#_#_,html) #card #cm .cm-u{display:inline-flex;align-items:center;gap:8px;margin:-10px 0;text-decoration:none}.cm-u>span:last-child{text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:3px}
+:is(#_#_#_,html) :is(.cm-u,.cd-m) .vs-face{width:24px;height:24px}:is(.cm-u,.cd-m) .gr-b{display:none}
+.mj-f .cd-m{display:inline-flex;align-items:center;gap:8px}.cd-m>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis}.cd-s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/*기본설명*/:is(#_#_#_,html) #card .pic.side .sum,:is(#_#_#_,html):lang(ja) #card .sum{text-wrap:wrap}
