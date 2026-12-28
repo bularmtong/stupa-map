@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://stupa.co.kr/sitemap.xml
