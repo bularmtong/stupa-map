@@ -5,7 +5,7 @@
 // 티맵=휴대폰 앱을 부르는 주소(tmap://route). 앱이 있는 휴대폰에서만 뜻이 있어 컴퓨터에서는 네이버와 함께 숨긴다
 (()=>{const 폰=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,안드=/Android/.test(navigator.userAgent),앱안=/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(|Line\/|; wv\)/i.test(navigator.userAgent);
 const 이름=r=>(r.찾는말||r._ko).replace(/[,()·/#?%&]/g,' ').replace(/\s+/g,' ').trim();
-const 길={폰,네이버:r=>`nmap://navigation?dlat=${r.위도}&dlng=${r.경도}&dname=${encodeURIComponent(이름(r))}&appname=https%3A%2F%2Fbularmtong.github.io%2Fstupa-map%2F`,카카오:r=>`https://map.kakao.com/link/to/${encodeURIComponent(이름(r))},${r.위도},${r.경도}`,티맵:r=>`tmap://route?goalname=${encodeURIComponent(이름(r))}&goalx=${r.경도}&goaly=${r.위도}`,
+const 길={폰,네이버:r=>`nmap://navigation?dlat=${r.위도}&dlng=${r.경도}&dname=${encodeURIComponent(이름(r))}&appname=https%3A%2F%2Fstupa.kr%2F`,카카오:r=>`https://map.kakao.com/link/to/${encodeURIComponent(이름(r))},${r.위도},${r.경도}`,티맵:r=>`tmap://route?goalname=${encodeURIComponent(이름(r))}&goalx=${r.경도}&goaly=${r.위도}`,
  보이기:터=>{if(폰)for(const a of 터.querySelectorAll('a[data-tmap],a[data-nmap]')){a.hidden=false;if(안드&&a.dataset.nmap!=null)a.href=a.getAttribute('href').replace(/^nmap:(.*)$/,'intent:$1#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end')}},
  안내:r=>`<a data-nmap hidden aria-label="네이버 지도 앱으로 길 안내" href="${길.네이버(r).replace(/&/g,'&amp;')}">${길.그림.네}네이버 지도</a><a target="_blank" rel="noopener" aria-label="카카오맵으로 길 안내, 새 창" href="${길.카카오(r)}">${길.그림.카}카카오맵</a><a data-tmap hidden aria-label="티맵 앱으로 길 안내" href="${길.티맵(r).replace(/&/g,'&amp;')}">${길.그림.티}티맵</a>`,
  // 누르면 아래로 펼쳐지는 단추. 단추 바로 뒤에 내용이 있어 글쇠와 화면 읽기의 차례가 그대로 이어진다. 유적 페이지(만들기.py)와 같은 모양
