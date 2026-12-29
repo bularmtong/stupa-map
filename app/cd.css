@@ -77,4 +77,15 @@
 :is(#_#_#_,html) #card #cm .cm-l .cm-h{min-height:24px}:is(#_#_#_,html) #card #cm .cm-u{display:inline-flex;align-items:center;gap:8px;margin:-10px 0;text-decoration:none}.cm-u>span:last-child{text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:3px}
 :is(#_#_#_,html) :is(.cm-u,.cd-m) .vs-face{width:24px;height:24px}:is(.cm-u,.cd-m) .gr-b{display:none}
 .mj-f .cd-m{display:inline-flex;align-items:center;gap:8px}.cd-m>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis}.cd-s{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:is(#_#_#_,html) #card #jg-card{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 12px;border:1px solid var(--line)}
+#jg-card .jg-i{flex:none;width:36px;color:var(--ink);line-height:0}#jg-card .jg-t{flex:1;min-width:0}#jg-card .jg-h{display:flex;align-items:center;gap:0;height:22px;min-width:0}
+:is(#_#_#_,html) #card #jg-card b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--z4);line-height:var(--y4);font-weight:700}
+:is(#_#_#_,html) #card #jg-card .jg-s{min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--z5);line-height:var(--y5);color:var(--sub);letter-spacing:-.02em}
+:is(#_#_#_,html) #card #jg-card .jg-w{display:flex;max-width:100%;min-height:0;height:22px;padding:0;border:0;background:none;color:var(--ink);text-align:left}
+:is(#_#_#_,html) #card #jg-card .jg-go{flex:none;justify-content:center;width:80px;height:36px;padding:0 4px;white-space:nowrap}
+:is(#_#_#_,html) #card #jg-card .jg-q{position:relative;flex:none;display:grid;place-items:center;width:24px;height:22px;min-height:0;margin:0;padding:0;border:0;background:none;color:var(--sub);cursor:help}#jg-card .jg-q::before{content:"";position:absolute;inset:-11px -10px}
+#jg-card .jg-tip{position:absolute;left:-1px;right:-1px;bottom:calc(100% + 4px);z-index:6;box-sizing:border-box;padding:12px 12px 4px;border:1px solid var(--ink);background:var(--card);font-size:var(--z4);line-height:var(--y4)}#jg-card .jg-tip.밑{bottom:auto;top:calc(100% + 4px)}#jg-card .jg-tip[hidden]{display:none}#jg-card .jg-tip::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px}
+:is(#_#_#_,html) #card #jg-card .jg-tip p{margin:0;font-size:var(--z4);line-height:var(--y4)}:is(#_#_#_,html) #card #jg-card .jg-tip p+p{margin-top:8px}
+:is(#_#_#_,html) #card #jg-card .jg-tip a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:var(--z4);line-height:var(--y4);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+html:lang(en) #jg-card .jg-s{letter-spacing:-.03em}
 /*기본설명*/:is(#_#_#_,html) #card .pic.side .sum,:is(#_#_#_,html):lang(ja) #card .sum{text-wrap:wrap}

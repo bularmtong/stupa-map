@@ -34,7 +34,7 @@ const 필단=$('#mbf'),메단=$('#mbm'),록단=$('#mbl');
 const 보는중=()=>$('#vs-only')?.hidden===false;
 const 셈=()=>고름칸.reduce((n,i)=>n+(고른(i)?.length||0),0)+($('#fv')?.checked?1:0)+($('#ds')?.checked?1:0)+(보는중()?1:0)+(찾.value.trim()?1:0);
 // ── 목록은 늘 지금 지도에 보이는 유적만 ── 지도의 표시가 찍히는 자리(흐린 절터는 흐린 자리)로 센다. 지도에 자리가 없는 유적은 이름으로 찾았거나 즐겨찾기만 볼 때 전처럼 함께 나온다
-const 목=()=>폰()&&몸.classList.contains('listing'),안=r=>{const b=map?.getBounds();return!b||r.지도표시&&r.경도>=b.getWest()&&r.경도<=b.getEast()&&r._y>=b.getSouth()&&r._y<=b.getNorth()};
+let 범=0;if(map)map.on('move',()=>범=0);const 목=()=>폰()&&몸.classList.contains('listing'),안=r=>{if(!범){const b=map?.getBounds();범=b?[b.getWest(),b.getEast(),b.getSouth(),b.getNorth()]:[];queueMicrotask(()=>범=0)}return!범.length||r.지도표시&&r.경도>=범[0]&&r.경도<=범[1]&&r._y>=범[2]&&r._y<=범[3]};
 // 「내 주변」이 켜져 있으면 지도 범위로 자르지 않고 가까운 차례 그대로 모두 보인다(경주처럼 화면 안에 유적이 없어도 목록이 비지 않게)
 const 잘=()=>목()&&$('#nearbar')?.hidden!==false;
 const 전체=()=>잘()?L.filter(hit).filter(r=>r.지도표시||별만(r)||q&&q.every(w=>r._nm.includes(w))):shown;

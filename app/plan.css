@@ -1,7 +1,4 @@
 
-/* ════ 00_공통 ════ */
-
-/* ════ 01_카드높이와뒤로 ════ */
 #sh,#one{display:none}
 @media(max-width:820px){
 :root:root:root #card{height:var(--ch,50dvh);max-height:100%;padding-top:0;transition:height .32s var(--ease);overscroll-behavior:contain}
@@ -11,7 +8,6 @@
 :root:root:root #x{top:17px;right:calc(var(--mx) - 12px);background:var(--card)}
 :root:root #card #vs-fav{top:17px}
 :root:root #card h2{touch-action:none}
-/* 작게: 이름, 한 줄, 단추만 */
 :root:root:root #card[data-h="1"]{overflow:hidden;padding-bottom:0}
 :root:root:root #card[data-h="1"]>*:not(#sh,#x,h2,#one,.btns){display:none}
 :root:root:root #card[data-h="1"] h2{margin-right:44px;font-size:var(--z1);line-height:var(--y1);font-weight:700;gap:8px}
@@ -19,33 +15,22 @@
 :root:root:root #card[data-h="1"] h2 .ic{width:22px;height:22px;flex:none}
 :root:root:root #card[data-h="1"]>#one{display:block;margin:2px 0 0;font-size:var(--z4);line-height:var(--y4);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root:root:root #card[data-h="1"]>.btns{margin-top:8px}:root:root:root #card[data-h="1"]>.btns>.b{min-height:44px}
-/* 카드가 낮을 때는 확대 단추와 지도 출처가 카드 위로 올라온다 */
 #wrap[data-h="1"]:has(#card:not([hidden])) .maplibregl-ctrl-top-left{bottom:calc(var(--ch) - 50px + 22px)}
 #wrap[data-h]:has(#card:not([hidden])) .maplibregl-ctrl-bottom-right{bottom:calc(var(--ch) - 50px)}
 }
 @media(max-width:820px) and (prefers-reduced-motion:reduce){:root:root:root #card{transition:none}}
-
-/* ════ 03_이지역 ════ */
 #ar{position:absolute;z-index:1;display:flex;max-width:calc(100% - 24px)}#ar button{height:40px;padding:0 12px;border:1px solid #8b8980;background:var(--card);font-size:var(--z4);line-height:var(--y4);font-weight:500;white-space:nowrap;letter-spacing:-.02em;color:var(--ink)}#ar button+button{margin-left:-1px}#ar .ag{border-color:var(--ink);background:var(--ink);color:#f6f5f1}#ar button:disabled{cursor:default}
 @media(hover:hover){#ar button:not(:disabled):not(.ag):hover{background:var(--soft)}}
 #arl{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:0 var(--mx);padding:4px 0;border-top:1px solid var(--line);font-size:var(--z5);line-height:var(--y5);color:var(--sub)}#arl .txt{min-height:36px}
 @media(max-width:820px){#arl{order:1}#arl .txt{min-height:44px}#ar button{position:relative}#ar button::before{content:"";position:absolute;inset:-3px 0}#wrap:has(:is(#card:not([hidden]),#leg:not(.shut),#mq.on)) #ar{display:none}}
-
-/* ════ 05_공유 ════ */
 #sr{position:absolute;right:calc(var(--mx) + 118px);top:12px;height:44px;z-index:2;display:flex;align-items:center;gap:4px;padding:0 4px;border:0;background:none;font-size:var(--z5);line-height:var(--y5);font-weight:500;white-space:nowrap;color:var(--ink)}#sr svg{width:20px;height:20px}
 @media(hover:hover){#sr:hover{background:var(--soft)}}:root:root #card:has(#sr) .co{margin-right:196px}
 @media(max-width:820px){:root:root #card #sr{top:17px;right:calc(var(--mx) + 118px)}}
 @media(max-width:430px){#sr span{display:none}#sr{width:40px;justify-content:center}:root:root #card #sr{right:calc(var(--mx) + 114px)}:root:root #card:has(#sr) .co{margin-right:156px}}
-
-/* ════ 06_없을때 ════ */
 #no0{display:none}.nb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nb .b{min-height:44px;padding:4px 12px;gap:8px;font-size:var(--z4);line-height:var(--y4);font-weight:500;text-align:left}.nb small{font-size:var(--z5);line-height:var(--y5);color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}.nb .txt,:root:root #list .none .nb .txt{min-height:44px;padding:0;flex-basis:100%;text-align:left;justify-content:flex-start}
 :root:root #list .none .nb button{width:auto}:root:root #list .none .nb .b{border:1px solid #8b8980;background:var(--card)}:root:root #list .none .nb button::before{display:none}
 #list .nh{padding:16px 12px 8px;font-size:var(--z3);line-height:var(--y3);font-weight:700;letter-spacing:-.02em;border-top:1px solid var(--line)}
 @media(max-width:820px){#no0:not([hidden]){display:block;position:absolute;left:12px;right:12px;z-index:2;padding:12px 12px 12px;border:1px solid #8b8980;background:var(--card)}#no0 p{margin:0;font-size:var(--z4);line-height:var(--y4);}#wrap:has(:is(#card:not([hidden]),#leg:not(.shut),#mq.on)) #no0{display:none}:root:root #list .nh{padding-left:var(--mx)}}
-
-/* ════ 07_국보보물크게 ════ */
-
-/* ════ 08_위성 ════ */
 #wrap #sat{display:grid;place-items:center;align-content:center;gap:1px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 11px/1 var(--go);letter-spacing:-.02em}#wrap #sat[aria-pressed=true]{background:var(--ink);color:#f6f5f1}
 #map.sat .maplibregl-ctrl-attrib{max-width:176px;line-height:1.4;background:rgba(248,247,244,.9)}
 @media(min-width:821px){#wrap .maplibregl-ctrl-top-left .maplibregl-ctrl:has(>#sat){position:absolute;left:0;top:272px}}
@@ -53,8 +38,6 @@
 @media(max-width:820px) and (max-height:560px){#wrap:not(:has(#card:not([hidden]))) #lang{left:64px;bottom:84px}}
 @media(min-width:1200px){#wrap:has(#leg.shut) #map.sat .maplibregl-ctrl-attrib{max-width:430px}}
 @media(min-width:1700px){#wrap #map.sat .maplibregl-ctrl-attrib{max-width:430px}}
-
-/* ════ 09_지도위검색 ════ */
 #mq{display:none}#ovi{position:absolute;left:0;top:0;pointer-events:none;z-index:1}#ovi svg{display:block}
 @media(max-width:820px){
 #find{display:none!important}
@@ -74,15 +57,9 @@
 #wrap:has(#card:not([hidden])) #lang{top:66px}
 #wrap #nearhint:not([hidden]),#wrap #msg{top:112px}#wrap #vs-only{top:112px}
 }
-
-/* ════ 10_테마여백 ════ */
-
-/* ════ 11_겹친표시 ════ */
 #ov{position:absolute;z-index:5;display:flex;flex-direction:column;width:max-content;min-width:210px;max-width:min(330px,calc(100% - 24px));border:1px solid #8b8980;background:var(--card);box-shadow:0 14px 40px rgba(25,25,20,.2)}
 #ov .oh{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 0 0 12px;border-bottom:1px solid var(--line);font-size:var(--z5);line-height:var(--y5)}#ov .ox{width:44px;height:40px;border:0;background:none;font-size:21px;line-height:1}
 #ov .ol{overflow:auto;overscroll-behavior:contain}#ov .ol button{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:4px 12px;border:0;background:none;text-align:left}#ov .ol button+button{border-top:1px solid var(--line)}#ov .ic{flex:none}#ov span{min-width:0;}#ov span b{display:block;font-size:var(--z4);line-height:var(--y4);font-weight:700;letter-spacing:-.02em}#ov small{font-size:var(--z5);line-height:var(--y5);color:var(--sub)}#ov .ol button:focus-visible{outline-offset:-3px}
 @media(hover:hover){#ov button:hover{background:var(--soft)}}
-
-/* ════ 12_목록과지도 ════ */
 #hv{position:absolute;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none}#hv::before{content:"";position:absolute;left:-29px;top:-29px;width:58px;height:58px;box-sizing:border-box;border:2px solid var(--c);border-radius:50%;background:color-mix(in srgb,var(--c) 20%,rgba(248,247,244,.72))}#hv svg{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
 @media(max-width:820px){#hv{display:none}}
