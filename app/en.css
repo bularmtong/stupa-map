@@ -1,0 +1,16 @@
+:is(#_#_#_#_,html) :is(#card h2>span:first-of-type,#card h2 .t,.mb-h h2,dialog.vs .vs-h h2,.gb .gb-h h2,#pv h2,#dlg #dh,#dlg #gh,.pk-h>b,#ti,#more h2){font-family:StupaTitle,var(--go);font-style:normal;font-weight:500;letter-spacing:-.005em}
+:is(#_#_#_#_,html) :is(#cnt i:not(.sr),#vs-bar .vs-feed,#vs-bar .vwl,#era span,#tab>*){text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+:is(#_#_#_#_,html) :is(#era span,#tab>*){font-size:var(--z5)}
+:is(#_#_#_#_,html) #cnt i:not(.sr){font-weight:400}:is(#_#_#_#_,html) #cnt b{font-weight:500;letter-spacing:0}
+:is(#_#_#_#_,html) :is(#list .n,#list .n>span,#card h3,dialog h3,#cm h3,#hg-h h2){font-weight:600}
+:is(#_#_#_#_,html) :is(#card p.sum,#more p:not(.gp-s),#dlg p:not(.fine,.cau,#mbo,#dlgpv *,.srcx *)){font-weight:340;letter-spacing:0}
+:is(#_#_#_#_,html) .쪽 :is(h1,h2,header b){font-family:StupaTitle,var(--go,StupaGothic),sans-serif;font-style:normal;font-weight:500;letter-spacing:-.005em}
+:is(#_#_#_#_,html) .쪽 p:not(.보조,.늘,.걸음 p){font-weight:340}
+:is(#_#_#_#_,html) #list li[data-id] .n>span{grid-column:2/4}
+:is(#_#_#_#_,html) #list li[data-id] .m.s2{grid-area:2/3;white-space:nowrap;align-self:start;top:var(--dn,0px)}
+:is(#_#_#_#_,html) #list li[data-id]>button{grid-template-columns:22px minmax(0,1fr) auto}
+:is(#_#_#_#_,html) #list li[data-id] .m.w{grid-column:2/4}
+:is(#_#_#_#_,html) #list li[data-id] .n>span{text-wrap:balance}
+@media (min-width:821px){:is(#_#_#_#_,html) #cnt>span{column-gap:0}:is(#_#_#_#_,html) #cnt i:not(.sr){letter-spacing:.04em}}
+:is(#_#_#_#_,html) body :not(#_#_#_,:is(#card h2>span:first-of-type,#card h2 .t,.mb-h h2,dialog.vs .vs-h h2,.gb .gb-h h2,#pv h2,#dlg #dh,#dlg #gh,.pk-h>b,#ti,#more h2,.쪽 h1,.쪽 h2,.쪽 header b,.rm h2,.qh h2,.vb,#cnt i,#vs-bar .vs-feed,#vs-bar .vwl,#era span,#tab>*,#wrap #lw #lb,#lw #op1,#lw #bg1,#side footer>*,#mba p:is(.좁,.둘,.더),[lang=ko]),:is(#card h2>span:first-of-type,#card h2 .t,.mb-h h2,dialog.vs .vs-h h2,.gb .gb-h h2,#pv h2,#dlg #dh,#dlg #gh,.pk-h>b,#ti,#more h2,.쪽 h1,.쪽 h2,.쪽 header b,.rm h2,.qh h2,.vb,#cnt i,#vs-bar .vs-feed,#vs-bar .vwl,#era span,#tab>*,#wrap #lw #lb,#lw #op1,#lw #bg1,#side footer>*,#mba p:is(.좁,.둘,.더),[lang=ko]) *),:is(#_#_#_#_#_#_#_,html) ::placeholder{letter-spacing:0}
+:is(#_#_#_#_,html) .mb-g>:not(.mb-r){padding-right:4px}

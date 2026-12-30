@@ -67,8 +67,8 @@ const ko길들=/*ko길*/[[["여주–오대산","Yeoju–Odaesan","驪州–五�
    map.addLayer({id:'ko-gil-n',type:'symbol',source:'ko-gil',filter:점만,layout:{'icon-image':'ko-gil-b','icon-offset':[0,-19],'text-field':['get','n'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,-1.58],'symbol-sort-key':['to-number',['get','n']]},paint:{'text-color':'#fff'}})}catch{}};
   ready?놓():자.length&&map.once('idle',()=>ko선(shown.length?ko지금길():null))};
 hit=r=>{const g=ko지금길();return g?g.속.has(r.id)&&본hit(r):ko앞hit(r)};
-draw=keep=>{ko앞draw(keep);const g=ko지금길();if(g&&shown.length){if($('#nearbar').hidden){const 위=box().scrollTop;shown=[...shown].sort((a,b)=>{const x=g.속.get(a.id),y=g.속.get(b.id);return x[0]-y[0]||x[1]-y[1]});$('#list').innerHTML='';drawn=0;more(60);if(keep===true)box().scrollTop=위}
-  for(const li of $('#list').children){const x=g.속.get(li.dataset.id);if(x)li.dataset.koN=x[0]+1}}ko선(g&&shown.length?g:null)};
+const ko번=()=>{const g=ko지금길();if(g)for(const li of $('#list').children){const x=g.속.get(li.dataset.id);if(x)li.dataset.koN=x[0]+1}};new MutationObserver(ko번).observe($('#list'),{childList:true}); // 지도를 옮겨 목록에 다시 들어온 줄에도 번호를 붙인다
+draw=keep=>{ko앞draw(keep);const g=ko지금길();if(g&&shown.length){if($('#nearbar').hidden){const 위=box().scrollTop;shown=[...shown].sort((a,b)=>{const x=g.속.get(a.id),y=g.속.get(b.id);return x[0]-y[0]||x[1]-y[1]});$('#list').innerHTML='';drawn=0;more(60);if(keep===true)box().scrollTop=위}}ko번();ko선(g&&shown.length?g:null)};
 if(ko길읽기()){ko길=ko길읽기();try{history.replaceState(history.state,'',location.pathname+location.search+'#theme=goyuseop')}catch{}Promise.resolve().then(ko주소)}
 // 띠의 높이가 바뀌면(길 단추 줄, 접힌 설명) 지도 도구 묶음이 자리를 다시 잡게 알린다. 도구 묶음(vw.js)은 #wrap 의 style 변화를 보고 움직인다
 const ko흔들기=()=>{const w=$('#wrap');w&&w.setAttribute('style',w.getAttribute('style')||'')};

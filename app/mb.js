@@ -4,7 +4,6 @@ const 만=(꼴,o={},html='')=>{const e=document.createElement(꼴);for(const k i
 const 선=(d,n=18)=>`<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const 엑스=선('<path d="M5 5l14 14M19 5L5 19"/>',16);
 const 곳글=n=>말(`${n.toLocaleString()}곳`,`${n.toLocaleString()} ${n==1?'place':'places'}`,`${n.toLocaleString()}か所`);
-
 let 연=null,주소='';
 function 창(id,제목,머리=true){const d=만('section',{id,className:'mb-s',role:'dialog','aria-modal':'true','aria-label':제목,hidden:true},`<div class="${머리?'mb-h':'mbs-h'}">${머리?`<h2 tabindex="-1">${제목}</h2>`:'<div id="mbs-s"></div>'}<button type="button" class="mb-x" aria-label="${말('닫기','Close','閉じる')}">${엑스}</button></div><div class="mb-b"></div>`);d.tabIndex=-1;몸.append(d);d.querySelector('.mb-x').onclick=()=>닫기();return d}
 const 막=만('div',{id:'mb-k',hidden:true});몸.append(막);막.onclick=()=>닫기();
@@ -14,9 +13,7 @@ function 접기(){const d=연;if(!d)return;연=null;d.hidden=막.hidden=true;숨
 function 닫기(뒤){주소=location.href;접기();if(!history.state?.시트){뒤?.();return}물림=true;let 됨=false;const 끝=()=>{if(됨)return;됨=true;removeEventListener('popstate',온);뒤?.()},온=()=>setTimeout(끝,30);addEventListener('popstate',온);setTimeout(끝,700);history.back()}
 let 물림=false;addEventListener('popstate',()=>{if(!history.state?.시트&&(연||물림)){물림=false;if(주소&&location.href!=주소)history.replaceState(history.state,'',주소);접기()}},true);
 addEventListener('keydown',e=>{if(e.key=='Escape'&&연&&!document.querySelector('.pick')){e.preventDefault();닫기()}});
-
 const 옮긴=new Map,옮김=(e,곳)=>{if(!e)return;if(!옮긴.has(e)){const 표=document.createComment('mb');e.before(표);옮긴.set(e,표)}if(e.parentNode!=곳)곳.append(e)},제자리=()=>{for(const[e,표]of 옮긴)if(표.isConnected)표.replaceWith(e);옮긴.clear()};
-
 const 필창=창('mbs',말('찾기','Search','検索'),false),필속=필창.querySelector('.mb-b'),찾자=필창.querySelector('#mbs-s'),별답=만('div',{id:'mbs-f',className:'mb-o',role:'group','aria-label':말('즐겨찾기와 답사 지역','Favorites and reviews','お気に入りと感想')}),빠른=만('div',{id:'mbs-q'}),고름=만('div',{id:'mbs-r',className:'mb-o',role:'group','aria-label':말('고르는 칸','Filters','絞り込み')}),덧말=만('p',{id:'mbs-n'}),숨칸=만('div',{hidden:true}),발=만('div',{className:'mb-f'},`<button type="button" class="b" id="mbz">${말('초기화','Reset','リセット')}</button><button type="button" class="b p" id="mbv"></button>`);
 필속.append(별답,빠른,고름,덧말);필창.append(발,숨칸);
 const 찾=$('#q'),목머=만('p',{id:'mbq',role:'status'});
@@ -26,27 +23,24 @@ const 고름들=['ft','fa','fe','fk','fd','fs','fn','fc'].map(i=>$('#'+i)?.close
 const 필단=$('#mbf'),메단=$('#mbm'),록단=$('#mbl');
 const 보는중=()=>$('#vs-only')?.hidden===false;
 const 셈=()=>고름칸.reduce((n,i)=>n+(고른(i)?.length||0),0)+($('#fv')?.checked?1:0)+($('#ds')?.checked?1:0)+(보는중()?1:0)+(찾.value.trim()?1:0);
-let 범=0;if(map)map.on('move',()=>범=0);const 목=()=>폰()&&몸.classList.contains('listing'),안=r=>{if(!범){const b=map?.getBounds();범=b?[b.getWest(),b.getEast(),b.getSouth(),b.getNorth()]:[];queueMicrotask(()=>범=0)}return!범.length||r.지도표시&&r.경도>=범[0]&&r.경도<=범[1]&&r._y>=범[2]&&r._y<=범[3]};
+const 목=()=>폰()&&몸.classList.contains('listing');
 const 잘=()=>목()&&$('#nearbar')?.hidden!==false;
-const 전체=()=>잘()?L.filter(hit).filter(r=>r.지도표시||별만(r)||q&&q.every(w=>r._nm.includes(w))):shown;
+const 전체=()=>shown;
 const 맞보기=a=>{a=a.filter(r=>r.지도표시);if(!map||!a.length)return;const x=a.map(r=>r.경도),y=a.map(r=>r._y);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:{top:40,bottom:40,left:40,right:60},maxZoom:12,duration:0})};
-let 볼것=[],다맞=false,거름=false;
+let 볼것=[],다맞=false;
 function 표(){const n=셈(),m=전체(),글있=!!찾.value.trim();필단.lastChild.textContent=n||'';필단.classList.toggle('on',n>0);필단.setAttribute('aria-label',말(n?`찾기, ${n}개 걸림`:'찾기',n?`Search, ${n} on`:'Search',n?`検索、${n}件選択中`:'検索'));
- 볼것=m;다맞=글있;if(잘()&&!글있){const v=m.filter(r=>!r.지도표시||안(r));v.length?볼것=v:다맞=true}
+ 볼것=m;다맞=글있;if(잘()&&!글있){const v=볼줄();v.length?볼것=v:다맞=true}
  $('#mbz').disabled=!n;$('#mbv').textContent=(v=>말(`${v} 보기`,`Show ${v}`,`${v}を見る`))(window.나뉜수?.(볼것)||곳글(볼것.length));
- if(목()){const c=shown.filter(r=>r.지도표시).length;목머.innerHTML=!잘()?말(`가까운 차례로 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b>, nearest first`,`近い順に<b>${곳글(c)}</b>`):말(`지금 지도에 보이는 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b> on the map`,`地図に見える<b>${곳글(c)}</b>`)}}
+ if(목()){const c=볼줄().filter(r=>r.지도표시).length;목머.innerHTML=!잘()?말(`가까운 차례로 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b>, nearest first`,`近い順に<b>${곳글(c)}</b>`):말(`지금 지도에 보이는 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b> on the map`,`地図に見える<b>${곳글(c)}</b>`)}}
 const 풀기=()=>{if(보는중())$('#vs-only .txt')?.click();$('#reset').click();찾.value='';draw();표()};
 $('#mbz').onclick=풀기;$('#mbv').onclick=()=>{const a=볼것,맞=다맞;닫기(()=>{if(맞&&(목()||카.hidden))맞보기(a)})};
 필단.onclick=()=>{$('#flt').open=true;필창.classList.remove('up');표();맞글();열기(필창,필단)};
-const 본draw=draw;draw=k=>{if(잘()){window.plArea=r=>!r.지도표시||안(r);거름=true}else if(거름){window.plArea=null;거름=false}본draw(k);
- if(잘()&&!shown.length&&window.__shown.length){const li=$('#list li.none');if(li){$('#list').replaceChildren(li);li.innerHTML=`<p>${말('지금 지도에 보이는 유적이 없습니다. 지도를 조금 줄여 보세요.','Nothing in this part of the map. Zoom out to see more.','いまの地図に見える遺跡はありません。地図を少し縮小してみてください。')}</p>`}const z=$('#no0');if(z)z.hidden=true}
- 표();맞글();if(연)setTimeout(()=>{if(연)주소=location.href})};
+const 본draw=draw;draw=k=>{본draw(k); 표();맞글();if(연)setTimeout(()=>{if(연)주소=location.href})};
 let 앞목=목(),굴=[0,60,''];const 자리글=()=>map?[...map.getCenter().toArray(),map.getZoom()].join():'';
 곁.addEventListener('scroll',()=>{if(목())굴=[곁.scrollTop,window.__draw?.()||60,자리글()]},{passive:true});
 const 본tabs=tabs;tabs=()=>{본tabs();const m=목();if(m==앞목)return;앞목=m;if(!폰())return;draw(true);if(m){const 같=굴[2]==자리글();if(같&&굴[1]>60)more(굴[1]-60);곁.scrollTop=같?굴[0]:0}};
-map?.on('moveend',()=>{if(잘())draw(true)});
+map?.on('moveend',()=>{if(잘())표()});
 new MutationObserver(표).observe(틀,{subtree:true,attributes:true,attributeFilter:['hidden']});
-
 const 메창=창('mbn',말('메뉴','Menu','メニュー')),메속=메창.querySelector('.mb-b'),바=()=>[...document.querySelectorAll('#vs-bar button:not(#ctb,#hgb)')],그=e=>e?.querySelector('svg')?.outerHTML||'';
 const 머그림=선('<path d="M12 21s6.500-6 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5 6.500 11 6.500 11z"/><path d="M9.200 10.200l2 2 3.600-3.800"/>');
 function 메뉴(){const [머,순]=바(),고리=q=>{const a=$(q);return a?.getAttribute('href')?a:null},한=document.documentElement.lang=='ko',별=고리('#other'),첫=고리('#places'),안=고리('#gd0');
@@ -54,7 +48,7 @@ function 메뉴(){const [머,순]=바(),고리=q=>{const a=$(q);return a?.getAtt
  const 묶=[
   [말('함께','Together','みんなで'),[$('#ctb')&&칸(말('채팅','Chat','チャット'),그($('#ctb')),누('#ctb'),{k:'ctb',새:$('#ctb').classList.contains('new')}),$('#hgb')&&칸($('#hgb').title,그($('#hgb')),누('#hgb'),{k:'hgb'}),머&&칸(머.textContent.trim(),머그림,()=>바()[0].click(),{k:'vs0'}),순&&칸(순.getAttribute('aria-label')||순.title,그(순),()=>바()[1].click(),{k:'vs1'}),$('#bg0')&&칸(말('남기는 말','Leave a note','ひとこと'),그($('#bg1')),누('#bg0'),{k:'bg0'})]],
   [말('읽을거리','Reading','読みもの'),[한&&안&&칸('도움말',선('<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>'),안,{k:'gd0'}),첫&&칸(첫.textContent.trim().replace('韓国語','韓'),선('<path d="M12 21s6.500-6 6.500-11A6.500 6.500 0 0 0 5.500 10c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/>'),첫,{k:'places'}),별&&칸(권글(별),선('<path d="M6 4h12v16H6zM9 8h6M9 11.500h6"/>'),별,{k:'other'}),고리('#op1')&&칸(말('옛 사진','Old photos','古写真'),선('<path d="M4.500 5.500h15v13h-15z"/><path d="M4.500 15.500l4.500-4 3.500 3 2.500-2 4.500 4"/>'),고리('#op1'),{k:'op1'})]],
-  [말('지도와 안내','Map and info','地図と案内'),[칸(말('표시 설명','Map key','記号の説明'),선('<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11.500 7H20M11.500 17H20"/>'),()=>{$('#t1').click();$('#leg').classList.contains('shut')&&$('#lb').click()},{k:'lb'}),칸(말('안내/출처','About/Sources','案内/出典'),선('<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.1"/>'),누('#bn1'),{k:'bn1'}),window.첫장면&&칸(말('메인 화면 가기','Opening screen','メイン画面へ'),선('<path d="M4 11l8-6.500 8 6.500M6.500 9.500V19.500h11V9.500"/>'),()=>첫장면.열기(),{k:'home'})]]];
+  [말('지도와 안내','Map and info','地図と案内'),[칸(말('표시 설명','Map key','記号の説明'),선('<circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11.500 7H20M11.500 17H20"/>'),()=>{$('#t1').click();$('#leg').classList.contains('shut')&&$('#lb').click()},{k:'lb'}),칸(말('안내/출처','About/Sources','案内/出典'),선('<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.500v.1"/>'),누('#bn1'),{k:'bn1'}),window.첫장면&&칸(말('메인 화면 가기','Opening screen','メイン画面へ'),선('<path d="M4 11l8-6.500 8 6.500M6.500 9.500V19.500h11V9.500"/>'),()=>첫장면.열기(),{k:'home'}),!sc.앱&&칸($('#scb').textContent,선('<rect x="4" y="4" width="16" height="16" rx="3.500"/><path d="M12 8.500v7M8.500 12h7"/>'),누('#scb'),{k:'scb'})]]];
  메속.replaceChildren(...묶.flatMap(([제,들])=>{들=들.filter(Boolean);if(!들.length)return[];const g=만('div',{className:'mb-g mb-o',role:'group','aria-label':제});for(const x of 들){const 고=x.하 instanceof Element,e=만(고?'a':'button',{},`${x.그림}<span></span>`);e.children[1].textContent=x.글;e.dataset.k=x.k;if(고)e.href=x.하.href;else e.onclick=()=>닫기(x.하);if(x.새)e.insertAdjacentHTML('beforeend','<b class="mb-n">!</b>');g.append(e)}return[만('h3',{textContent:제}),g]}),...설정칸())}
 function 설정칸(){const g=만('div',{className:'mb-g mb-o mb-c'}),음=window.배경음악,나팔='<path d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.800a7.400 7.400 0 0 1 0 10.400"/>';
  if(음?.정하기){const 묶=만('div',{className:'mb-r',role:'radiogroup','aria-label':말('배경 소리','Background sound','背景音')}),칠=()=>{for(const b of 묶.querySelectorAll('button'))b.setAttribute('aria-checked',b.dataset.k=='bgm-'+음.정함())};묶.innerHTML=`<p>${선(나팔)}<span>${말('배경 소리','Sound','背景音')}</span></p>`;for(const[v,글]of[['on',말('항시 켜기','Always on','常にオン')],['off',말('항시 끄기','Always off','常にオフ')]]){const b=만('button',{role:'radio',textContent:글});b.dataset.k='bgm-'+v;b.onclick=()=>{음.정하기(v);칠()};묶.append(b)}칠();g.append(묶)}
@@ -68,7 +62,6 @@ const 알표=()=>{const c=$('#ctb'),[머,순,록]=바();for(const[k,e,그림]of[
  const 수=String(셋.children.length),묶음=셋.parentNode;if(묶음&&묶음.style.getPropertyValue('--mn')!=수)묶음.style.setProperty('--mn',수);
  const i=록?.querySelector('i:not([hidden])')?.textContent||'';if(록단.dataset.n!=i)i?록단.dataset.n=i:delete 록단.dataset.n};  // 아직 올리지 못한 인증은 아래 줄에서 보인다
 {const b=$('#vwr')||틀;b.append(셋);new MutationObserver(알표).observe(b,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-label']})}
-
 const 글=$('#mi')||만('input',{type:'search'}),지움=$('#mx')||만('button',{type:'button'}),답=$('#ml')||만('div',{role:'listbox'}),첫줄=5;/* 기획안 파일(plan.js)을 못 받은 때에도 메뉴와 나머지는 선다 */let 짚=-1,답열쇠='';
 const 말들=()=>찾.value.toLowerCase().trim().split(/\s+/).filter(Boolean),차례=w=>{const 붙=w.join('');return r=>r._nm.startsWith(붙)?0:r._nm.includes(붙)?1:w.every(x=>r._nm.includes(x))?2:3};
 const 조건없이=f=>{const 값=찾.value;$('#reset').click();찾.value=값;if($('#fv')?.checked)$('#fv').click();if($('#ds')?.checked)$('#ds').click();draw();f?.()};
@@ -86,9 +79,7 @@ const 자판=()=>{const v=window.visualViewport,b=v&&v.scale<1.05?Math.max(0,inn
  if(e.key!='ArrowDown'&&e.key!='ArrowUp'||!줄.length)return;e.preventDefault();짚=Math.max(0,Math.min(줄.length-1,짚+(e.key=='ArrowDown'?1:-1)));줄.forEach((o,n)=>o.setAttribute('aria-selected',n==짚));글.setAttribute('aria-activedescendant',줄[짚].id);줄[짚].scrollIntoView({block:'nearest'})};
 답.addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(!o||!폰())return;e.stopPropagation();답고름(o)},true);
 필속.addEventListener('touchmove',()=>document.activeElement==글&&글.blur(),{passive:true});
-
 틀.addEventListener('click',e=>{if(!폰()||!e.target.closest('#nearhint')||e.target.closest('u'))return;const r=shown.find(r=>r.지도표시);if(!r)return;e.stopPropagation();show(r.id,true)},true);
-
 function 카드(){const 줄=카.querySelector(':scope>.btns');if(!줄||카.hidden)return;let g=줄.querySelector('#mbgo');if(!폰()){g?.remove();카.querySelector('#mb-at')?.replaceWith(줄);return}
  if(!카.querySelector('#mb-at')){const 표=만('i',{id:'mb-at',hidden:true});줄.before(표);const 앞=카.querySelector(':scope>.meta')||카.querySelector(':scope>h2');앞.after(줄)}
  {const 재=카.querySelector(':scope>.재건'),앞=카.querySelector(':scope>.meta');if(재&&앞.nextElementSibling!=재)앞.after(재)}
@@ -97,7 +88,6 @@ const 본show=show;show=(...a)=>{본show(...a);카드()};new MutationObserver(�
 function 끝맞춤(){if(!폰()||카.hidden||카.dataset.h!='2'||카.scrollTop||카.classList.contains('drag'))return;const 윗=카.getBoundingClientRect().top,속=Math.max(0,...[...카.children].filter(e=>e.offsetHeight&&e.id!='cdt'&&e.id!='sh').map(e=>e.offsetTop+e.offsetHeight))+카.clientTop+16,절=Math.min(틀.clientHeight,Math.round(innerHeight*.5),Math.ceil(속)),줄=[...카.querySelectorAll(':scope>.btns,.vs-go,#vs-card>h3,#jg-card summary,#cm>h3,.cm-g')].find(e=>{const b=e.getBoundingClientRect();return b.height&&b.top-윗<절&&b.bottom-윗+4>절});let 높=절;if(줄?.checkVisibility()){const c=카.getBoundingClientRect().top,b=줄.getBoundingClientRect(),위=b.top-c,밑=b.bottom-c;if(위<절&&밑+4>절)높=밑+8-절<=16?Math.ceil(밑+8):Math.max(절-56,Math.floor(위-2))}
  const v=높+'px';if(카.style.getPropertyValue('--ch')!=v){카.style.setProperty('--ch',v);틀.style.setProperty('--ch',v)}}
 {let 예=0;const 곧=()=>{cancelAnimationFrame(예);예=requestAnimationFrame(끝맞춤)};new MutationObserver(곧).observe(카,{childList:true,subtree:true,attributes:true,attributeFilter:['style','data-h','hidden']})}
-
 const 길=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`,바탕=`${길('https://openfreemap.org','OpenFreeMap')} ${길('https://www.openmaptiles.org/','© OpenMapTiles')} Data from ${길('https://www.openstreetmap.org/copyright','OpenStreetMap')}`,이오엑스=`${길('https://cloudless.eox.at','EOxCloudless')} by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)`,조건=길('https://creativecommons.org/licenses/by-nc-sa/4.0/','CC BY-NC-SA 4.0');
 const 출=만('div',{id:'mba'},`<button type="button" aria-label="${말('지도 출처','Map credits','地図の出典')}"><i>i</i></button><p></p>`),출글=출.lastChild;틀.append(출);let 접힘=false;
 const 맞=()=>{if(!폰()||출글.hidden)return;출글.className='';let n=9.5;출글.style.fontSize=n+'px';while(출글.scrollWidth>출글.clientWidth&&n>9){n-=.25;출글.style.fontSize=n+'px'}for(const c of['좁','더','둘'])if(출글.scrollWidth>출글.clientWidth)출글.className=c};  // 9px 로도 넘치면 자간을 조이고, 그래도 넘치면(폭 340 아래) 두 줄
@@ -106,10 +96,11 @@ function 출처(){const 위=지도.classList.contains('sat'),꼴=위?이오엑�
 const 접=()=>{접힘=true;출처()};if(map){map.on('movestart',e=>{if(e.originalEvent)접()});const 재=()=>document.documentElement.classList.contains('s')||!ready?setTimeout(재,400):setTimeout(접,5000);재()}else 접();
 출.firstChild.onclick=()=>$('#bn1').click();
 new MutationObserver(()=>{const d=$('#dlg'),p=d.querySelector('#dhp');if(!폰()||!p||d.querySelector('#mbo'))return;p.after(만('p',{id:'mbo'},`<b>${말('지도','Map','地図')}</b> ${바탕}<br><b>${말('위성 사진','Satellite','衛星写真')}</b> ${이오엑스} ${조건}`))}).observe($('#dlg'),{childList:true});
-
 function 짜기(){if(폰()){옮김($('#mq .mr'),찾자);옮김($('#ml'),필속);필속.prepend(답);for(const x of['#fvl','#dsl'])옮김($(x),별답);옮김(찾,숨칸);옮김($('#mq .mc'),빠른);빠른.firstChild?.classList.toggle('셋',빠른.querySelectorAll('button:not(.th)').length==3);빠른.firstChild?.setAttribute('aria-label',말('빠른 찾기','Quick search','クイック検索'));$('#lg').setAttribute('aria-label',말('지도 표시로 찾기','Search by map symbol','地図の記号で探す'));for(const e of 고름들)옮김(e,고름);if(!목머.isConnected)곁.prepend(목머);if(목())draw(true)}else{if(연)닫기();답.hidden=true;목머.remove();if(옮긴.has(찾)&&!필창.contains(찾)){옮긴.get(찾).remove();옮긴.delete(찾)}제자리();draw()}앞목=목();카드();표();출처();map?.resize()}
 짜기();폭.addEventListener('change',()=>setTimeout(짜기));알표();
 const 첫자리=()=>{if(폰()&&map&&카.hidden&&window.vw집&&map.getCenter().toArray().join()==vw집)home()};첫자리();
 let 앞높=지도.clientHeight;map?.on('resize',()=>{const h=지도.clientHeight;if(h==앞높)return;앞높=h;첫자리()});
 {let 손=false;for(const k of['pointerdown','wheel','keydown','touchstart'])addEventListener(k,()=>{손=true;눈.disconnect()},{capture:true,once:true,passive:true});const 다시=()=>{if(!폰()&&map&&카.hidden&&window.vw집&&map.getCenter().toArray().join()==vw집)home()},눈=new ResizeObserver(()=>손||다시());for(const x of['#leg','#vwr','#fbar'])$(x)&&눈.observe($(x));map?.on('resize',다시)}
 })();
+{sc.길=$('link[rel=manifest]').href;const b=$('#scb'),안드=/Android/.test(navigator.userAgent);if(b)b.onclick=()=>{if(안드&&sc.e){const e=sc.e;sc.e=0;return e.prompt()}sc.창?sc.창():(async()=>{const s=document.createElement('script');s.src=lt.u(new URL('sc.js',sc.길).href);s.onload=()=>sc.창();s.onerror=()=>s.remove();document.body.append(s)})()};
+if(sc.앱){let t=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)t=Date.now();else if(t&&Date.now()-t>216e5&&!document.querySelector('dialog[open],.mb-s:not([hidden])')&&![...document.querySelectorAll('textarea')].some(e=>e.value))location.reload()})}}

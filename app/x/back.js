@@ -6,7 +6,7 @@ let 내린=null; // 목록 맨 위에 보이는 곳과 그 어긋남. 휴대폰�
 const 재기=()=>{const s=box(),b=s.getBoundingClientRect();if(!b.height||!$('#list').offsetParent)return;if(!s.scrollTop){내린=null;return}const li=줄들().find(e=>e.getBoundingClientRect().bottom>b.top+1);내린=li?[li.dataset.id,Math.round(li.getBoundingClientRect().top-b.top),Math.round(s.scrollTop)]:null};
 // 휴대폰은 카드를 열면 목록이 접혀 잴 수 없다. 목록을 굴릴 때마다 적어 둔다(한 화면에 한 번)
 let 곧=0;document.addEventListener('scroll',e=>{if(!곧&&e.target==box())곧=requestAnimationFrame(()=>{곧=0;재기()})},{capture:true,passive:true});
-const 내리기=a=>{const s=box();if(!a){s.scrollTop=0;return}const n=shown.findIndex(r=>r.id==a[0]);if(n<0)return;if(n>=drawn)more(n-drawn+30);const li=줄들()[n];if(!li)return;s.scrollTop+=li.getBoundingClientRect().top-s.getBoundingClientRect().top-a[1];if(s.scrollTop<a[2]&&Math.abs(s.scrollTop-a[2])<4)s.scrollTop=a[2]};
+const 내리기=a=>{const s=box();if(!a){s.scrollTop=0;return}const n=볼줄().findIndex(r=>r.id==a[0]);if(n<0)return;if(n>=drawn)more(n-drawn+30);const li=줄들()[n];if(!li)return;s.scrollTop+=li.getBoundingClientRect().top-s.getBoundingClientRect().top-a[1];if(s.scrollTop<a[2]&&Math.abs(s.scrollTop-a[2])<4)s.scrollTop=a[2]};
 let 예약=null; // 휴대폰에서 접혀 있던 목록은 펼칠 때 자리를 맞춘다
 $('#t2').addEventListener('click',()=>{if(예약){const a=예약;예약=null;내리기(a);requestAnimationFrame(()=>requestAnimationFrame(()=>내리기(a)))}});
 const 적기=()=>{if(document.documentElement.classList.contains('s'))return;재기();const c=$('#card'),m=map?.getCenter(),거={};for(const i of 고름칸){const a=고른(i);if(a)거[i]=a}

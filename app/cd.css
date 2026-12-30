@@ -88,4 +88,4 @@
 :is(#_#_#_,html) #card #jg-card .jg-tip p{margin:0;font-size:var(--z4);line-height:var(--y4)}:is(#_#_#_,html) #card #jg-card .jg-tip p+p{margin-top:8px}
 :is(#_#_#_,html) #card #jg-card .jg-tip a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:var(--z4);line-height:var(--y4);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 html:lang(en) #jg-card .jg-s{letter-spacing:-.03em}
-/*기본설명*/:is(#_#_#_,html) #card .pic.side .sum,:is(#_#_#_,html):lang(ja) #card .sum{text-wrap:wrap}
+:is(#_#_#_,html) #card .pic.side .sum,:is(#_#_#_,html):lang(ja) #card .sum{text-wrap:wrap}

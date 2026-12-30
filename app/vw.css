@@ -1,8 +1,5 @@
-/* 화면 정리(항목 109). rule.css(·plan.css) 바로 뒤에 읽힌다. 짝=vw.js */
-/* 1 가운데 알림 */
 #vwn{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%);max-width:calc(100vw - 48px);padding:12px 20px;background:#1d1d1b;color:#fff;font-size:var(--z4);line-height:var(--y4);font-weight:500;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 #vwn.on{opacity:1;visibility:visible;transition:opacity .12s}#vwn:empty{display:none}
-/* 6·12 오른쪽 아래 묶음 */
 #map .maplibregl-ctrl-top-left{display:none}
 #vwr{position:absolute;right:41px;bottom:var(--vr,71px);z-index:1;display:flex;flex-direction:column;gap:8px;width:max-content;pointer-events:none}#vwr>*{pointer-events:auto}#vwr:has(#lang[open]){z-index:5}
 #vwt{display:flex;border:1px solid #8b8980;background:var(--card)}
@@ -15,34 +12,27 @@
 :root #wrap #vwt #sat{gap:1px}:root #wrap #vwt #sat span{font-size:12px}:root:root #wrap #vwt #sat[aria-pressed=true]{background-color:var(--ink);color:#f6f5f1}#wrap #vwt .maplibregl-ctrl:has(>#sat){position:static}
 @media(hover:hover){:root #wrap #vwt :is(.maplibregl-ctrl-group button:not([aria-pressed=true]),#bgm:not(.on),#lang summary):hover{background-color:var(--soft)}}
 :root #wrap #vwt :is(button,summary):focus-visible{outline:2px solid var(--ink);outline-offset:-3px;box-shadow:none}
-/* 머문 자리·순위·순례록: 돌 한 장. 위는 빛, 아래는 받침(기단) */
 :root:root #wrap #vwr #vs-bar{position:static;display:flex;border:1px solid #8b8980;border-bottom:4px solid #a7a294;background:var(--dol) #e5e2da;box-shadow:inset 0 1px 0 #f7f5ef}
 :root:root #wrap #vwr #vs-bar button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:0;padding:0 13px;font-family:var(--go);font-size:14px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
 :root:root #wrap #vwr #vs-bar button+button{border-left:1px solid #bcb8ac}#vs-bar .vs-ic svg{width:17px;height:17px}#wrap #vs-bar .in::after{right:4px;bottom:4px}
 @media(hover:hover){:root:root #wrap #vwr #vs-bar button:hover{background:rgba(255,255,255,.45)}}
-/* 지도 출처와 축척은 맨 아래 한 줄 */
 #wrap .maplibregl-ctrl-bottom-right{display:flex;align-items:flex-end}#wrap .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale{display:block;order:-1;flex:none;margin:0 8px 2px 0}
 @media(min-width:821px){
 #lw{bottom:var(--vb,71px)!important}
 :root:root #wrap #map.sat .maplibregl-ctrl-attrib{max-width:470px}
 :root:root:root #wrap #card{max-height:var(--cm,calc(100% - 226px))}
-/* 11 표시 설명: 글자와 칸을 줄인다 */
 :root:root :is(#lb,#bg1,#gd1){font-size:13px}#leg.shut #lb{min-height:36px;padding:4px 12px}#wrap :is(#bg1,#gd1){min-height:38px;padding:4px 12px;gap:8px}#wrap #gd1 svg{width:20px;height:20px}#wrap #bg1 svg{width:17px;height:17px}
 :root:root #lg :is(.n,button.n,.txt){font-size:var(--z5);line-height:var(--y5);letter-spacing:-.02em}:root:root #lg .hd{font-size:var(--z5);line-height:var(--y5);padding-left:8px}#wrap #lg{gap:0 8px;padding:4px 0 4px 8px}#wrap #lg>div,#wrap #lg .g2>div{gap:0 8px}#wrap #lg button.n{padding:4px 4px;margin:0 -4px;gap:4px}#lg .n .ic,#lg .n .ic svg,#lg .n>svg{width:16px;height:16px}#wrap #lg .txt{padding:0 8px;}
 #wrap #leg:not(.shut) #lb{padding:4px 8px;min-height:32px}
 #wrap #lw:has(#leg:not(.shut)) #two>*{min-height:30px;padding-top:1px;padding-bottom:1px}#wrap #lw:has(#leg:not(.shut)) #two{gap:8px}
 }
-@media(min-width:821px) and (max-width:1100px){#wrap :is(#bg1,#gd1) svg{display:none}#wrap #lw{gap:8px}#wrap #lw :is(#bg1,#gd1){padding:4px 8px}#wrap .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale{margin-right:6px}}
-/* 2·5 필터 밑 설명 */
+@media(min-width:821px) and (max-width:1100px){#wrap .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale{margin-right:6px}}
 #wrap .vwd{position:absolute;z-index:2;box-sizing:border-box;padding:8px 36px 8px 12px;background:var(--card);border:1px solid #8b8980}#wrap .vwd[hidden],#wrap .vwd.no{display:none}
 .vwd div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}#wrap .vwd h2{margin:0;font-size:var(--z4);line-height:var(--y4);font-weight:700;letter-spacing:-.02em}#wrap .vwd div span{font-size:var(--z5);line-height:var(--y5);color:var(--sub);font-variant-numeric:tabular-nums}
 #wrap .vwd p{margin:1px 0 0;font-size:var(--z5);line-height:var(--y5);letter-spacing:-.01em;color:#33322e;text-wrap:pretty}.vwd .짧,.vwd.sm .가{display:none}.vwd.sm .짧{display:inline}#wrap .vwd.sm{padding-right:28px;padding-left:8px}
 #wrap .vwd button{position:absolute;right:0;top:0;width:34px;height:34px;border:0;background:none;font-size:20px;line-height:1;color:var(--ink)}@media(hover:hover){#wrap .vwd button:hover{background:var(--soft)}}
-/* 8 초기화 */
 #reset.off{color:#6f6d66!important;cursor:default}
-/* 모두 지우기는 초기화와 같은 일이라 하나만 둔다 */
 :root:root #chips .all{display:none!important}
-/* 3·4 필터 묶음 머리 */
 .vwg{margin:0;display:flex;align-items:baseline;gap:0 8px;font-size:var(--z5);line-height:var(--y5);color:var(--sub)}.vwg b{font-weight:700;color:var(--ink)}.vwg span{font-size:var(--z5);line-height:var(--y5)}
 .vwe{margin-left:auto;padding-left:16px;font-style:normal;font-size:var(--z5);line-height:var(--y5);color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}.pick [role=option]:has(.vwe){display:flex;align-items:center}
 @media(min-width:821px){
@@ -50,11 +40,10 @@
 :root:root #fbar #vwq{display:flex;grid-column:1/-1;gap:1px;background:var(--line)}#fbar.w0 #vwq{display:contents!important}
 .vws{flex:1;display:flex;min-width:0;background:var(--card)}:root:root #fbar #q{height:var(--fh);padding:0 2px 0 33px;border:0;background-position:8px center;font-size:var(--z4);line-height:var(--y4);box-shadow:none;text-overflow:ellipsis}#fbar #q:placeholder-shown::-webkit-search-cancel-button{display:none}:root:root #fbar #q:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 :root:root #fbar #reset{flex:none;height:var(--fh);padding:0 14px;border:0;background:var(--card);font-size:var(--z4);line-height:var(--y4);font-weight:500;color:var(--ink);white-space:nowrap}#fbar.w0 #reset{order:9}@media(hover:hover){:root:root #fbar #reset:not(.off):hover{background:var(--soft)}}
-/* 조건표를 폈다 고른 뒤 바탕색이 칸 밑으로 번져 남는 크롬의 그리기 문제를 막는다 */#fbar .fb{background:linear-gradient(var(--line),var(--line))}
+#fbar .fb{background:linear-gradient(var(--line),var(--line))}
 #fbar.w0 .fb{grid-template-columns:186px 212px 112px auto auto auto 118px auto}#fbar.w0 #flt>.f{grid-template-columns:repeat(3,1fr)}
 #fbar.w0:not(:has(#ffl)) .fb{grid-template-columns:190px 230px 150px auto auto 140px auto}html[lang=ja] #fbar.w0:not(:has(#ffl)) .fb{grid-template-columns:190px 230px 150px auto auto 164px auto}#fbar.w0:not(:has(.fth)):not(:has(#ffl)) .fb{grid-template-columns:230px 132px auto auto 140px auto}
 #fbar.w0 #flt>.f{left:auto;right:-1px;width:min(690px,100% + 2px)}
-/* 카드가 열린 좁은 창: 찾기와 필터 단추만 */
 #fbar.mini:not(.off) .fb{display:block;width:176px}#fbar.mini .fb>:not(#vwq){display:none!important}#fbar.mini #vwq{flex-wrap:wrap}#fbar.mini .vws{flex:1 0 100%}
 :root:root #fbar #fmini{flex:1;height:var(--fh);padding:0 11px;border:0;order:-1}#fbar.mini .vws{order:-2}#fbar:not(.mini) #fmini{display:none}
 #fbar #flt>.f>.vwg{box-sizing:border-box;align-items:center;min-height:28px;padding:4px 11px;background:#eceae3}
@@ -64,7 +53,6 @@
 #fbar.w2:not(:has(#ffl)) #flt>.f>label:has([data-f=fn],[data-f=fc]){grid-column:auto!important}html:lang(en) #fbar.w2 #flt>.f>label:has([data-f=fn],[data-f=fc]){grid-column:1/-1!important}
 }
 @media(max-width:820px){
-/* 휴대폰: 도구는 오른쪽 아래 세로줄, 그 밑에 머문 자리 줄. 왼쪽에는 아무것도 두지 않는다 */
 #vwr{right:10px;align-items:flex-end}#vwt{flex-direction:column}
 :root #wrap #vwt :is(.maplibregl-ctrl-group button,#bgm,#lang summary){flex:none;width:44px;height:44px}#wrap #vwt #lang{flex:none}
 :root #wrap #vwt>*+*:not(.maplibregl-ctrl-group),:root #wrap #vwt .maplibregl-ctrl-group:not(:first-child) button,:root #wrap #vwt button+button{border-left:0!important;border-top:1px solid var(--line)!important}
@@ -73,102 +61,72 @@
 #vwr.few #vwt,#vwr.none{display:none}
 #vwr.row{align-items:stretch}#vwr.row #vwt{flex-direction:row}:root #wrap #vwr.row #vwt :is(.maplibregl-ctrl-group button,#bgm,#lang summary){flex:1 1 0;border-top:0!important}#wrap #vwr.row #vwt #lang{flex:1;border-top:0!important}#wrap #vwr.row #vwt #lang summary{width:100%}
 #wrap .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale{display:none}
-/* 11 */:root:root #leg.shut #lb{font-size:14px;padding:8px 12px}#wrap #lg{grid-auto-rows:40px}:root:root #lg :is(button.n,.txt){font-size:var(--z5);line-height:var(--y5)}:root:root #lg .hd{font-size:var(--z5);line-height:var(--y5)}
-/* 2 카드를 열면 이름 한 줄만 남는다 */
+:root:root #leg.shut #lb{font-size:14px;padding:8px 12px}#wrap #lg{grid-auto-rows:40px}:root:root #lg :is(button.n,.txt){font-size:var(--z5);line-height:var(--y5)}:root:root #lg .hd{font-size:var(--z5);line-height:var(--y5)}
 :root:root:root #wrap:has(#card:not([hidden])) :is(#thb,#vwf):not([hidden]){display:block}#wrap:has(#card:not([hidden])) .vwd p,#wrap:has(#leg:not(.shut)) .vwd{display:none}#wrap:has(#card:not([hidden])) .vwd{padding-top:4px;padding-bottom:4px}#wrap:has(#card:not([hidden])) .vwd button{height:30px}
 #wrap .vwd{padding-right:40px}#wrap .vwd button{width:42px;height:42px}
-/* 8 */.tools .fth:has(#reset){grid-template-columns:1fr auto!important;gap:0 20px}.tools .fq:has(#reset){grid-template-columns:repeat(4,1fr)!important}.tools .fq:has(#reset)>label:first-child{grid-area:1/1/2/4}.tools .fq>#reset{grid-area:1/4/2/5}.tools .fq:has(#reset)>:is(#fvl,#dsl){grid-column:span 2}
+.tools .fth:has(#reset){grid-template-columns:1fr auto!important;gap:0 20px}.tools .fq:has(#reset){grid-template-columns:repeat(4,1fr)!important}.tools .fq:has(#reset)>label:first-child{grid-area:1/1/2/4}.tools .fq>#reset{grid-area:1/4/2/5}.tools .fq:has(#reset)>:is(#fvl,#dsl){grid-column:span 2}
 :root:root .tools #reset{height:var(--fh);min-width:76px;padding:0 4px;border:0;border-bottom:1px solid #b7b4ab;background:none;font-size:var(--z4);line-height:var(--y4);font-weight:500;color:var(--ink);white-space:nowrap}
-/* 3·4 */#flt .f>.vwg{grid-column:1/-1;margin:8px 0 -4px}#flt .f>:is(.c-fd,.c-fs){grid-column:1/-1}
+#flt .f>.vwg{grid-column:1/-1;margin:8px 0 -4px}#flt .f>:is(.c-fd,.c-fs){grid-column:1/-1}
 }
 @media print{#vwr,#vwn{display:none}}
-/* 7 카드 첫 줄: 좌표 대신 지역 */:root:root #card .co{color:var(--sub)}
-/* 13 답사 후기 묶음 */
+:root:root #card .co{color:var(--sub)}
 :root:root #vs-card{margin-top:var(--s2)}:root:root #vs-card>h3{margin:0 0 8px;padding-top:12px}:root:root #vs-card .vs-been{margin:0 0 8px}:root:root #vs-card .vs-cl{margin-top:12px}:root:root #vs-card .vs-cl>:is(p,.vs-w):last-child{margin-bottom:0}
 
-/* ════ 카드 정렬과 목록 아이콘 (12-27) ════ 카드 위아래 간격은 --c1(4) 붙은 것, --c2(8) 한 묶음 안, --c3(12) 묶음과 묶음, 맨 위 16으로만. 누르는 자리 44는 바깥 여백을 음수로 겹쳐 빈 줄을 만들지 않는다. 가운데 높이는 검사(정렬재기.py)가 보이는 글자와 그림으로 잰다 */
-/* 아이콘: 지도에서 잘 보이라고 둔 흰 둘레와 흰 속은 목록·카드·창에서 뺀다. 뒤 배경이 그대로 비친다. 지도 위 표시는 그대로 */
 :is(#list,#card,dialog) .ic>path[stroke="#fff"]{display:none}:is(#list,#card,dialog) .ic>path[fill="#fff"]{fill:none}:is(#list,#card,dialog) .ic>path[fill="#d3dde1"]{fill:#45636f;fill-opacity:.2}:is(#list,#card,dialog) .ic>path[fill="#e6ecee"]{fill:#5f7a86;fill-opacity:.12}
-/* 목록 한 칸: [아이콘][이름 / 주소와 시대][종류]. 셋 모두 위아래 가는 줄 사이의 한가운데. 이름이 두 줄이어도 칸의 가운데. 위 줄 1px 만큼 위를 더 둔다 */
 :root:root #list li[data-id]>button{display:grid;grid-template-columns:22px minmax(0,1fr) fit-content(38%);column-gap:8px;row-gap:1px;align-content:center;align-items:center;padding:8px 12px 8px}
 :root:root #list li[data-id] .n{display:contents}:root:root #list li[data-id] .n>.ic{grid-area:1/1/span var(--r,2)/2;align-self:center;margin:0}
 :root:root #list li[data-id] .n>span{grid-area:1/2;min-width:0;font-size:var(--z3);line-height:var(--y3);font-weight:700;letter-spacing:-.025em}:root:root #list li[data-id] .m{grid-area:2/2;margin:0;padding:0;min-width:0}
-:root:root #list li[data-id] :is(.n>span,.m:not(.s2)){position:relative;top:var(--dn,0px)}:root:root:root #list li[data-id] .n>span{}:root:root:root #list li[data-id] .m{}:root:root:root #list li[data-id] .m.w{grid-row:3}:root:is(:lang(en),:lang(ja)) #list{--r:3}   /* 영어·일본어판은 이름 아래에 한국어 이름 줄이 하나 더 있다 */
-:root:lang(ja) #list{--ln:21px;--lm:18px}:root:lang(en) #list{--ln:19px;--lm:17px;--dn:-.75px;--ds:-.9px}:root:root:root #list li{contain-intrinsic-size:auto 57px}:root:root:root:lang(ja) #list li{contain-intrinsic-size:auto 72px}:root:root:root:lang(en) #list li{contain-intrinsic-size:auto 95px}   /* 글꼴마다 글자가 줄 안에서 앉는 높이가 달라, 보이는 글자로 재어 맞춘 값 */
-:root:root #list li[data-id] .m.s2{grid-area:1/3/span var(--r,2)/4;margin:0;position:relative;top:var(--ds,.6px);text-align:right;text-wrap:balance}
+:root:root #list li[data-id] :is(.n>span,.m:not(.s2)){position:relative;top:var(--dn,0px)}:root:root:root #list li[data-id] .n>span{}:root:root:root #list li[data-id] .m{}:root:root:root #list li[data-id] .m.w{grid-row:3}:root:is(:lang(en),:lang(ja)) #list{--r:3}   :root:lang(ja) #list{--ln:21px;--lm:18px}:root:lang(en) #list{--ln:19px;--lm:17px;--dn:-.75px;--ds:-.9px}:root:root:root #list li{contain-intrinsic-size:auto 57px}:root:root:root:lang(ja) #list li{contain-intrinsic-size:auto 72px}:root:root:root:lang(en) #list li{contain-intrinsic-size:auto 95px}   :root:root #list li[data-id] .m.s2{grid-area:1/3/span var(--r,2)/4;margin:0;position:relative;top:var(--ds,.6px);text-align:right;text-wrap:balance}
 :root:root:root #card h2{--i:28px;align-items:flex-start;gap:8px}
 :root:root:root #card h2>.ic{--e:calc(var(--i)*-.158);margin:calc((1lh - var(--i))/2 - var(--di,.65px)) var(--e) 0 var(--e)}
 :root:lang(en) #card{--di:0px}:root:lang(en) #card>.co{position:relative;top:.35px}
 :root:root:root #card h2>.ic:has(>path[stroke-width="2.6"]){--e:calc(var(--i)*-.107)}
-/* 카드 첫 줄: 지역, 공유, 즐겨찾기, 닫기의 가운데가 같은 높이. 누르는 자리는 44 그대로, 닫기의 보이는 오른쪽 끝은 사진 오른쪽 선 */
 #wrap #card{--c1:4px;--c2:8px;--c3:12px;--top:16px;padding-top:var(--top);--tap:calc(var(--top) + var(--f4)*var(--h4)/2 - 22px)}
 :root:root:root #card .co{margin-bottom:var(--c1)}
 :root:root:root #card :is(#x,#vs-fav,#sr){top:var(--tap);line-height:1}
 :root:root:root #card #x{right:calc(var(--mx) - 16px);font-size:0;padding:0;display:flex;align-items:center;justify-content:center}
 #wrap #card #x::before{content:"";position:static;inset:auto;margin:0;width:12px;height:12px;background:linear-gradient(45deg,transparent calc(50% - 1px),var(--ink) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),var(--ink) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
-/* 간격 */
 :root:root:root #card{padding-bottom:var(--s2)}:root:root:root #card .meta{margin-top:var(--c1)}
 :root:root:root #card :is(.pic,.now,.sum,.cau,.nt){margin-top:var(--c2)}:root:root:root #card .pic .lk{margin-top:var(--c1);font-size:var(--z5);line-height:var(--y5)}:root:root:root #card .sum{}
 :root:root:root #card>.btns{margin-top:var(--c2)}:root:root:root #card>.btns>.b.p{border-color:#8b8980}
 :root:root:root #card :is(#vs-card,#cm){margin-top:var(--c3)}:root:root:root #card :is(#vs-card,#cm)>h3{margin:0 0 var(--c2);padding-top:var(--c2)}
 :root:root:root #vs-card .vs-go{min-height:var(--bh);padding:4px 16px;}
 :root:root:root #vs-card .vs-cl{margin-top:var(--c3)}:root:root:root #vs-card .vs-r+.vs-r{margin-top:var(--c2);padding-top:var(--c2)}:root:root:root #vs-card .vs-c1{}
-/* 즐겨찾기만 보는 중 상자: 위 필터 막대(PC)와 단추 줄(휴대폰)의 왼쪽 선에 */
 :root #wrap #vs-only{left:41px;transform:none}
 @media(max-width:820px){#wrap #card{--top:26px;padding-top:0}#wrap #card #sh{margin-bottom:-2px}:root #wrap #vs-only{left:12px}:root:root:root #card[data-h="1"] h2{--i:22px}#wrap #card[data-h="1"]{--tap:18px}}
-/* ── 배치 점검에서 고친 것(12-27, 교통정리/배치검사.py) ── 닫기(×)와 뒤로(←)는 글자라 줄 안에서 아래로 앉는다. 누르는 자리는 두고 글자만 올려 제목과 가운데를 맞춘다 */
 :root:root:root dialog.vs .vs-h>.vs-i{padding:0 0 4px}:root:root:root dialog.vs .vs-h>.vs-i:first-child{padding-bottom:8px}
 :root:root:root :is(.pk-h,.gb-h)>button:not(.b),:root:root:root #dlg .dx{padding-top:0;padding-bottom:4px}
 :root #vs-bar .vs-ic{position:relative;top:-.9px}:root .mj-i{position:relative;top:-1px}.mj-p>.mj-i{top:0}
-/* 안내 창의 표시 그림: 첫 줄 글의 가운데에, 왼쪽 끝은 제목과 같은 선에. 줄 사이는 모두 8 */
 :root:root:root #dlg .crit li>svg{margin:calc((1lh - 22px)/2 - .65px) -2.4px 0}:root:root:root #dlg .crit li:not(:last-child){margin-bottom:8px}
 :root .vs-s>span{margin-top:calc(.2em - 1.5px)}
-/* 배경 소리가 켜지면 단추가 흰 바탕에 흰 그림이라 빈 칸으로 보였다. 켜진 동안은 먹색 바탕 */
 :root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}
-/* 영어·일본어판에서 겹치거나 잘리던 것 */
 :root:root:root:is(:lang(en),:lang(ja)) #cnt>span:only-child em{justify-self:start;margin-left:0;text-align:left}
 :root:lang(ja) #vs-bar .vs-ic{top:-1px}:root:root:root:lang(ja) dialog.vs:not(.dol) .vs-h>.vs-i:last-child{padding-bottom:8px}:root:root:root:lang(en) dialog.vs:not(.dol) .vs-h>.vs-i:last-child{padding-bottom:12px}
-.vs-c1,#cm .cm-b,.mj-a p{word-break:keep-all;overflow-wrap:anywhere}   /* 후기는 어느 언어판에서도 낱말 가운데서 끊지 않는다 */
-@media(max-width:820px){:root:lang(en) #wrap #lg .g1>*{order:-3}:root:lang(en) #wrap #lg .hd{order:-2;grid-column:span 5;white-space:nowrap;display:grid;grid-template-columns:24px auto;justify-content:start;align-content:center;align-items:center;justify-items:start;gap:4px;padding-left:4px}:root:lang(en) #wrap #lg .hd>*{margin-block:0;padding-block:0;}:root:lang(en) #wrap #lg #lm{order:-1;position:static;grid-column:span 7;justify-self:end;align-self:center;margin:0}:root:lang(en) #wrap #lg .g2>div:first-child>.n{grid-column:span 6}}
+.vs-c1,#cm .cm-b,.mj-a p{word-break:keep-all;overflow-wrap:anywhere}   @media(max-width:820px){:root:lang(en) #wrap #lg .g1>*{order:-3}:root:lang(en) #wrap #lg .hd{order:-2;grid-column:span 5;white-space:nowrap;display:grid;grid-template-columns:24px auto;justify-content:start;align-content:center;align-items:center;justify-items:start;gap:4px;padding-left:4px}:root:lang(en) #wrap #lg .hd>*{margin-block:0;padding-block:0;}:root:lang(en) #wrap #lg #lm{order:-1;position:static;grid-column:span 7;justify-self:end;align-self:center;margin:0}:root:lang(en) #wrap #lg .g2>div:first-child>.n{grid-column:span 6}}
 @media(max-width:400px){:root:root:root:lang(en) #card>.btns>.b.fold{padding-inline:0;gap:1px;letter-spacing:-.03em}}
-:root:root:root #card .pic .lk::before{inset:-12px -8px}   /* 글자가 13px 이 되어 누르는 높이가 43px 로 줄었다. 44px 를 지킨다 */
-@media(max-width:820px) and (max-height:760px){:root #thb.ko-b:not(.ko-o) p{-webkit-line-clamp:1}}   /* 낮은 휴대폰에서는 고유섭 설명을 한 줄로 접어 지도 자리를 남긴다(「더 보기」로 편다) */
-:root:root:root #card>.pic~.cau:not(.sum~.cau,.cau~.cau){margin-top:var(--c2)}   /* 사진 다음이 주의 글인 51곳도 다른 카드와 같은 틈 */
-:root:root:root #card>.no{margin-top:var(--c2)}   /* 「가기 전에」도 같은 틈 */
-/* 사파리는 일본어와 영어 글자를 크롬보다 조금 아래에 놓아, 같은 만큼 올린 아이콘이 1.6px 어긋났다. 사파리에서만 덜 올린다 */
-@supports (font:-apple-system-body){:root:root:lang(ja) #vs-bar .vs-ic{top:-.4px}:root:is(:lang(ja),:lang(en)) button:not(.mj-p)>.mj-i{top:-.4px}}
+:root:root:root #card .pic .lk::before{inset:-12px -8px}   @media(max-width:820px) and (max-height:760px){:root #thb.ko-b:not(.ko-o) p{-webkit-line-clamp:1}}   :root:root:root #card>.pic~.cau:not(.sum~.cau,.cau~.cau){margin-top:var(--c2)}   :root:root:root #card>.no{margin-top:var(--c2)}   @supports (font:-apple-system-body){:root:root:lang(ja) #vs-bar .vs-ic{top:-.4px}:root:is(:lang(ja),:lang(en)) button:not(.mj-p)>.mj-i{top:-.4px}}
 
-/* ════ 카드 위아래 여백(12-27) ════ PC만. 휴대폰은 바꾸지 않는다. 눈에 보이는 위(첫 줄 글자 위)와 아래(맨 끝 줄 아래)를 15로 같게, 첫 줄과 이름 사이는 4에서 7로. 단추 셋은 누르는 자리 44를 카드 안에 그대로 두고(위로 잘리지 않게 --tap 0) 그림만 --up 만큼 올려 첫 줄과 가운데를 맞춘다. 댓글이 없으면 맨 끝이 글줄이라 그 줄 높이만큼 당긴다 */
 @media(min-width:821px){:root #wrap #card{--top:9px;--tap:0px;--up:calc(22px - var(--top) - var(--f4)*var(--h4)/2)}:root:root:root #card{padding-bottom:12px}:root:root:root #card .co{margin-bottom:8px}:root:root:root #wrap #card :is(#x,#vs-fav,#sr){padding-bottom:calc(var(--up)*2)}}
 
-/* ════ 소제목 띠 (12-27) ════ 카드의 「답사 후기」와 「한 줄 댓글」: 소제목은 돌색 바탕과 선이 있는 띠, 수는 띠 안 오른쪽. 띠와 내용 사이는 두 칸 모두 --c2. 내용 글자는 소제목보다 작고 가늘게 */
 :root:root:root #card :is(#vs-card,#cm){margin-top:var(--c3);padding-top:0;border-top:0}
 :root:root:root #card :is(#vs-card,#cm)>h3{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;margin:0 0 var(--c2);padding:4px 8px;border:1px solid #c3c0b6;background:#eae8e1;font-family:var(--go);font-size:var(--z3);line-height:var(--y3);font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 :root:root:root #card :is(#vs-card,#cm)>h3 small{flex:none;font-family:var(--go);font-size:var(--z5);line-height:var(--y5);font-weight:500;letter-spacing:0;color:var(--sub)}
 :root:root:root #vs-card .vs-cl{margin-top:var(--c2)}:root:root:root #vs-card .vs-go{font-size:var(--z4);line-height:var(--y4)}
 :root:root:root #card :is(.vs-c1,.cm-b,.vs-cl>.fine,#cm .fine){font-size:var(--z4);line-height:var(--y4);font-weight:400}:root:root:root #card #cm .fine{font-size:var(--z5);line-height:var(--y5)}
-/* 댓글이 맨 위, 남기는 칸이 맨 아래. 남기는 칸은 줄 하나로 나눈다 */
 :root:root:root #card #cm .cm-l{margin-top:0}:root:root:root #card #cm .cm-l li:first-child{border-top:0;padding-top:0}:root:root:root #card #cm .cm-l li:last-child{border-bottom:0;padding-bottom:0}
 :root:root:root #card #cm .cm-f{margin-top:var(--c2);padding-top:var(--c2);border-top:1px solid var(--line)}
 :root:root:root #vs-card .vs-cl:empty{margin:0}:root:root:root #card #cm:has(>.cm-l:empty):has(>.cm-e:empty)>.cm-f{padding-top:0;border-top:0}:root:root:root #card #cm .cm-k{margin-top:-14px}
 @media(min-width:821px){:root:root:root #card>#cm:last-child>.cm-f,:root:root:root #card>#cm:has(+[hidden])>.cm-f{margin-bottom:-12px}}
 
-/* 휴대폰 카드의 닫기: 첫 화면에서는 늘 있던 자리, 굴리면 손잡이 줄(28px)에 올라붙어 그 줄 가운데에 선다. 바탕이 비어 아래 글과 그림을 가리지 않고, 누르는 자리는 붙은 뒤에도 44 */
 @media(max-width:820px){:root:root:root #wrap #card>#x{position:sticky;top:-8px;right:auto;z-index:6;width:44px;height:52px;margin:calc(var(--tap) - 26px) -16px calc(-26px - var(--tap)) auto;padding:0 0 8px;background:none}}
-/* 「답사 지역」 칸이 더해진 필터 줄: 좁은 두 줄 꼴에서 글이 잘리지 않게. 한국어는 윗줄에 테마와 첫걸음, 아랫줄에 네 칸. 영어는 지역 칸을 넓힌다. 휴대폰은 칸 사이를 모두 5px로 */
 :root #fbar.w2:has(#ffl) .fb{width:444px;grid-template-columns:116px 96px 100px 1fr}:root #fbar.w2:has(#ffl) :is(.fth label,#ffl){grid-column:span 2}:root #fbar.w2:has(#ffl) :is(.fq label:first-child,#fvl,#dsl,#flt){order:1}
 html:lang(en) #fbar.w2:not(:has(#ffl)) .fb{grid-template-columns:124px 1fr 158px}
 .tools .fq:has(#dsl){row-gap:4px}
-/* 휴대폰 도구 줄의 짧은 이름(영어 Log)도 누르는 폭 44px */
 @media(max-width:820px){:root:root:root #wrap #vs-bar button,:root:root:root #wrap #vwr #vs-bar button{min-width:44px}}
-/* 「넓은 화면은 한 줄」: 칸이 하나 늘어 1,262~1,399px 창에서 두 줄이 되던 것을, 그 폭에서만 글자 13px과 좁은 여백으로 한 줄에 담는다 */
 @media(min-width:1262px) and (max-width:1399px){:root:root:root #fbar.w1 .fb :is(.fth label,.fq label,#ffl,#fvl,#dsl,#flt>summary){padding:0 7px;gap:6px!important;font-size:var(--z5);line-height:var(--y5)}:root:root:root #fbar.w1 .fb .sel{font-size:var(--z5);line-height:var(--y5)}
 :root:root #fbar.w1 .fb{grid-template-columns:194px 100px auto auto auto 112px}:root:root #fbar.w1:not(:has(#ffl)) .fb{grid-template-columns:225px 144px auto auto 132px}html:root:root:lang(ja) #fbar.w1:not(:has(#ffl)) .fb{grid-template-columns:200px 130px auto auto 156px}html:root:root:root:lang(en) #fbar.w1 .fb :is(.fth label,#ffl):has(.sel.set){font-size:0;gap:0!important}}
-/* 휴대폰 일본어: 카드의 아이콘과 이름의 가운데를 맞춘다 */
 @media(max-width:820px){html:lang(ja) #card h2>.ic{translate:0 .6px}}
 
-/* ── 약한 곳 고침(12-27) ── */
-/* 필터의 남는 폭은 칸에 나눈다 */
 #fbar.full .fb{width:100%;box-sizing:border-box}
 #fbar.full.w0 .fb{grid-template-columns:minmax(186px,2fr) minmax(212px,1.4fr) minmax(112px,1fr) auto auto auto minmax(118px,1fr) auto}
 #fbar.full.w0:not(:has(#ffl)) .fb{grid-template-columns:minmax(190px,2fr) minmax(230px,1.4fr) minmax(150px,1fr) auto auto minmax(140px,1fr) auto}
@@ -178,17 +136,13 @@ html[lang=ja] #fbar.full.w0:not(:has(#ffl)) .fb{grid-template-columns:minmax(190
 #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(240px,2fr) minmax(154px,1fr) auto auto minmax(144px,1fr)}
 html:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(254px,2fr) minmax(150px,1fr) auto auto minmax(164px,1fr)}
 :root #fbar.full:not(:has(.fth)):not(:has(#ffl)):is(.w1,.w2) .fb{width:100%}
-/* 한 줄일 때 펼친 판은 「필터 보기」 단추 아래에 붙는다 */
 :root:root:root #fbar.full.w0 #flt>.f{left:auto}
-/* 좁은 창의 시대 줄: 이름과 수를 두 줄로 작게 적어 40px 안에 둔다. 접히면 쪽이 아래로 길어져 제목이 잘렸다 */
 @media(min-width:821px) and (max-width:920px){:root:root:root #era button{flex-flow:column;justify-content:center;align-items:flex-start;gap:0;font-size:var(--z5);line-height:var(--y5);white-space:nowrap}:root:root:root #era i{font-size:12px;line-height:15px}}
 @media(min-width:821px) and (max-width:1240px){html:root:root:lang(en) #era button{flex-flow:column;justify-content:center;align-items:flex-start;gap:0;font-size:var(--z5);line-height:var(--y5);white-space:nowrap}html:root:root:lang(en) #era i{font-size:12px;line-height:15px}}
 @media(max-width:820px){
-/* 낮은 휴대폰: 설명이 도구 줄 곁에 설 때 길 단추는 설명을 편 동안에만 보인다 */
 #wrap.vwlow .vwd{max-height:var(--vd,none);overflow-y:auto}
 #wrap.vwlow #thb.ko-b:not(.ko-o):not(.ko-r):has(.ko-m:not([hidden])) .ko-g{display:none}
 #wrap.vwlow #thb.ko-b.ko-o .ko-g{display:flex;margin-right:0}
-/* 카드 안의 것은 어떤 때에도 카드 폭을 넘지 못한다 */
 #card{overflow-x:hidden}
 :root:root #card .pic :is(.ps,.pw,.ph1,img){max-width:100%}
 :root:root #card .pic.side .pw{flex:0 1 auto;min-width:0;max-width:70%}
@@ -196,13 +150,11 @@ html:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(254
 #card :is(h2,p,li,dd,a){overflow-wrap:break-word}
 }
 
-/* ── 세 묶음 맞춤(12-28) ── 5묶음의 좁은 필터 꼴에서도 남는 폭을 칸에 나눠 오른쪽 끝을 도구 묶음과 맞춘다. 5묶음이 정한 폭은 가장 작은 폭으로 지킨다 */
 :root:root #fbar.full.w2:has(#ffl) .fb{width:100%}
 @media(min-width:1262px) and (max-width:1399px){:root:root:root #fbar.full.w1 .fb{grid-template-columns:minmax(194px,2fr) minmax(100px,1fr) auto auto auto minmax(112px,1fr)}:root:root:root #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(225px,2fr) minmax(144px,1fr) auto auto minmax(132px,1fr)}html:root:root:root:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(200px,2fr) minmax(130px,1fr) auto auto minmax(156px,1fr)}}
 
-/* ── 작은 흠(12-28) ── 영어 한 줄 필터의 테마와 지역 글이 잘리지 않게, 찾기 칸에 가던 남는 폭을 두 칸에 나눈다. .vw-1w는 줄이 나뉘지 않을 한 덩이 */
-/* 한 줄로 바꿀지 재는 폭을 실제 칸과 같게. 작으면 자리가 모자라도 한 줄이 되어 With reviews 와 찾기 글이 잘린다 */
 html[lang=en] #fbar.w0:not(:has(#ffl)):not(#_) .fb{grid-template-columns:252px 256px 164px auto auto 140px auto}html:lang(en) #fbar.full.w0:has(.fth):not(:has(#ffl)):not(#_) .fb{grid-template-columns:minmax(252px,2fr) minmax(256px,1.4fr) minmax(164px,1fr) auto auto minmax(140px,1fr) auto}
 .vw-1w{white-space:nowrap}
-:root:root #card .pic.side .ph1.sj img{object-fit:contain}   /* 사지 아카이브 사진은 변경 금지(공공누리 4유형)라 칸이 좁아져도 자르지 않는다 */
-:root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}
+:root:root #card .pic.side .ph1.sj img{object-fit:contain}   :root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}
+#side footer #scb{border-left:1px solid var(--line);border-bottom:1px solid var(--line)}.ap #side footer #scb{display:none}
+@media(min-width:821px){html{--sw:87px}html:lang(en){--sw:120px}html:lang(ja){--sw:130px}:root:root:root #side>footer>:is(#bg3,#scb):not(#_#_){flex:0 0 var(--sw);padding:0 24px 0 0;justify-content:flex-end}:root:root:root:not(.ap) #side>footer>:is(#other,#scb):not(#_#_),:root:root:root:not(.ap):is(:lang(en),:lang(ja)) #side>footer>#places:not(#_#_){order:-1}:root:root:root:not(.ap) #side>footer>#other:not(#_#_),:root:root:root:not(.ap):is(:lang(en),:lang(ja)) #side>footer>#places:not(#_#_){flex:0 0 calc(100% - var(--sw));padding-right:0}}

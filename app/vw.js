@@ -41,7 +41,7 @@ window.vw여백=()=>{const W=틀.getBoundingClientRect(),M=$('#map').getBounding
 const 찾=$('#q'),지움=$('#reset'),곁=만('div','vwq'),찾틀=만('label','','','vws');지움.textContent=말('초기화','Reset','リセット');지움.type='button';지움.setAttribute('aria-label',말('필터와 찾는 말 초기화','Reset all filters and search','フィルターと検索をリセット'));곁.append(찾틀);
 function 곁자리(){const 초=document.activeElement;if(!폰()){찾틀.append(찾);곁.append(지움);const m=$('#fmini')||필.querySelector('#fmini');if(m)곁.append(m);필.firstElementChild.prepend(곁)}else{곁.remove();도구.prepend(찾);(도구.querySelector('.fth')||도구.querySelector('.fq')).append(지움)}if(초&&초!=document.activeElement&&초.isConnected)초.focus?.({preventScroll:true})}
 곁자리();matchMedia('(min-width:821px)').addEventListener('change',()=>{곁자리();자리()});
-const 보는중=()=>$('#vs-only')?.hidden===false,걸림=()=>고름칸.some(i=>고른(i))||!!찾.value.trim()||!!$('#fv')?.checked||보는중()||!!window.plArea;
+const 보는중=()=>$('#vs-only')?.hidden===false,걸림=()=>고름칸.some(i=>고른(i))||!!찾.value.trim()||!!$('#fv')?.checked||보는중();
 const 지움표=()=>{const n=!걸림();지움.setAttribute('aria-disabled',n);지움.classList.toggle('off',n)};찾.addEventListener('input',지움표);$('#fv')?.addEventListener('change',지움표);
 // 걸린 것이 없으면 흐리게 두고 눌러도 그대로다(코드가 누르는 것은 막지 않는다). 사람이 누르면 순례록에서 연 지도도 함께 푼다
 // theme.js 가 테마를 먼저 풀어 버리므로, 걸린 것이 있었는지는 누름이 시작될 때(window) 미리 본다
@@ -85,5 +85,7 @@ new MutationObserver(지움표).observe(틀,{childList:true,subtree:true,attribu
 let 머리그림=null;const 창봄=new MutationObserver(m=>{for(const x of m)창표(x.target.closest('dialog.vs'))});
 function 창표(d){if(!d)return;const h=d.querySelector('#vs-t')?.textContent,b=$('#vs-bar'),B=b&&[...b.children].filter(e=>!e.matches('#ctb,#hgb')),n=h&&B?[B[0].textContent,B[1].title,B[2].title].indexOf(h):-1,k=['stay','rank','log'][n]||(h&&h==$('#hg-h')?.textContent?'note':'');if(d.dataset.vw!=k)k?d.dataset.vw=k:delete d.dataset.vw;d.classList.toggle('dol',!!k);if(k&&!d.querySelector(':scope>.ph')){머리그림??=띠('빈들');d.prepend(머리그림)}}
 new MutationObserver(m=>{for(const x of m)for(const n of x.addedNodes)if(n.matches?.('dialog.vs')){창봄.observe(n,{childList:true});창표(n)}}).observe(document.body,{childList:true});
+// 도움말, 첫걸음 유적지처럼 다른 쪽으로 가는 단추에 손이 닿으면 그 쪽을 미리 받아 둔다(한 쪽에 한 번, 이 사이트 것만)
+{const 받음=new Set,미리=e=>{const a=e.target.closest?.('a[href]');if(!a||a.origin!=location.origin||a.pathname==location.pathname||받음.has(a.pathname)||navigator.connection?.saveData||!a.closest('#lw,#side,#mbn'))return;받음.add(a.pathname);fetch(a.pathname,{priority:'low'}).catch(()=>{})};for(const k of['pointerover','touchstart','focusin'])document.addEventListener(k,미리,{capture:true,passive:true})}
 자리();requestAnimationFrame(자리);document.fonts?.ready.then(자리);if(map)map.once('load',자리);
 })();

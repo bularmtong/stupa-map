@@ -1,8 +1,5 @@
-/* 지도 채팅. 넓은 화면은 지도 도구 바로 위의 작은 창, 휴대폰은 아래에서 열리는 창. 단추는 어디서나 도구 줄의 한 칸 */
-/* 바탕은 반투명. 까만 사진 위에서도 글자 대비가 4.5를 넘도록 옅은 글씨는 지도의 회색보다 한 단계 짙게 쓴다 */
 #ctw{--cb1:rgba(248,247,244,.8);--cs:#474640}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#ctw{--cb1:rgba(248,247,244,.92)}}
 #ctb{position:relative;cursor:pointer;color:var(--ink)}#ctb svg{display:block}#ctb .vs-ic{display:grid}
-/* 새 말 표시: 지도의 붉은 점과 같은 붉은색(#b0432b)의 느낌표. 휴대폰은 「채팅」 글씨 바로 오른쪽에 글씨 크기로, 그림뿐인 넓은 화면은 그림의 오른쪽 위에. 자리를 차지하지 않아 칸 폭과 글씨가 움직이지 않는다 */
 #wrap #ctb i{display:none;position:absolute;left:100%;top:0;margin-left:2px;color:#b0432b;font-style:normal;font-weight:800;pointer-events:none}#wrap #ctb.new i{display:block;animation:ct-hop 1.5s ease-in-out infinite}#ctb :is(.vwl,.vs-ic){position:relative}
 #wrap #ctb .vs-ic>i{left:auto;right:-7px;top:-5px;margin:0;width:14px;height:14px;border-radius:50%;background:#b0432b;color:#fff;font:700 11px/14px var(--go);text-align:center}
 @keyframes ct-hop{0%,50%,100%{transform:none}18%{transform:translateY(-3px)}34%{transform:none}42%{transform:translateY(-1px)}}@media(prefers-reduced-motion:reduce){#wrap #ctb.new i{animation:none}}#vwt>#ctb .vwl{display:none}#ctb:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
@@ -14,30 +11,24 @@
 #ctw header{flex:none;display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 0 0 12px;border-bottom:1px solid rgba(29,29,27,.16)}#ctw h2{font-family:var(--go);font-size:var(--z4);line-height:var(--y4);font-weight:700;letter-spacing:-.02em;outline:0}#ctw .ct-x{display:grid;align-items:center;justify-items:end;width:44px;height:33px;padding:0 8px 0 0}#ctw .ct-x svg{transform:translateY(-1px)}
 .ct-m{position:relative;flex:1 1 0;min-height:0;display:flex}#ctw .ct-l{flex:1;min-width:0;list-style:none;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#0000 var(--ct-t,0px),#000 calc(var(--ct-t,0px) + var(--ct-f,0px)));mask-image:linear-gradient(#0000 var(--ct-t,0px),#000 calc(var(--ct-t,0px) + var(--ct-f,0px)))}
 .ct-l li:not(.ct-y,.ct-j,.ct-0){position:relative;padding:4px 12px;cursor:pointer}.ct-l li.me:not(.ct-y){background:rgba(29,29,27,.06)}.ct-l li.on:not(.ct-y){background:rgba(29,29,27,.12)}.ct-l li:has(>.ct-q:focus-visible){outline:2px solid var(--ink);outline-offset:-2px}
-/* 말은 창 끝까지 쓰고 나서 줄을 바꾼다 */
 .ct-p{overflow-wrap:anywhere;word-break:normal;line-break:auto}.ct-o{white-space:normal}
-/* 이름표: 색은 종이색, 먹색, 회색뿐. 가입한 사람은 무채색 등급 그림(고르면 사진)과 굵은 이름, 아니면 첫 글자를 넣은 빈 동그라미와 굵은 이름. 그림 자리가 같아 이름의 왼쪽 줄이 모두 맞는다 */
 .ct-a{display:inline-flex;align-items:center;gap:4px;max-width:100%;margin-right:4px;vertical-align:top;min-height:20px}.ct-i svg{display:block;width:20px;height:20px;margin:-1px;fill:currentColor;font:700 11px var(--go)}.ct-i{flex:none;box-sizing:border-box;width:20px;height:20px;border:1px solid #77746b;border-radius:50%;background:var(--card);color:var(--ink);-webkit-user-select:none;user-select:none}.ct-u{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctw .ct-uu{min-width:0;padding:0;font-weight:700}
 #ctw .ct-g{flex:none;width:20px;height:20px}.ct-g0{border-radius:50%;border:1px solid #8b8980;background:var(--soft)}#ctw .ct-ph{display:block;border-radius:50%;object-fit:cover}
 .ct-v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(hover:hover){#ctw button.ct-uu:hover{text-decoration:underline;text-underline-offset:3px}}
-/* 말마다 있는 단추는 눈에 보이지 않는다. 글쇠와 화면 읽기로만 닿고, 닿으면 그 줄에 테두리가 생긴다 */
 #ctw .ct-q{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);outline:0}
 .ct-l .ct-y{display:flex;align-items:center;gap:8px;padding:8px 12px 4px;color:var(--cs);font-size:var(--z5);line-height:var(--y5);}.ct-y::before,.ct-y::after{content:"";flex:1;border-top:1px solid rgba(29,29,27,.2)}
 .ct-l .ct-j{padding:4px 12px;text-align:center}.ct-l .ct-0{padding:20px 16px;color:var(--cs);text-align:center;text-wrap:balance;word-break:keep-all}
 #ctw .ct-t{padding:0;color:var(--ink);font-size:var(--z5);line-height:var(--y5);text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:3px;position:relative;white-space:nowrap}#ctw .ct-t::before{content:"";position:absolute;inset:-8px -6px}
 #ctw .ct-d{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);padding:4px 12px;background:var(--ink);color:#f6f5f1;font-size:var(--z5);line-height:var(--y5);white-space:nowrap}#ctw .ct-d[hidden]{display:none}
-/* 말을 누르면 뜨는 작은 창 */
 #ctw .ct-z{position:absolute;z-index:3;left:12px;display:flex;flex-direction:column;min-width:96px;max-width:calc(100% - 24px);padding:4px 0;overflow-y:auto;border:1px solid #8b8980;background:var(--card);outline:0}#ctw .ct-z[hidden]{display:none}#ctw .ct-z p{padding:4px 12px;font-weight:700;word-break:keep-all}#ctw .ct-z button{flex:none;min-height:28px;padding:4px 12px;text-align:left}#ctw .ct-z .go{font-weight:700}#ctw .ct-z button:disabled{opacity:.5}@media(hover:hover){#ctw .ct-z button:hover{background:var(--soft)}}
 #ctw .ct-n{flex:none;padding:8px 12px;border-top:1px solid rgba(29,29,27,.16);color:var(--cs);font-size:var(--z5);line-height:var(--y5);word-break:keep-all}#ctw .ct-n[hidden]{display:none}#ctw.no .ct-m,#ctw:is(.no,.off) .ct-f{display:none}#ctw.no .ct-n{flex:1;display:grid;place-content:center;justify-items:center;gap:8px;border:0;text-align:center;text-wrap:balance}
 .ct-f{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0;padding:8px 12px;border-top:1px solid rgba(29,29,27,.16)}#ctw :is(.ct-w,#ct-k)[hidden],#ctw .ct-e:empty{display:none}
-/* 쓰는 칸 앞의 내 이름: 회원은 그림만, 아니면 닉네임(누르면 바꾼다) */
 #ctw .ct-w{flex:none;align-self:stretch;display:flex;align-items:center;max-width:82px}#ctw .ct-w .ct-a{margin:0}#ctw .ct-w .ct-u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ctw .ct-w .ct-t{max-width:100%;padding:0 4px 0 0;overflow:hidden;text-overflow:ellipsis;font-weight:700;text-decoration-color:#77746b}#ctw .ct-w .ct-t::before{content:none}
 #ctw :is(#ct-k,#ct-b){display:block;width:100%;margin:0;padding:8px 8px;border:1px solid #8b8980;border-radius:0;background:var(--card);color:var(--ink);font:inherit;height:34px;min-height:34px;resize:none;-webkit-appearance:none;appearance:none}#ctw ::placeholder{color:#6d6a61;opacity:1}
 .ct-r{display:flex;gap:8px;align-items:flex-end}#ctw .ct-r #ct-b{flex:1;min-width:0;width:auto}#ctw .ct-r #ct-k{flex:none;width:82px}#ctw .ct-s{flex:none;height:34px;padding:0 12px;background:var(--ink);color:#f6f5f1;font-weight:700;white-space:nowrap}#ctw .ct-s:disabled{opacity:.5}
 #ctw .ct-e{padding:0 4px;color:var(--ink);font-weight:700;font-size:var(--z5);line-height:var(--y5);word-break:keep-all}
 @media(max-width:820px){
-/* 휴대폰: 「머문 자리」 옆 칸. 크기, 바탕, 선은 그 줄(#vs-bar)의 것을 그대로 받는다 */
 #wrap #vs-bar #ctb .vs-ic svg{width:18px;height:18px}
 @media(max-width:374px){:root:root #wrap #vwr #vs-bar button{padding:0 8px;gap:4px}}
 @media(min-width:375px) and (max-width:399px){:root:root:lang(ja) #wrap #vwr #vs-bar button{padding:0 10px}}
@@ -47,16 +38,13 @@
 .ct-l li:not(.ct-y,.ct-j,.ct-0){padding:8px 16px}.ct-l .ct-y{padding:8px 16px 4px}
 #ctw .ct-r{flex-wrap:wrap}#ctw .ct-r #ct-k{flex:1 0 100%}#ctd .ct-f{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}#ctw :is(#ct-k,#ct-b){font-size:var(--z4);line-height:var(--y4);height:44px;min-height:44px;padding:8px 12px}#ctw .ct-s{height:44px;padding:0 16px;font-size:var(--z4);line-height:var(--y4)}#ctw .ct-w .ct-t{min-height:44px;font-size:var(--z4);line-height:var(--y4)}#ctw .ct-z{left:16px;max-width:calc(100% - 32px)}#ctw .ct-z p{padding:8px 16px 4px}#ctw .ct-z button{min-height:44px;padding:4px 16px;font-size:var(--z4);line-height:var(--y4)}}
 @media(prefers-reduced-motion:reduce){#ctd::backdrop{animation:none}#ctd.out::backdrop{transition:none}}
-/* 「내 계정」: 채팅에 보일 내 그림 고르기 */
 .vs-ph .ct-pf{min-width:0;margin:var(--p2) 0 0;padding:0;border:0}.ct-pf legend{padding:0}.ct-pf>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--p1);margin-top:var(--p1)}
 .vs-f .ct-pf label.ct-pk{position:relative;display:flex;align-items:center;justify-content:center;gap:var(--p1);min-height:var(--ph);margin:0;padding:4px 8px;border:1px solid #8b8980;background:var(--card);color:var(--ink);font-size:var(--z4);line-height:var(--y4);font-weight:400;cursor:pointer}.ct-pk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ct-pk .vs-face{width:24px;height:24px}
 .vs-f .ct-pf label.ct-pk:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}.ct-pk:has(:disabled){opacity:.5}.ct-pk:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .ct-pf>.ct-pq{display:block}.ct-pf>.ct-pq:empty{display:none}.ct-pk .gr-b{display:none}.ct-pq{margin-top:var(--p1);padding:var(--p1) 12px 12px;border:1px solid var(--ink)}.vs-f .ct-pq p{margin:0;font-size:var(--z4);line-height:var(--y4);word-break:keep-all}:root:root:root .ct-pq .btns{margin:var(--p1) 0 0}
-/* 크기 바꾸기: 넓은 화면은 왼쪽 위 모서리, 휴대폰은 위 끝의 짧은 줄. 평소에는 옅고, 마우스를 올리거나 글쇠로 닿으면 짙어진다 */
 #ctw .ct-rz{position:absolute;z-index:4;left:-7px;top:-7px;width:20px;height:20px;padding:0;cursor:nwse-resize;touch-action:none}#ctw .ct-rz::before{content:"";position:absolute;left:9px;top:9px;width:7px;height:7px;border:solid #8b8980;border-width:1px 0 0 1px}
 @media(hover:hover){#ctw .ct-rz:hover::before{left:6px;top:6px;width:12px;height:12px;border-color:var(--ink);border-width:2px 0 0 2px}}#ctw .ct-rz:is(.on,:focus-visible)::before{left:6px;top:6px;width:12px;height:12px;border-color:var(--ink);border-width:2px 0 0 2px}@media(pointer:coarse){#ctw .ct-rz{left:-22px;top:-22px;width:44px;height:44px}#ctw .ct-rz::before,#ctw .ct-rz.on::before{left:24px;top:24px}}
 #ctw .ct-hd{display:none}
-/* 말 쓰는 칸은 글이 위로 떠 보였다. 칸 높이는 그대로 두고 옆의 닉네임, 보내기와 가운데 높이를 맞춘다 */
 :root:root #wrap #vwr>#ctw{line-height:var(--y5,19px)}:root:root #wrap #vwr>#ctw #ct-b{padding-top:5px;padding-bottom:3px}@media(max-width:820px){:root:root #ctd #ctw #ct-b:not(#vwr){padding-top:10px;padding-bottom:8px}}
 @media(min-width:821px){:root #wrap #vwr>#ctw{width:var(--cw,360px);height:var(--ch,460px)}}
 @media(max-width:820px){#ctw .ct-rz{display:none}#ctd header{position:relative}

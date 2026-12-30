@@ -1,0 +1,7 @@
+:is(#_#_#_#_,html) :is(.rm h2,.qh h2,.vb){font-family:StupaTitle,var(--go);font-style:normal;font-weight:500;letter-spacing:-.005em}
+:is(#_#_#_#_,html) .rm h2 sup{font-family:var(--go)}
+:is(#_#_#_#_#_#_#_,html) #top .tb{text-transform:uppercase;letter-spacing:.08em;font-size:var(--z5);font-weight:500}
+:is(#_#_#_#_,html) :is(.h1t,.rl b,.vc b,.all){font-weight:600}
+:is(#_#_#_#_,html) :is(.h2t,.rm p,.vc p.pl){font-weight:340;letter-spacing:0}
+@media(max-width:820px){:is(#_#_#_#_#_#_#_,html) #top .tb{letter-spacing:.02em}}
+@media(max-width:380px){:is(#_#_#_#_,html) #top{gap:8px}}

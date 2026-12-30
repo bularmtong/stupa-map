@@ -1,8 +1,6 @@
-/* 휴대폰 화면 새 짜임(12-28). 맨 뒤에 읽힌다. 짝=mb.js. 보이는 모양은 작게, 누르는 자리는 44px */
 .mb-t,#mbl,#mbm,#tti,#mbt{display:none}#mbq,.mb-s,#mb-k,#mba{display:none}
 @media(max-width:820px){
 :root{--mh:48px;--mt:calc(48px + env(safe-area-inset-bottom))}
-/* ── 위 한 줄: 제목과 돋보기. 아래 줄과 같은 48px ── */
 :root:root:root #top{height:var(--mh);padding:0 max(4px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));gap:8px;align-items:center;border-bottom:1px solid #cfccc3}
 :root:root:root #top>div:first-child{flex:1;min-width:0;display:flex;align-items:center}
 :root:root:root body #top b{font-size:var(--z2);line-height:var(--y2);font-weight:700;letter-spacing:-.04em}:root:root:root:not(:lang(ko)) body #top b{font-size:var(--z2);line-height:var(--y2);font-weight:700;white-space:normal;letter-spacing:-.02em}
@@ -11,14 +9,10 @@
 #top #mbf svg{width:21px;height:21px}#top #mbf i:empty{display:none}
 #top #mbf i{position:absolute;right:2px;top:4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;background:var(--ink);color:#f6f5f1;font-size:11px;font-style:normal;font-weight:600;letter-spacing:0;line-height:16px;text-align:center;box-shadow:0 0 0 1.5px var(--bg)}
 #top button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
-/* ── 화면 나누기: 시대 줄이 없어져 지도가 아래 줄까지 내려온다 ── */
 :root:root:root #era{display:none}:root:root #wrap,:root:root #side{inset:var(--mh) 0 var(--mt)}:root:root #map{inset:0}
-/* ── 아래 줄 ── */
 :root:root:root #tab,:root:root:root #tab:has(#gd0){height:var(--mt);box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);grid-template-columns:repeat(4,1fr)}
 :root:root:root #tab>*{font-size:var(--z4);line-height:var(--y4);letter-spacing:-.02em}:root:root:root #tab>:is(#gd0,#bg0){display:none}#tab>:is(#mbl,#mbm){display:flex}
 #tab #mbl[data-n]::after{content:attr(data-n);margin-left:4px;min-width:16px;padding:0 4px;box-sizing:border-box;background:#f1f0ec;color:var(--ink);font-size:11px;line-height:16px;font-weight:600}
-/* ── 지도 오른쪽 한 줄: 확대, 축소, 내 위치, 위성, 채팅, 머문 자리, 답사 순위, 배경 소리 ── 틈 없이 붙이고 칸 사이 선은 하나. 채팅부터 셋(#mbt)은 위성과 소리 사이에 낸 자리에 얹는다(--mn=그 개수)
-   --c 칸 높이: 지도가 폭에 꽉 차는 길쭉한 화면에서는 여덟 칸이 울산과 부산 아래에서 끝나게 줄인다 */
 :root{--cw:44px;--c:40px}@media(max-aspect-ratio:100/195){:root{--c:33px}}@media(max-aspect-ratio:100/195) and (min-height:840px){:root{--c:35px}}@media(max-aspect-ratio:100/195) and (min-height:880px){:root{--c:38px}}
 :root:root:root #wrap #vwr{right:8px;bottom:20px;gap:0}:root:root:root #wrap:has(#card:not([hidden])) #vwr{bottom:calc(var(--ch,50%) + 8px)}
 :root:root:root #wrap #vwr #vs-bar,:root:root:root #wrap #vwt :is(#fvb,#lang){display:none!important}
@@ -33,33 +27,24 @@
 :root:root:root #wrap #vwt button:focus-visible,#mbt button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;box-shadow:none}#mbt button:active{background:var(--soft)}
 :root:root:root:root #wrap #vwr #vwt #bgm{margin-top:calc(var(--mn,0)*var(--c))}:root:root:root:root #wrap #vwr.row #vwt #bgm{margin:0 0 0 calc(var(--mn,0)*var(--cw))}
 #mbt{display:grid;position:absolute;right:1px;bottom:calc(var(--c) + 1px);pointer-events:auto}#vwr.row #mbt{display:flex;right:calc(var(--cw) + 1px);bottom:1px}#wrap #vwr:is(.few,.none) #mbt{display:none}
-/* 소리가 없는 판(별책): 셋이 맨 끝 */
 :root:root:root #wrap #vwr #vwt:not(:has(#bgm)){padding-bottom:calc(var(--mn,0)*var(--c))}:root:root:root #wrap #vwr.row #vwt:not(:has(#bgm)){padding:0 calc(var(--mn,0)*var(--cw)) 0 0}#vwt:not(:has(#bgm))~#mbt{bottom:1px}#vwr.row #vwt:not(:has(#bgm))~#mbt{right:1px}
-/* 카드가 열리면 지도 도구 넷만 */
 :root:root:root:root #wrap:has(#card:not([hidden])) #vwr #vwt{padding:0}#wrap:has(#card:not([hidden])) #vwr #mbt,:root:root:root:root #wrap:has(#card:not([hidden])) #vwr #vwt #bgm{display:none}
 #mbt i{display:none;position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#b0432b;color:#fff;font:700 11px/14px var(--go);text-align:center}#mbt .new i{display:block;animation:mbt뜸 .45s var(--ease) 1 both}@keyframes mbt뜸{from{opacity:0;transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){#mbt .new i{animation-duration:.01s}}
-/* 지도 위에서 물러난 것: 표시 설명 단추, 이 지역에서 보기, 옛 출처 상자 */
-:root:root #wrap #leg.shut,:root:root #wrap #ar,:root:root:root #wrap .maplibregl-ctrl-bottom-right{display:none}
-/* ── 지도 출처 ── */
+:root:root #wrap #leg.shut,:root:root:root #wrap .maplibregl-ctrl-bottom-right{display:none}
 #mba{display:block;position:absolute;left:0;right:0;bottom:0;height:0;z-index:1;pointer-events:none}
 #wrap:has(#card:not([hidden])) #mba{bottom:var(--ch,50%)}#wrap[data-h="3"]:has(#card:not([hidden])) #mba{display:none}
 #mba button{position:absolute;left:0;bottom:0;width:44px;height:44px;padding:0;border:0;background:none;pointer-events:auto}
 #mba i{position:absolute;z-index:1;left:6px;bottom:3px;box-sizing:border-box;width:13px;height:13px;border:1px solid #55534d;border-radius:50%;background:#f8f7f4;font:600 9px/11px var(--go);text-align:center;color:#33322e}
-/* 얇은 반투명 띠: 지도 글자가 비쳐도 늘 읽힌다 */
 #mba p{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;margin:0;padding:3px 5px 3px 23px;background:rgba(248,247,244,.84);font:400 9.5px/13px var(--go);letter-spacing:-.01em;white-space:nowrap;color:#33322e;overflow:hidden;pointer-events:none}#mba p[hidden]{display:none}#mba a{color:inherit;text-decoration:none;pointer-events:auto}
 #map.sat~#mba p{background:rgba(29,29,27,.72);color:#fff}
 #mba p.좁,#mba p.둘{letter-spacing:-.035em}#mba p.더{padding:3px 2px 3px 22px;letter-spacing:-.05em}#mba p.둘{white-space:normal}
 :root:root:root #wrap #mq{display:none}
-/* ── 지도 위에 잠깐 뜨는 글 ── */
 :root:root:root #wrap :is(#nearhint:not([hidden]),#msg,#vs-only,#no0){top:8px}
-/* 지도 위에 뜨는 것의 양옆 여백은 모두 8 */
 :root:root:root #wrap #vs-only{left:8px}:root:root:root #wrap #no0{left:8px;right:8px}
 :root:root:root #wrap #msg{padding:8px 12px;font-size:var(--z5);line-height:var(--y5);max-width:calc(100% - 16px);box-sizing:border-box}
 :root:root:root #wrap #nearhint:not([hidden]){left:8px;right:8px;box-sizing:border-box;flex-wrap:nowrap;align-items:center;gap:8px;min-height:44px;padding:4px 12px;font-size:var(--z5);line-height:var(--y5);}#nearhint span{min-width:0}:root:root #nearhint u{flex:none;padding:12px 0}
 :root:root:root #wrap .vwd{padding:4px 40px 8px 8px}:root:root #wrap .vwd h2{font-size:var(--z5);line-height:var(--y5)}:root:root #wrap .vwd p{font-size:var(--z5);line-height:var(--y5);}
-/* 표시 설명(메뉴에서 연다) */
 :root:root:root #wrap #leg:not(.shut){top:8px;left:8px;right:8px;max-width:none}
-/* ── 창 ── */
 #mb-k:not([hidden]){display:block;position:fixed;inset:0;z-index:18;background:rgba(25,25,20,.28)}
 .mb-s:not([hidden]){display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:19;max-height:calc(100dvh - 44px);border-top:1px solid #8b8980;background:var(--card);animation:아래에서 .24s var(--ease)}
 .mb-h{flex:none;display:flex;align-items:center;justify-content:space-between;height:42px;padding:0 0 0 16px;border-bottom:1px solid var(--line)}
@@ -69,27 +54,21 @@
 :root:root .mb-b h3{margin:12px 0 4px;padding:0;border:0;font-family:var(--go);font-size:var(--z5);line-height:var(--y5);font-weight:700;letter-spacing:-.01em;color:var(--sub)}:root:root .mb-b>h3:first-child{margin-top:0}
 .mb-f{flex:none;display:grid;grid-template-columns:1fr 3fr;gap:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 :root:root .mb-f .b{justify-content:center;text-align:center;min-height:44px;padding:0 4px;white-space:nowrap;font-size:var(--z4);line-height:var(--y4);font-weight:700;font-variant-numeric:tabular-nums}.mb-f .b:disabled{color:#8b8980;border-color:var(--line)}
-/* 찾기 창: 이름 글자 없이 찾기 칸과 닫기가 맨 윗줄. 그 아래만 굴러간다. 칸 안의 지우기는 글자로 적어 닫기(X)와 가른다 */
 .mbs-h{flex:none;display:flex;align-items:center;padding:8px 4px 0 16px}#mbs-s{flex:1;min-width:0;margin-right:2px}#mbs:focus{outline:0}
 :root:root:root #mbs-s .mr{position:relative;height:44px;margin:0}:root:root:root #mbs-s .mi{box-sizing:border-box;height:44px;padding:0 0 0 12px;gap:8px;border:1px solid #8b8980;background:var(--card)}#mbs-s .mi:focus-within{border-color:var(--ink)}
 :root:root #mbs-s #mi{height:42px;margin:0;font-size:var(--z4);line-height:var(--y4)}#mbs-s:has(#mx:not([hidden])) .mi{padding-right:56px}:root:root:root #mbs-s #mx{display:flex;align-items:center;justify-content:center;right:0;top:0;width:56px;height:44px;font-size:0;color:var(--sub)}:root:root:root #mbs-s #mx::before{display:none}#mbs-s #mx::after{content:"지우기";font-size:14px;line-height:22px;text-decoration:underline;text-underline-offset:3px}:lang(en) #mbs-s #mx::after{content:"Clear"}:lang(ja) #mbs-s #mx::after{content:"消す"}:root:root #mbs-s #mx[hidden]{display:none}
 :root:root:root #mbs #ml{max-height:none!important;margin:0 0 16px;overflow:visible;border:1px solid var(--line);box-shadow:none}
 :root:root #mbs #ml>div{box-sizing:border-box;height:44px;min-height:0;padding:0 12px;gap:8px}:root:root #mbs #ml [data-id]{display:flex;align-items:center}:root:root #mbs #ml [data-id] b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--z4);line-height:var(--y4);}:root:root #mbs #ml [data-id] small{order:2;flex:none;margin-left:auto;font-size:var(--z5);line-height:var(--y5);color:var(--sub);white-space:nowrap}#ml .mb-v{flex:none;font-size:var(--z5);line-height:var(--y5);color:var(--sub)}:root:root #mbs #ml .al{min-height:44px;font-size:var(--z4);line-height:var(--y4)}:root:root #mbs #ml p{padding:12px 12px;font-size:var(--z4);line-height:var(--y4)}
 .mb-s.up:not([hidden]){top:calc(max(8px,env(safe-area-inset-top)) + var(--vt,0px));bottom:var(--kb,0px);max-height:none}.mb-s.up.kb .mb-f{display:none}
-/* ── 격자 ── 찾기 창과 메뉴의 모든 칸이 쓰는 하나뿐인 격자: 똑같은 4칸(--4), 바깥 선 하나, 칸 사이 선 하나. 넓은 칸은 두 칸이나 네 칸을 차지하므로 칸막이가 늘 같은 자리에 온다 */
 .mb-o,:root:root:root #mbs-q .mc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0;padding:0;border:1px solid #b7b4ab;overflow:hidden}
 :root:root:root #mbs :is(.mb-o,.mc)>*,.mb-g>*,.mb-r>*{border:0;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}
-/* 메뉴 칸 */
 .mb-g>:not(.mb-r){grid-column:span 2}.mb-g>:not(.mb-r):last-child:nth-child(odd){grid-column:1/-1}
 .mb-g>:not(.mb-r),.mb-r>*{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-width:0;height:44px;margin:0;padding:0 12px;background:none;font-family:var(--go);font-size:var(--z4);line-height:var(--y4);font-weight:500;letter-spacing:-.02em;text-align:left;text-decoration:none;color:var(--ink)}
 .mb-g svg{flex:none;width:17px;height:17px}.mb-g [data-k=vs1] svg{transform:translateY(-1px)}.mb-n{width:14px;height:14px;border-radius:50%;background:#b0432b;color:#fff;font:700 11px/14px var(--go);text-align:center}.mb-g :is(a,button):active{background:var(--soft)}
-/* 설정: 이름표와 고르는 단추. 소리는 이름표가 두 칸, 언어는 한 칸 */
 .mb-r{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.mb-r.mb-l>p{padding-right:0;letter-spacing:-.03em}.mb-r>p{font-weight:400;color:var(--sub)}.mb-r:not(.mb-l)>p{grid-column:span 2}.mb-r>:not(p){justify-content:center;padding:0 2px;white-space:nowrap}.mb-r>:is([aria-checked=true],[aria-current]){background:var(--ink);color:#f6f5f1}
-/* 고르는 칸 */
 #mbs .mb-b>.mb-o,#mbs-q{margin:0 0 16px}#mbs .mb-b>#mbs-r:has(+#mbs-n[hidden]){margin-bottom:0}
 :root:root:root #mbs-f :is(#fvl,#dsl){grid-column:span 2;position:static;display:flex!important;align-items:center;justify-content:center;gap:8px!important;box-sizing:border-box;width:auto;height:44px;margin:0;padding:0 8px;font-size:var(--z4);line-height:var(--y4);color:var(--ink)!important}
 :root:root:root #mbs-q .mc button{display:flex;align-items:center;justify-content:center;text-align:center;height:44px;min-width:0;margin:0;padding:0 2px;background:none;font-size:var(--z4);line-height:var(--y4);white-space:normal}:root:root:root #mbs-q .mc button::before{display:none;inset:0}:root:root:root #mbs-q .mc button[aria-pressed=true]{background:var(--ink);color:#f6f5f1}:root:root:root #mbs-q .mc .th{display:none}:root:root:root #mbs-q .mc.셋>button:first-of-type{grid-column:span 2}
-/* 고르는 칸 여덟: 칸마다 위에 이름, 아래에 고른 값. 이름과 값이 모두 칸 왼쪽 12px 에서 시작한다. 칸 전체가 눌린다 */
 :root:root:root:root #mbs-r>label{grid-column:span 2!important;grid-area:auto;grid-column-end:span 2!important;position:relative;display:block!important;box-sizing:border-box;width:auto;min-width:0;height:60px;margin:0;padding:8px 12px 0;font-size:var(--z5);line-height:var(--y5);letter-spacing:-.01em;white-space:nowrap;color:var(--sub)}
 :root:root:root:root #mbs-r>label:last-child:nth-child(odd){grid-column:1/-1!important}
 :root:root:root #mbs-r .selw{position:absolute;inset:0;display:block;width:auto;height:auto;margin:0}
@@ -98,19 +77,14 @@
 :root:root:root #mbs-r .sel.set>span{font-weight:700}
 #mbs-r .sel[data-f=ft]:not(.set) span{height:22px;font-size:0;line-height:0!important}#mbs-r .sel[data-f=ft]:not(.set) span::after{content:"전체";display:block;font-size:14px;line-height:22px;color:var(--ink)}:lang(en) #mbs-r .sel[data-f=ft]:not(.set) span::after{content:"All"}:lang(ja) #mbs-r .sel[data-f=ft]:not(.set) span::after{content:"すべて"}
 #mbs-n{margin:-8px 0 0;text-wrap:pretty;word-break:keep-all;font-size:var(--z5);line-height:var(--y5);color:var(--sub)}#mbs-n[hidden]{display:none}
-/* ── 목록 ── */
 body:has(#mbs #fo:checked) #list .fm{display:none}
-:root:root:root #side .tools,:root:root #side>header,:root:root #side>footer,:root:root #side #arl{display:none}
+:root:root:root #side .tools,:root:root #side>header,:root:root #side>footer{display:none}
 #mbq{display:block;flex:none;margin:0;padding:12px 16px 8px;font-size:var(--z4);line-height:var(--y4);color:var(--sub)}#mbq b{font-weight:700;color:var(--ink)}:root:root:root #cnt{display:none}
 :root:root:root #list{padding:0 4px 16px}:root:root:root #list li[data-id]>button{padding:4px 12px 4px}:root:root:root #list li[data-id] .n>span{font-size:var(--z4);line-height:var(--y4);--ln:21px}:root:root:root #list li[data-id] .m{font-size:var(--z5);line-height:var(--y5);--lm:18px}:root:root:root #list li{contain-intrinsic-size:auto 50px}
 :root:root:root #nearbar{margin:0 16px;padding:8px 0 0;font-size:var(--z5);line-height:var(--y5);}:root:root:root #nearbar .txt{min-height:44px;font-size:var(--z4);line-height:var(--y4)}
-/* 따라 걷는 길의 번호 딱지 자리를 비워 둔다 */
 :root:root:root #list li[data-id][data-ko-n]>button{padding-right:44px}
-/* 영어 목록은 이름이 두세 줄이라 오른쪽 글자를 칸 한가운데로 */
 :root:root:root:lang(en) #list li[data-id] .m.s2{--ds:.6px}
-/* 좁은 폭에서 테마 띠의 「더 보기」 줄이 띠 밑으로 1px 나가지 않게 */
 :root:root:root:root #wrap #thb.vwd{padding-bottom:8px}
-/* ── 카드: 이름, 길찾기, 답사 인증이 먼저 ── */
 :root:root:root:root #card h2{font-size:var(--z1);line-height:var(--y1);font-weight:700;--i:24px;--di:2.1px;gap:8px}:root:root:root:root #card :is(.co,.meta){font-size:var(--z5);line-height:var(--y5);}
 :root:root:root:root #card .sum{font-size:var(--z4);line-height:var(--y4);}
 :root:root:root:root #card>.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -121,15 +95,11 @@ body:has(#mbs #fo:checked) #list .fm{display:none}
 :root:root:root #card>.btns>#gr{order:2}:root:root:root #card>.btns>#wk{order:4}
 :root:root:root #vs-card .vs-go{display:none}
 :root:root:root:root #card[data-h="1"]>.btns>.b:not([aria-controls=gr],#mbgo){display:none}:root:root:root:root #card[data-h="1"]>.btns{margin-top:8px}
-/* 공유: 좁은 폭에서도 누르는 자리 44 */
 :root:root:root:root #card #sr{min-width:44px}:root:root:root:root #card:has(#sr) .co{margin-right:160px}
-/* ── 안내 창: 제목 줄이 위에 붙어 있고 글은 그 밑으로 지나간다 ── */
 :root:root:root #dlg:has(#dh){width:100%;max-width:none;max-height:calc(100dvh - 44px);margin:auto 0 0;border-width:1px 0 0}
 :root:root #dlg:has(#dh)>.ph{display:none}
 :root:root:root #dlg #mbo{font-size:var(--z5);line-height:var(--y5);color:var(--sub);overflow-wrap:anywhere}#mbo b{font-weight:700;color:var(--ink)}
-/* 목록 옆 숫자는 위의 돋보기 숫자와 같은 것이라 하나만 */
 :root:root:root #tab #t2::after{display:none}
-/* 남기는 말, 답사 창: 머리 사진을 낮추고 글과 칸을 줄인다 */
 :root:root:root dialog.gb>.ph{display:none}:root:root:root dialog.gb h2{font-size:var(--z2);line-height:var(--y2);font-weight:700}
 :root:root:root dialog.vs>.ph{height:52px;object-fit:cover}
 }

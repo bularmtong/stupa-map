@@ -31,5 +31,5 @@ function 짜기(){const r=by[cur],줄=카.querySelector(':scope>.btns');if(!r||�
  줄.classList.remove('two');if([...줄.querySelectorAll(':scope>.b')].some(b=>b.scrollWidth>b.clientWidth+1))줄.classList.add('two')}
 const 본show=show;show=(...a)=>{본show(...a);짜기()};짜기();
 for(const 때 of['focusin','input'])카.addEventListener(때,e=>{const f=e.target.matches('input')&&e.target.closest('.cm-f');if(!f||f.classList.contains('on'))return;f.classList.add('on');f.lastElementChild.scrollIntoView({block:'nearest'})});
-if(/[?&]tmap/.test(location.search)&&cur&&길찾기.폰){history.replaceState(history.state,'',location.pathname+location.hash);const b=카.querySelector('.fold[aria-controls=gr]');b?.click();카.querySelector('#gr [data-tmap]')?.classList.add('cdon')}
+if(/[?&]tmap/.test(location.search)&&cur&&window.길찾기?.폰){history.replaceState(history.state,'',location.pathname+location.hash);const b=카.querySelector('.fold[aria-controls=gr]');b?.click();카.querySelector('#gr [data-tmap]')?.classList.add('cdon')}
 })();
