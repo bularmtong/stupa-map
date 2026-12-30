@@ -114,3 +114,12 @@
 @media(min-width:821px) and (max-width:1160px){:is(#_,html) #card>.btns .gi{margin-right:2px}:is(#_,html) #card>.btns .fold::after{margin-left:3px}}
 /* 즐겨찾기 같은 잠깐 알림은 어느 폭에서나, 카드가 열려 있어도 화면 정가운데. 위성 안내 글만 vw.js 가 적는 지도 칸의 가운데(--vwx, --vwy) */
 :is(#_,html) #vwn{left:var(--vwx,50%)!important;top:var(--vwy,50%)!important;width:max-content!important;max-width:var(--vww,calc(100vw - 48px))!important;transform:translate(-50%,-50%)!important}
+/* 지도 왼쪽 아래 칸(표시 설명, 도움말, 옛 사진, 남기는 말)은 오른쪽 아래 「머문 자리, 순위, 순례록」(#vs-bar)과 같은 꼴. 폭 240, 높이, 글자, 바탕, 선을 그쪽 값 그대로 쓰고 글만 둔다(12-29). 표시 설명을 펴면 상자는 제자리에 펴지고 나머지 칸이 같은 꼴로 남는다. 한글용으로 좁힌 자간은 영어에 걸지 않는다 */
+@media(min-width:821px){:is(#_#_#_,html) #wrap #lw{gap:0}
+:is(#_#_#_,html) #wrap :is(#lw:has(#leg.shut),#lw:not(:has(#leg.shut)) #two){box-sizing:border-box;border:1px solid #8b8980;border-bottom:3px solid #a7a294;background:var(--dol) #e5e2da;box-shadow:inset 0 1px 0 #f7f5ef}
+:is(#_#_#_,html) #wrap #lw:has(#leg.shut){width:240px}:is(#_#_#_,html) #wrap #lw #leg.shut{flex:1 1 auto;display:flex;border:0;background:none}:is(#_#_#_,html) #wrap #lw #two{flex:1 1 auto;display:flex;gap:0}
+:is(#_#_#_,html) #wrap #lw :is(#leg.shut #lb,#gd1,#op1,#bg1){box-sizing:border-box;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:29px;min-width:0;margin:0;padding:0 5px;border:0;background:none;font-family:var(--go);font-size:var(--z5);font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:var(--ink)}
+:is(#_#_#_,html) #wrap #lw:has(#leg.shut) #two>*,:is(#_#_#_,html) #wrap #lw #two>*+*{border-left:1px solid #bcb8ac}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two{flex:0 0 auto}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two>*+*{border-left:0;border-top:1px solid #bcb8ac}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two :is(#gd1,#op1,#bg1){justify-content:flex-start;padding:0 10px}:is(#_#_#_,html) #wrap #lw #two .짧{font-size:inherit}:is(#_#_#_,html) #wrap #lw #two svg{display:none}
+@media(hover:hover){:is(#_#_#_,html) #wrap #lw :is(#leg.shut #lb,#gd1,#op1,#bg1):hover{background:rgba(255,255,255,.45)}}
+:is(#_#_#_,html):lang(en) :is(#wrap #lw :is(#leg.shut #lb,#op1,#bg1),#side footer>*){letter-spacing:0}:is(#_#_#_,html):lang(en) #side .lgb.me .lg-i{display:none}}
+:is(#_,html) #mbn .mb-g [data-k=places]{padding-right:6px}
