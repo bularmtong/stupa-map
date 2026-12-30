@@ -8,9 +8,9 @@ const 값놓기=(e,k,v)=>{if(e.style.getPropertyValue(k)!=v)e.style.setProperty(
 
 // ── 1 가운데 알림 ── 늘 놓여 있는 칸의 글만 바꿔야 화면 읽기가 읽는다. 누름은 뒤로 그대로 지나간다
 const 알림=만('div','vwn');알림.setAttribute('role','status');document.body.append(알림);let 알림표=0;
-// 넓은 화면은 지도 칸의 가운데, 필터 줄 바로 아래. 그 자리에 다른 상자가 있으면 그 밑. 휴대폰은 화면 가운데 그대로
-const 알림자리=()=>{const W=틀.getBoundingClientRect();if(폰()||!W.width){알림.style.cssText='';return}알림.style.width='max-content';알림.style.maxWidth=Math.max(240,Math.round(W.width-82))+'px';알림.style.left=Math.round(W.left+W.width/2)+'px';const n=알림.offsetWidth/2,중=W.left+W.width/2;let 위=네(필)?.bottom??W.top;for(const q of['#vs-only','#thb','#vwf','#msg']){const r=네(q);if(r&&r.left<중+n&&r.right>중-n&&r.top<위+60)위=Math.max(위,r.bottom)}알림.style.top=Math.round(위+12)+'px';알림.style.transform='translateX(-50%)'};
-window.vw알림=(t,쉼=2200)=>{clearTimeout(알림표);알림.textContent="";requestAnimationFrame(()=>{알림.textContent=t;알림자리();알림.classList.add('on')});알림표=setTimeout(()=>알림.classList.remove('on'),쉼)};
+// 어느 폭에서나 화면 한가운데(gj.css). 위성 안내(지=1)만 넓은 화면에서 지도 칸의 한가운데
+let 지도에=0;const 알림자리=()=>{const W=틀.getBoundingClientRect(),s=알림.style;s.cssText='';if(지도에&&!폰()&&W.width)for(const[k,v]of[['x',W.left+W.width/2],['y',W.top+W.height/2],['w',W.width-48]])s.setProperty('--vw'+k,Math.round(v)+'px')};new ResizeObserver(알림자리).observe(틀);
+window.vw알림=(t,쉼=2200,지=0)=>{clearTimeout(알림표);알림.textContent="";requestAnimationFrame(()=>{알림.textContent=t;지도에=지;알림자리();알림.classList.add('on')});알림표=setTimeout(()=>알림.classList.remove('on'),쉼)};
 
 // ── 6·12 지도 오른쪽 아래 묶음 ── 위 줄=지도 도구(확대·축소·현재 위치·위성·소리·언어), 아래 줄=머문 자리·순위·순례록. 두 줄의 폭이 같다
 const 묶음=만('div','vwr'),도구줄=만('div','vwt');도구줄.setAttribute('role','group');도구줄.setAttribute('aria-label',말('지도 도구','Map tools','地図の操作'));묶음.append(도구줄);카.before(묶음);

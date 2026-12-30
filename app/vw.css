@@ -201,7 +201,8 @@ html:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(254
 @media(min-width:1262px) and (max-width:1399px){:root:root:root #fbar.full.w1 .fb{grid-template-columns:minmax(194px,2fr) minmax(100px,1fr) auto auto auto minmax(112px,1fr)}:root:root:root #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(225px,2fr) minmax(144px,1fr) auto auto minmax(132px,1fr)}html:root:root:root:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(200px,2fr) minmax(130px,1fr) auto auto minmax(156px,1fr)}}
 
 /* ── 작은 흠(12-28) ── 영어 한 줄 필터의 테마와 지역 글이 잘리지 않게, 찾기 칸에 가던 남는 폭을 두 칸에 나눈다. .vw-1w는 줄이 나뉘지 않을 한 덩이 */
-html:lang(en) #fbar.full.w0:has(.fth):not(:has(#ffl)) .fb{grid-template-columns:minmax(190px,2fr) minmax(256px,1.4fr) minmax(164px,1fr) auto auto minmax(140px,1fr) auto}
+/* 한 줄로 바꿀지 재는 폭을 실제 칸과 같게. 작으면 자리가 모자라도 한 줄이 되어 With reviews 와 찾기 글이 잘린다 */
+html[lang=en] #fbar.w0:not(:has(#ffl)):not(#_) .fb{grid-template-columns:252px 256px 164px auto auto 140px auto}html:lang(en) #fbar.full.w0:has(.fth):not(:has(#ffl)):not(#_) .fb{grid-template-columns:minmax(252px,2fr) minmax(256px,1.4fr) minmax(164px,1fr) auto auto minmax(140px,1fr) auto}
 .vw-1w{white-space:nowrap}
 :root:root #card .pic.side .ph1.sj img{object-fit:contain}   /* 사지 아카이브 사진은 변경 금지(공공누리 4유형)라 칸이 좁아져도 자르지 않는다 */
 :root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}

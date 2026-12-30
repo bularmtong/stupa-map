@@ -112,5 +112,5 @@
 :is(#_,html) #card .pic .lk::before{inset:-13px -8px}
 /* 폭 821~1160 의 카드 단추 넷: 그림·글·꺾쇠가 테두리에 3px 까지 붙던 것을 조금 모은다 */
 @media(min-width:821px) and (max-width:1160px){:is(#_,html) #card>.btns .gi{margin-right:2px}:is(#_,html) #card>.btns .fold::after{margin-left:3px}}
-/* 즐겨찾기 같은 잠깐 알림은 어느 폭에서나, 카드가 열려 있어도 화면 정가운데. vw.js 가 PC 에서 필터 밑으로 옮겨 적는 자리를 누른다 */
-:is(#_,html) #vwn{left:50%!important;top:50%!important;width:max-content!important;max-width:calc(100vw - 48px)!important;transform:translate(-50%,-50%)!important}
+/* 즐겨찾기 같은 잠깐 알림은 어느 폭에서나, 카드가 열려 있어도 화면 정가운데. 위성 안내 글만 vw.js 가 적는 지도 칸의 가운데(--vwx, --vwy) */
+:is(#_,html) #vwn{left:var(--vwx,50%)!important;top:var(--vwy,50%)!important;width:max-content!important;max-width:var(--vww,calc(100vw - 48px))!important;transform:translate(-50%,-50%)!important}

@@ -6,7 +6,7 @@
 :root:root:root #top{height:var(--mh);padding:0 max(4px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));gap:8px;align-items:center;border-bottom:1px solid #cfccc3}
 :root:root:root #top>div:first-child{flex:1;min-width:0;display:flex;align-items:center}
 :root:root:root body #top b{font-size:var(--z2);line-height:var(--y2);font-weight:700;letter-spacing:-.04em}:root:root:root:not(:lang(ko)) body #top b{font-size:var(--z2);line-height:var(--y2);font-weight:700;white-space:normal;letter-spacing:-.02em}
-#top #tti{display:block;flex:none;width:14px;height:17px;margin-right:7px}:root:root:root #top .tb{align-items:center}:root:root:root #top .tb #bn1{display:none}
+#top #tti{display:block;flex:none;width:20.8px;height:24px;margin-right:7px}#top #ttl{flex:none;width:112px;position:relative;top:1.09px}:root:root:root #top .tb{align-items:center}:root:root:root #top .tb #bn1{display:none}
 :root:root:root #top .tb #mbf{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-height:0;width:44px;margin:0;padding:0;border:0;background:none;font-family:var(--go);font-size:var(--z4);line-height:var(--y4);font-weight:500;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
 #top #mbf svg{width:21px;height:21px}#top #mbf i:empty{display:none}
 #top #mbf i{position:absolute;right:2px;top:4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;background:var(--ink);color:#f6f5f1;font-size:11px;font-style:normal;font-weight:600;letter-spacing:0;line-height:16px;text-align:center;box-shadow:0 0 0 1.5px var(--bg)}

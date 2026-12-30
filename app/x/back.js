@@ -21,9 +21,9 @@ const 되살리기=(z,그곳)=>{for(const i of 고름칸){const s=$('#'+i);for(c
  if(!그곳){접기(!!z.g);if(map&&z.m)map.jumpTo({center:[z.m[0],z.m[1]],zoom:z.m[2]});document.body.classList.toggle('listing',!!z.l);tabs()}
  if(좁()&&!document.body.classList.contains('listing'))예약=z.s;else{내리기(z.s);document.fonts?.ready.then(()=>{if(!만짐)내리기(z.s)})}
  document.activeElement?.blur()};
-// 카드의 사진은 늦게 와서 그만큼 아래가 밀린다. 손대기 전이면 자리를 한 번 더 맞춘다
-const 사진자리=(c,y)=>{if(!y)return;const o=new ResizeObserver(()=>{if(!만짐)c.scrollTop=y});for(const e of c.children)o.observe(e);setTimeout(()=>o.disconnect(),3000)};
-let 만짐=false;for(const t of['pointerdown','wheel','keydown','touchstart'])addEventListener(t,()=>만짐=true,{capture:true,passive:true});
+// 카드의 사진과 늦게 끼어드는 칸만큼 아래가 밀린다. 손대기 전 3초는 자리를 다시 맞추고, 사파리가 스스로 더 굴리지 않게 한다
+const 사진자리=(c,y)=>{if(!y)return;c.style.overflowAnchor='none';const o=new ResizeObserver(()=>{if(!만짐)c.scrollTop=y}),봄=()=>{for(const e of c.children)o.observe(e)},m=new MutationObserver(봄);봄();m.observe(c,{childList:true});setTimeout(()=>{o.disconnect();m.disconnect();c.style.overflowAnchor=''},3000)};
+let 만짐=false;for(const t of['pointerdown','wheel','keydown','touchstart'])addEventListener(t,()=>{if(!만짐)$('#card').style.overflowAnchor='';만짐=true},{capture:true,passive:true});
 const z=읽()[권];let 표='';try{표=decodeURIComponent(location.hash.slice(1))}catch{}
 if(z&&window.돌아옴)try{되살리기(z,돌아옴=='글'&&by[표]?표:null);if(map&&!ready)map.once('load',()=>setTimeout(()=>{if(!만짐&&!예약)내리기(z.s)}))}catch(e){console.info('떠나기 전 모습을 되살리지 못했습니다',e.message)} // 지도가 다 열리면 고른 곳을 목록에 맞추느라 자리가 한 번 움직인다
 document.documentElement.classList.remove('back-now');
