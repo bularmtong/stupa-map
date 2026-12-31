@@ -60,11 +60,14 @@ let 곳=목록.firstChild;for(const r of 할){const e=있.get(r.id);e==곳?곳=�
 if(닻)상.scrollTop+=있.get(닻.i).getBoundingClientRect().top-천-닻.y;둔=상.scrollTop}
 if(map){map.on('move',()=>{범=null});map.on('moveend',새로);map.on('resize',새로)}
 const 본draw3=draw;draw=k=>{본draw3(k);if(k!==true){읽은=null;둔=box().scrollTop}const 목=볼줄();if(shown.length&&열림()&&!목.length)빈화면();수표(목)};
+if(map){const 칸=map.getCanvasContainer();let 눌=null,끎=false;const 멀=e=>Math.hypot(e.clientX-눌[0],e.clientY-눌[1])>3,듣=(k,f)=>칸.addEventListener(k,f,true);
+듣('mousedown',e=>{눌=[e.clientX,e.clientY];끎=false});듣('mousemove',e=>{if(눌&&e.buttons&&멀(e))끎=true});듣('click',e=>{if(눌&&e.detail&&(끎||멀(e)))e.stopImmediatePropagation();눌=null})}
 {let 앞자리=null,맞은='',때=0;const 자=()=>map.getCenter().toArray().map(v=>v.toFixed(5))+'/'+map.getZoom().toFixed(3);
 $('#q').addEventListener('input',()=>{if(!map||폰())return;clearTimeout(때);const 있=!!$('#q').value.trim();맞출=있;if(!있){if(앞자리&&맞은==자())map.jumpTo(앞자리);앞자리=null;return}
 때=setTimeout(()=>{맞출=false;const a=shown.filter(r=>r.지도표시);if(a.length&&plCut()&&!a.every(안)){앞자리||={center:map.getCenter(),zoom:map.getZoom()};맞춤(a);맞은=자()}새로()},450)});
 $('#reset').addEventListener('click',()=>{clearTimeout(때);맞출=false;앞자리=null},true)}
-const 유적주소=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'#'+encodeURIComponent(id),공유글=말('공유','Share','共有');
+const 짧은=i=>{let h=2166136261,r='';for(const c of new TextEncoder().encode(i))h=Math.imul(h^c,16777619)>>>0;for(let k=0;k<7;k++){r=(h%36).toString(36)+r;h=Math.floor(h/36)}return r};
+const 유적주소=id=>location.origin+location.pathname.replace(/index\.html$/,'')+(SUB||document.documentElement.lang!='ko'?'#'+encodeURIComponent(id):'s/'+짧은(id)),공유글=말('공유','Share','共有');
 const 복사=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{}const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();let 됨=false;try{됨=document.execCommand('copy')}catch{}a.remove();return 됨};
 async function 공유하기(r){const url=유적주소(r.id),자료={title:r.이름,url};if(window.길찾기?.폰&&navigator.share&&(!navigator.canShare||navigator.canShare(자료)))try{return await navigator.share(자료)}catch(e){if(e.name=='AbortError')return}
 note(await 복사(url)?말('유적 주소를 복사했습니다. 붙여 넣어 보내세요.','Link copied. Paste it anywhere to share.','リンクをコピーしました。貼り付けて送れます。'):말('복사하지 못했습니다. 이 주소를 길게 눌러 복사해 주세요: ','Could not copy. Please copy this link: ','コピーできませんでした。このリンクをコピーしてください: ')+url)}

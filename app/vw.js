@@ -1,4 +1,16 @@
 (()=>{
+const 말=(...a)=>a[{ko:0,en:1,ja:2}[document.documentElement.lang]??0]??a[0],칸=document.createElement('div'),글=document.createElement('p'),줄=document.createElement('div');let 잰=0,다시=0,꼴='';
+칸.id='nom';칸.hidden=true;글.setAttribute('role','status');줄.className='btns';칸.append(글,줄);$('#wrap').append(칸);
+const 단=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='b';b.textContent=t;b.onclick=f;줄.append(b)},못만듦=()=>window.지도틀림||!map,
+목록=()=>{if(innerWidth<=820)$('#t2').click();else{const q=$('#q');q.scrollIntoView({block:'nearest'});q.focus()}},
+시도=()=>{if(못만듦())return fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(()=>location.reload(),()=>note(말('인터넷 연결을 확인해 주세요.','Please check your internet connection.','インターネット接続を確認してください。')));
+잰=map.__틀림=0;다시=1;map.setStyle(null);지도받기();보기()};
+function 보기(){const 새=!못만듦()&&ready?'':못만듦()||!map.__꼴&&(map.__틀림?잰>=3:잰>=30)?'못':잰>=8||다시?'늦':'';if(새==꼴)return;꼴=새;const 든=줄.contains(document.activeElement);줄.replaceChildren();칸.hidden=!새;if(!새)return;
+글.textContent=새=='못'?말('지도를 그리지 못했습니다.','The map could not be drawn.','地図を表示できませんでした。'):말('지도를 불러오는 데 시간이 걸리고 있습니다.','The map is taking a while to load.','地図の読み込みに時間がかかっています。');
+단(말('목록에서 찾기','Find in the list','一覧で探す'),목록);if(새=='못')단(말('다시 시도','Try again','もう一度試す'),시도);if(든)줄.lastChild.focus()}
+const 표=setInterval(()=>{if(!document.hidden)잰+=.5;보기();if(!못만듦()&&ready){clearInterval(표);if(map.__틀림>2)note(말('배경 지도를 다 받지 못했습니다. 유적 표시와 목록은 그대로 보실 수 있습니다.','Some of the background map did not load. Site marks and the list still work.','背景の地図を一部読み込めませんでした。遺跡の印と一覧はそのまま使えます。'))}},500);보기()
+})();
+(()=>{
 const 말=(...a)=>a[{ko:0,en:1,ja:2}[document.documentElement.lang]??0]??a[0],폰=()=>innerWidth<=820,틀=$('#wrap'),카=$('#card'),필=window.필터통,도구=document.querySelector('.tools');
 const 만=(꼴,id,html='',c='')=>{const e=document.createElement(꼴);if(id)e.id=id;if(c)e.className=c;if(꼴=='button')e.type='button';e.innerHTML=html;return e};
 const 네=q=>{const e=typeof q=='string'?$(q):q;if(!e||e.checkVisibility?.({visibilityProperty:true})===false)return null;const b=e.getBoundingClientRect();return b.width&&b.height?b:null};

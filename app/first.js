@@ -1,0 +1,15 @@
+(()=>{const R=document.documentElement,$=(s,p=document)=>[...p.querySelectorAll(s)],rm=$('.rm'),now=document.getElementById('now'),top=document.getElementById('top');
+const 이름=document.querySelector('h1').getAttribute('aria-label');
+const 재=new ResizeObserver(L=>{for(const x of L)x.target.style.setProperty('--h',Math.ceil(x.borderBoxSize?.[0]?.blockSize||x.target.offsetHeight)+'px')});rm.forEach(x=>재.observe(x));
+const 켬=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('rdy')));
+Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,700))]).then(켬);
+const 보임=new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){보임.unobserve(x.target);const i=x.target.querySelector('img'),뜸=()=>x.target.classList.add('in'),끝=()=>i.decode().then(뜸,뜸);받(i);i.complete&&i.naturalWidth?끝():(i.addEventListener('load',끝,{once:true}),i.addEventListener('error',끝,{once:true}),setTimeout(뜸,2500))}},{rootMargin:'0px 0px -6% 0px'});
+const 받=i=>{if(i.dataset.w){const s=i.previousElementSibling;if(s){s.srcset=s.dataset.s}i.src=i.dataset.w;delete i.dataset.w}};
+const 차례=[],다음=()=>{const i=차례[0];받(i);setTimeout(()=>{차례.shift();차례.length&&다음()},70)};
+const 앞=new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){앞.unobserve(x.target);차례.push(x.target.querySelector('img'));차례.length==1&&setTimeout(다음,0)}},{rootMargin:'0px 0px 60% 0px'});
+$('.im').forEach(x=>보임.observe(x));
+addEventListener('scroll',()=>$('.im').forEach(x=>앞.observe(x)),{once:true,passive:true});
+const 지금=new Map,쓰=()=>{let n='';for(const x of rm)if(지금.get(x))n=x.dataset.n;if(n){now.innerHTML='<span></span><b></b>';now.firstChild.textContent=이름;now.lastChild.textContent=n}now.classList.toggle('on',!!n);top.classList.toggle('sc',!!n)};
+const 줄=new IntersectionObserver(L=>{for(const x of L)지금.set(x.target,x.isIntersecting);쓰()},{rootMargin:'-30% 0px -69% 0px'});rm.forEach(x=>줄.observe(x));
+const 덮=new IntersectionObserver(L=>{for(const x of L){const 앞장=rm[rm.indexOf(x.target)-1];앞장&&앞장.classList.toggle('cv',x.isIntersecting||x.boundingClientRect.top<0)}},{rootMargin:'0px 0px -100% 0px'});rm.forEach(x=>덮.observe(x));
+})();
