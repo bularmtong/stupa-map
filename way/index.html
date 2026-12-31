@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e5e4db">
+<title>길 · Tap and Saji</title>
+<link rel="icon" href="글씨/logo.svg" type="image/svg+xml">
+<script>try{const k=JSON.parse(sessionStorage.getItem('길구름'));sessionStorage.removeItem('길구름');if(k&&Date.now()-k[0]<20000&&(performance.getEntriesByType('navigation')[0]||{}).type=='navigate'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){window.구름때=k.slice(1);document.write('<script src="구름.js"><\/script>')}}catch{}</script>
+<link rel="stylesheet" href="길.css">
+<body>
+  <main aria-label="절터로 난 길">
+    <div id="그림" aria-hidden="true">
+      <div id="산"></div>
+      <canvas id="땅"></canvas>
+      <canvas id="풀과돌"></canvas>
+    </div>
+    <canvas id="잎" aria-hidden="true"></canvas>
+    <canvas id="흩날림" aria-hidden="true" hidden></canvas>
+    <header>
+      <a id="로고" href="#들머리" aria-label="Tap and Saji · 들머리"><img src="글씨/logo.svg" alt="" width="217" height="38"></a>
+      <button id="소리" type="button" aria-label="바람 소리" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="끔" d="m16 10 4 4m0-4-4 4"/><path class="켬" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+      </button>
+    </header>
+    <nav id="굽이" aria-label="길목"></nav>
+    <section id="이름자리" aria-label="길에서 만나는 메뉴"></section>
+    <figure id="구절" hidden>
+      <canvas id="붓칠" width="2" height="2" aria-hidden="true"></canvas>
+      <blockquote><p id="한자" lang="zh-Hant"></p><p id="읽는음"></p><p id="풀이"></p></blockquote>
+      <figcaption></figcaption>
+    </figure>
+    <a class="지도" href="https://stupa.kr/#map" aria-label="지도 펼치기">
+      <img src="그림/지도.webp" alt="" width="46" height="55">
+      <span>지도 펼치기 <svg class="화살" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.4 6h9M7 2.6 10.4 6 7 9.4"/></svg></span>
+    </a>
+    <div class="걷기표시" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></div>
+    <div id="걸을길" aria-hidden="true"></div>
+    <div id="키" aria-hidden="true"></div>
+  </main>
+  <noscript><nav aria-label="길목 메뉴"><a href="https://stupa.kr/old/">옛 사진 갤러리</a> · <a href="https://stupa.kr/guide/goyuseop/">고유섭</a> · <a href="https://stupa.kr/guide/">처음 만나는 석탑과 폐사지</a> · <a href="https://stupa.kr/guide/#p9">폐사지의 매력</a> · <a href="https://stupa.kr/#map">지도 펼치기</a></nav></noscript>
+  <script>
+    if(innerHeight>innerWidth*1.12) document.head.append(Object.assign(document.createElement('link'),{rel:'modulepreload',href:'세로.js'}));
+    history.scrollRestoration='manual';
+    const memo=history.state||{};
+    let saved=Number(memo.길)||0;
+    let visit=memo.길기록;
+    try {
+      if(!visit) {
+        visit=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+        history.replaceState({...memo,길기록:visit},'');
+      }
+      const stored=sessionStorage.getItem('stupa-길-자리:'+visit);
+      if(stored!==null) saved=Number(stored)||0;
+    } catch {}
+    const travel=Math.max(0,Math.min(1,saved));
+    window.길첫자리={travel,visit};
+    scrollTo(0,(1-travel)*(document.documentElement.scrollHeight-innerHeight));
+  </script>
+  <script type="module" src="길.js"></script>
+</body>
+</html>

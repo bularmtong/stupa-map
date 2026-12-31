@@ -1,0 +1,101 @@
+@font-face{font-family:경전;src:url("글씨/경전.woff2") format("woff2");font-style:normal;font-display:swap}
+:root{font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#3a3a3a;background:#e5e4db;--edge:clamp(28px,4vw,64px);--top:36px;--line:13px;--space:10px}
+*{box-sizing:border-box}
+:root,body{overscroll-behavior:none}
+body{margin:0}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #625e4e;outline-offset:5px}
+#그림,#산,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#그림{overflow:hidden;background:#eeeeee;filter:grayscale(1)}
+#산{inset:-6% -5% auto;width:110%;height:108%;background:url("그림/겹산.webp") center center / cover no-repeat}
+#풀과돌,#잎{z-index:1}
+#흩날림{inset:auto;z-index:2}
+header{position:fixed;inset:var(--top) var(--edge) auto;z-index:4;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header>a,header>button{pointer-events:auto}
+#로고{display:flex;color:#0c0c0c}
+#로고 img{width:auto;height:38px;filter:brightness(0) invert(.047)}
+#로고.지도로{transition:transform .84s cubic-bezier(.2,.75,.25,1);transform-origin:top left;transform:translate(var(--mx),var(--my)) scale(.774)}
+#소리{width:44px;height:44px;padding:10px;border:0;background:none;cursor:pointer}
+#소리 svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+#소리[aria-pressed=false] .켬,#소리[aria-pressed=true] .끔{display:none}
+#굽이{position:fixed;right:calc(var(--edge) + 8px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column-reverse;align-items:center;z-index:4}
+#굽이 button{position:relative;width:26px;height:26px;display:grid;place-items:center;padding:0;border:0;background:none;cursor:pointer}
+#굽이 button::after{content:"";width:6px;height:6px;border-radius:50%;border:1px solid #625f54;box-shadow:0 0 4px #eee9de}
+#굽이 button[aria-current=true]::after{background:#49483d;border-color:#49483d}
+#굽이 span{position:absolute;right:100%;white-space:nowrap;font-size:var(--line);opacity:0;padding:5px 8px;background:#eae8dfdc}
+#굽이 button:hover span,#굽이 button:focus-visible span{opacity:1}
+#이름자리{position:fixed;inset:0;z-index:3;pointer-events:none}
+.이름표{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:calc(50vw - 28px);text-align:center;transform:translate(-50%,-50%);isolation:isolate;pointer-events:none}
+.이름표 img{display:block;width:auto;max-width:100%;height:36px;object-fit:contain;filter:brightness(0) invert(.2);margin:0 auto var(--space)}
+.이름글{display:block;font:400 32px/36px Georgia,serif;margin-bottom:var(--space)}
+.이름표 a,.지도 span{font-size:var(--line);line-height:1.55;text-decoration:none;display:inline-flex;gap:7px;align-items:center;flex-wrap:nowrap}
+.이름표 a{color:#1b1b1b;border-bottom:1px solid #47443877;padding:0 0 2px;pointer-events:auto}
+.화살{flex:none;width:10px;height:10px;fill:none;stroke:#1d1d1d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#구절{position:fixed;top:30%;left:50%;transform:translateX(-50%);z-index:2;width:min(var(--quote-size,680px),93vw);margin:0;text-align:center;color:#1a1a1a;pointer-events:none;isolation:isolate}
+#붓칠{position:absolute;z-index:-1;inset:auto;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%)}
+blockquote,p{margin:0}
+#한자{font:400 34px/1.42 경전,serif;letter-spacing:.1em;display:flex;flex-wrap:wrap;justify-content:center;column-gap:.54em}
+#한자 span{white-space:nowrap}
+#읽는음,#풀이,figcaption{line-height:1.6;text-wrap:pretty;word-break:keep-all}
+#읽는음{font-size:14px;margin:8px auto 0;letter-spacing:.16em;color:#151515}
+#풀이{font-size:16px;margin:10px auto 0;max-width:36em;color:#151515;text-wrap:balance}
+figcaption{font-size:13px;margin:8px 0 0;color:#151515}
+.지도{position:fixed;right:var(--edge);bottom:30px;z-index:4;text-decoration:none;display:grid;justify-items:center;gap:2px;padding:3px 8px}
+.지도 img{object-fit:contain;opacity:.69}
+.지도 span{color:#1b1b1b;border-bottom:1px solid #5d594d77;padding-block:1px}
+[hidden]{display:none!important}
+#키{position:fixed;top:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none}
+#걸을길{height:calc(100vh * 23);height:calc(100svh * 23)}
+.걷기표시{position:fixed;z-index:2;left:50%;bottom:max(24px,env(safe-area-inset-bottom));width:24px;height:24px;transform:translateX(-50%);opacity:.53;pointer-events:none;transition:opacity .32s}
+.걷기표시 svg{width:100%;height:100%;fill:none;stroke:#474747;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+noscript{position:fixed;bottom:25px;left:25px;right:25px;z-index:7}
+@media(max-width:650px){
+  :root{--edge:17px;--top:18px;--space:8px}
+  header{right:11px}
+  #로고 img{height:30px}
+  #굽이{right:0}
+  #굽이 button{width:44px;height:44px}
+  #굽이 button::after{transform:translateX(5px)}
+  #굽이 span{display:none}
+  .이름표 img{height:28px}
+  .이름글{font-size:25px;line-height:28px}
+  .이름표{max-width:calc(50vw - 11px)}
+  .이름표 a{max-width:100%}
+  .이름표 a{align-items:baseline;gap:4px;white-space:nowrap}
+  #구절{width:min(var(--quote-size,680px),calc(100vw - 90px))}
+  #한자{font-size:23px}
+  #읽는음{font-size:12px}
+  #풀이{font-size:14px}
+  figcaption{font-size:11px}
+  .지도{right:10px;bottom:max(16px,env(safe-area-inset-bottom))}
+  .지도 img{width:34px;height:41px}
+}
+@media(max-aspect-ratio:25/28){
+  #그림,#그림 canvas,#잎{height:100vh;height:100lvh}
+  #산{inset:-1% auto auto -2vw;width:107.1vh;width:107.1lvh;height:102%;background:#bdbdbd url("그림/겹산_세로.webp") 0 0/100% auto no-repeat}
+  #구절{top:50vh;top:calc(25lvh + 25svh);transform:translate(-50%,-50%)}
+  .이름표 .화살{display:none}
+    .이름표 a{position:relative}
+  .이름표 a::before{content:"";position:absolute;inset:-46px min(50% - 66px,-8px) -14px}
+  #그림{transform-origin:var(--ox,50%) 52%}
+  html.떠남{background:#ededed}
+    .떠남 #그림{transform:scale(1.22);opacity:.06;transition:transform .9s cubic-bezier(.45,.05,.55,.95),opacity .72s ease-in .06s}
+  .떠남 :is(#구절,#흩날림,#굽이,.지도,.걷기표시,.이름표:not(.누름),header>button){opacity:0!important;transition:opacity .3s}
+  .떠남 .누름{opacity:0!important;translate:0 -10px;transition:opacity .42s ease-in .26s,translate .7s ease-out}
+}
+@media(max-height:500px) and (min-width:651px){
+  :root{--top:14px;--space:5px;--line:12px}
+  #로고 img{height:28px}
+  #굽이 button{height:22px}
+  .이름표 img{height:27px}
+  .이름글{font-size:24px;line-height:27px}
+  #구절{top:24%}
+  #한자{font-size:26px}
+  #읽는음{font-size:12px;margin-top:5px}
+  #풀이{font-size:14px;margin-top:6px}
+  figcaption{font-size:11px;margin-top:5px}
+  .지도{bottom:max(10px,env(safe-area-inset-bottom))}
+  .지도 img{width:32px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important}}

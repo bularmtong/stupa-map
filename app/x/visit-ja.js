@@ -34,18 +34,31 @@ function 나감() { try { localStorage.removeItem(열쇠칸); } catch { } 나 = 
 let 나때 = 0;
 async function 나읽기() { if (!열쇠()) { 나 = null; return null; } 나 = await 부름('/api/me'); if (나.fav) 나.fav = [...new Set(나.fav.map(이음번))]; for (const v of 나.visits || []) v.site = 이음번(v.site); if (나.sites) 나.sites = [...new Map(나.sites.map(([i, ...x]) => [이음번(i), [이음번(i), ...x]])).values()]; 나때 = Date.now(); 단추들(); 별맞추기(); return 나; }
 let 창, 쌓임 = [], 뒤로칸 = false, 차례 = 0, 누른곳;
+const 창밖 = e => { if (e.target !== 창) return false; const r = 창.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+const 둔창 = new Map, 창열쇠 = () => [누른이름, 열쇠()?.user || '', window.cur || ''].join('|'); let 누른이름 = '';
+document.addEventListener('click', e => { const b = !창?.open && e.target.closest?.('button,a'); if (b) 누른이름 = (b.id || '') + b.textContent.replace(/[\d,\s]/g, ''); }, true);
+function 둔창찾기() { const k = 창열쇠(), d = 둔창.get(k); 둔창.delete(k); return d; }
+function 창밖닫기(창) {
+let 밖눌림 = false;
+창.addEventListener('pointerdown', e => { 밖눌림 = e.isPrimary && !e.button && 창밖(e); });
+창.addEventListener('input', () => { const a = 쌓임.at(-1); if (a) a.씀 = true; });
+창.addEventListener('click', e => { const 밖 = 밖눌림 && 창밖(e); 밖눌림 = false; if (!밖 || 창.querySelector('form .vs-w')) return;
+if (쌓임.at(-1)?.씀 && 창.querySelector('form,textarea,input')) { const 굴 = [창.scrollTop, 창.querySelector('.vs-b')?.scrollTop || 0]; 둔창.set(창열쇠(), { 쌓임: [...쌓임], 넓: 창.classList.contains('wide'), 마디: [...창.childNodes], 굴() { 창.scrollTop = 굴[0]; const b = 창.querySelector('.vs-b'); if (b) b.scrollTop = 굴[1]; } }); }
+창.close(); });
+}
 function 열기(그리기, { 넓게 = false, 새로 = false } = {}) {
 if (!창) {
-창 = el('dialog', { className: 'vs' }); 창.setAttribute('aria-labelledby', 'vs-t'); document.body.append(창);
+창 = el('dialog', { className: 'vs' }); 창.setAttribute('aria-labelledby', 'vs-t'); document.body.append(창); 창밖닫기(창);
 창.addEventListener('close', () => { 쌓임 = []; 차례++; 창.replaceChildren(); 방금동의 = false; if (뒤로칸) { 뒤로칸 = false; window.vsBack = Date.now(); history.back(); } if (누른곳?.isConnected) 누른곳.focus({ preventScroll: true }); });
 addEventListener('popstate', () => { window.vsBack = 0; if (뒤로칸) { 뒤로칸 = false; 창.close(); } });
 }
-if (새로) 쌓임 = []; 쌓임.push([그리기, 넓게]); 펴기();
+const 둔 = 창.open ? null : 둔창찾기();
+if (둔) { 쌓임 = 둔.쌓임; 차례++; 창.classList.toggle('wide', 둔.넓); 창.replaceChildren(...둔.마디); } else { if (새로) 쌓임 = []; 쌓임.push([그리기, 넓게]); 펴기(); }
 if (!창.open) { 누른곳 = document.activeElement; 창.showModal();
 const 쌓기 = () => { if (창.open && !뒤로칸) { history.pushState({ 답사: 1 }, ''); 뒤로칸 = true; } };
 const 앞것 = history.state;
 if (Date.now() - (window.vsBack || 0) < 1000 || (앞것?.답사 || 앞것?.방명록) && ![...document.querySelectorAll('dialog[open]')].some(d => d !== 창)) { let 됨 = false; const 끝 = () => { if (!됨) { 됨 = true; removeEventListener('popstate', 온); 쌓기(); } }, 온 = () => setTimeout(끝); addEventListener('popstate', 온); setTimeout(끝, 1000); } else 쌓기(); }
-창.scrollTop = 0; 창.querySelector('#vs-t')?.focus({ preventScroll: true });
+창.scrollTop = 0; 창.querySelector('#vs-t')?.focus({ preventScroll: true }); 둔?.굴();
 }
 function 펴기() { const [f, 넓] = 쌓임.at(-1); 차례++; 창.classList.toggle('wide', 넓); 창.replaceChildren(); f(); }
 const 뒤로 = () => { 쌓임.pop(); 쌓임.length ? 펴기() : 창.close(); };
@@ -369,7 +382,7 @@ const 카드새로 = () => { if (cur && !$('#card').hidden) 카드붙이기(cur)
 const 원래show = show; show = (...a) => { 원래show(...a); 카드붙이기(a[0]); };
 const 그림 = d => { const s = el('span', { className: 'vs-ic' }); s.innerHTML = `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`; return s; };
 const 담점 = el('i', { hidden: true }), 내단추 = 단추([그림('<path d="M6 3.500h11a1.500 1.500 0 0 1 1.500 1.500v15.500H7.500A2 2 0 0 1 5.500 18.500V4z"/><path d="M5.500 18.500a2 2 0 0 1 2-2h11M9.500 7.500h5.500M9.500 11h5.500"/>'), 담점], 순례록, '', { title: T.내기록, 'aria-label': T.내기록 });
-const 단추칸 = el('div', { id: 'vs-bar', role: 'group', 'aria-label': T.내기록 }, 단추(T.머문자리, 머문자리, 'vs-feed'), 단추(그림('<path d="M4 20.500h16M5.500 20.500V13h4.200v7.500M9.700 20.500V7.500h4.600v13M14.300 20.500V11h4.200v9.500"/>'), () => 순위(), '', { title: T.순위, 'aria-label': T.순위 }), 내단추);
+내단추.querySelector('.vs-ic').insertAdjacentHTML('beforeend', '<svg class="들" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.900"/><path d="M4.500 20.300c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/></svg>'); const 단추칸 = el('div', { id: 'vs-bar', role: 'group', 'aria-label': T.내기록 }, 단추(T.머문자리, 머문자리, 'vs-feed'), 단추(그림('<path d="M4 20.500h16M5.500 20.500V13h4.200v7.500M9.700 20.500V7.500h4.600v13M14.300 20.500V11h4.200v9.500"/>'), () => 순위(), '', { title: T.순위, 'aria-label': T.순위 }), 내단추);
 $('#wrap').append(단추칸, 띠줄);
 const 단추자리 = () => {
 const 판 = $('#wrap').getBoundingClientRect(), 폄 = innerWidth > 820 && !$('#leg').classList.contains('shut'); let b = 0;
@@ -378,11 +391,11 @@ if (폄) { const 나 = 단추칸.getBoundingClientRect(); if (!나.width) return
 };
 if (window.ResizeObserver) { const 봄 = new ResizeObserver(단추자리); for (const e of [$('#wrap'), $('#leg'), 단추칸]) 봄.observe(e); }
 const 단추들 = () => { 내단추.classList.toggle('in', !!나); lg비추기(); };
-async function 담긴알림() { const n = (await 담긴것()).length; 담점.hidden = !n; 담점.textContent = n || ''; 내단추.setAttribute('aria-label', T.내기록 + (n ? ', ' + 채움(T.담긴것, { 수: n }) : '')); }
+async function 담긴알림() { const n = (await 담긴것()).length; 담점.hidden = !n; 담점.textContent = n || ''; 내단추.setAttribute('aria-label', (열쇠() ? T.내기록 : T.로그인) + (n ? ', ' + 채움(T.담긴것, { 수: n }) : '')); }
 const lgb = 단추('', () => 열쇠() ? 순례록() : 로그인(null), 'lgb');
 function lg비추기(못읽음) {
 const k = 열쇠(); let g = k?.그림; if (k && 나) { g = [나.score, 나.cpic || '']; if (String(k.그림) !== String(g)) try { localStorage.setItem(열쇠칸, JSON.stringify({ ...k, 그림: g })); } catch { } }
-const 꼴 = !k ? '' : g ? 'g' + g : 못읽음 ? '?' : '.'; if (lgb.dataset.k === 꼴) return; lgb.dataset.k = 꼴; lgb.classList.toggle('me', !!k);
+const 꼴 = !k ? '' : g ? 'g' + g : 못읽음 ? '?' : '.'; if (lgb.dataset.k === 꼴) return; lgb.dataset.k = 꼴; 내단추.classList.toggle('밖', !k); 내단추.title = k ? T.내기록 : T.로그인; 담긴알림(); lgb.classList.toggle('me', !!k);
 if (!k) { lgb.removeAttribute('aria-label'); lgb.title = ''; return lgb.replaceChildren(T.로그인); }
 const i = g && gr번(g[0]), 급 = () => gr그림(i, 28); lgb.title = T.내기록; lgb.setAttribute('aria-label', T.내기록 + (g ? ', ' + gr급[i].이름 : ''));
 lgb.replaceChildren(el('span', { className: 'lg-i' }, ...(!g ? 못읽음 ? [내단추.querySelector('.vs-ic').cloneNode(true)] : [] : [g[1] ? el('img', { src: C.서버주소 + '/pic/' + g[1] + 's', alt: '', width: 28, height: 28, referrerPolicy: 'no-referrer', onerror: e => e.target.replaceWith(급()) }) : 급()])), el('span', { className: 'lg-t' }, T.내기록));
