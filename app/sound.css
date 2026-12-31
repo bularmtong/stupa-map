@@ -1,14 +1,14 @@
-#bgm{display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-width:46px;height:46px;padding:0 11px;margin:0;border:1px solid #8b8980;border-radius:0;background:var(--card,#f8f7f4);color:#66645d;font:400 15px/1 var(--go,sans-serif);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#bgm{display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;min-width:46px;height:46px;padding:0 11px;margin:0;border:1px solid #848484;border-radius:0;background:var(--card,#f5f5f5);color:#5c5c5c;font:400 15px/1 var(--go,sans-serif);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #bgm svg{flex:none;display:block}
 #bgm .물결{display:none}
-#bgm.on{background:var(--ink,#1d1d1b);border-color:var(--ink,#1d1d1b);color:#f8f7f4}
+#bgm.on{background:var(--ink,#1d1d1b);border-color:var(--ink,#1d1d1b);color:#f7f7f7}
 #bgm.on .물결{display:inline}
 #bgm.on .빗금{display:none}
 #bgm.load .빗금{display:none}
 #bgm.load .물결{display:inline;animation:bgmload 1s ease-in-out infinite alternate}
 @keyframes bgmload{from{opacity:.15}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#bgm.load .물결{animation:none;stroke-dasharray:1.5 2.5}}
-@media(hover:hover){#bgm:hover{background:var(--soft,#e6e4de)}#bgm.on:hover{background:#3a3935}}
+@media(hover:hover){#bgm:hover{background:var(--soft,#e3e3e3)}#bgm.on:hover{background:#3a3935}}
 #bgm:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #1d1d1b}
 #bgm[data-at=scene]{position:fixed;z-index:51;top:calc(18px + env(safe-area-inset-top));right:clamp(18px,4vw,64px)}
 #bgm[data-at=map]{position:absolute;z-index:1;left:41px;top:201px;width:46px;padding:0}

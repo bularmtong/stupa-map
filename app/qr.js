@@ -15,6 +15,6 @@ const 꼴=(m,놓)=>{let v=(1<<3|m)<<10,s=v;for(let i=14;i>9;i--)if(s>>i&1)s^=133
 꼴(0,둠);const 자=[];for(let x=N-1,위=1;x>0;x-=2,위^=1){if(x==6)x--;for(let k=0;k<N;k++)for(const c of[x,x-1]){const y=위?N-1-k:k;if(M[y][c]===null)자.push([y,c])}}
 const 가림=[(y,x)=>(y+x)%2,y=>y%2,(y,x)=>x%3,(y,x)=>(y+x)%3,(y,x)=>((y>>1)+(x/3|0))%2,(y,x)=>y*x%2+y*x%3,(y,x)=>(y*x%2+y*x%3)%2,(y,x)=>((y+x)%2+y*x%3)%2];
 let 답,낮=1e9;가림.forEach((f,m)=>{const Q=M.map(a=>[...a]);자.forEach(([y,x],i)=>Q[y][x]=(줄[i]||0)^(f(y,x)?0:1));꼴(m,(y,x,v)=>Q[y][x]=v);
- let 점=0;for(const t of[Q,Q.map((_,i)=>Q.map(a=>a[i]))])for(const a of t){const s=a.join('');for(const u of s.match(/0{5,}|1{5,}/g)||[])점+=u.length-2;점+=40*(s.split('10111010000').length+s.split('00001011101').length-2)}
- for(let y=1;y<N;y++)for(let x=1;x<N;x++)if(Q[y][x]==Q[y-1][x]&&Q[y][x]==Q[y][x-1]&&Q[y][x]==Q[y-1][x-1])점+=3;점+=10*Math.floor(Math.abs(Q.flat().reduce((a,b)=>a+b)/N/N*20-10));if(점<낮){낮=점;답=Q}});
+let 점=0;for(const t of[Q,Q.map((_,i)=>Q.map(a=>a[i]))])for(const a of t){const s=a.join('');for(const u of s.match(/0{5,}|1{5,}/g)||[])점+=u.length-2;점+=40*(s.split('10111010000').length+s.split('00001011101').length-2)}
+for(let y=1;y<N;y++)for(let x=1;x<N;x++)if(Q[y][x]==Q[y-1][x]&&Q[y][x]==Q[y][x-1]&&Q[y][x]==Q[y-1][x-1])점+=3;점+=10*Math.floor(Math.abs(Q.flat().reduce((a,b)=>a+b)/N/N*20-10));if(점<낮){낮=점;답=Q}});
 return`<svg viewBox="-4 -4 ${N+8} ${N+8}" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M-4-4h${N+8}v${N+8}h-${N+8}z"/><path d="${답.map((a,y)=>a.map((v,x)=>v?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg>`};

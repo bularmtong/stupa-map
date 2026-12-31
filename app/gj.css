@@ -78,21 +78,21 @@
 @media(min-width:821px){:is(#_#_#_,html) #fbar.w0:not(:has(.fth)):not(:has(#ffl)) #flt>.f:not(:has(.g-a)){left:-1px;right:-1px;width:auto;grid-template-columns:repeat(5,minmax(0,1fr))}:is(#_#_#_,html) #fbar.w0:not(:has(.fth)):not(:has(#ffl)) #flt>.f:not(:has(.g-a))>label:last-child{grid-column:auto}}
 @media(max-width:820px){.vwm{display:none}}   @media(min-width:821px){:is(#_,html):root :is(#fbar.w0,#fbar.w1) .f:has(.g-a)>.c-fc{grid-area:4/2/5/4}:is(#_,html):root #fbar.w2 #flt>.f:has(.g-a)>.c-fc{grid-column:1/-1!important}}
 :is(#_,html) #card h2 .지금절{display:inline-block;max-width:100%;font-size:var(--z4);line-height:1.2;font-weight:400;letter-spacing:0;color:var(--sub);word-break:keep-all}
-:is(#_,html) #card .절사{margin:0}:is(#_,html) #card .절사 .lk{display:block;min-height:var(--bh);padding:11px 0;border:0;color:var(--ink);font-size:var(--z4);line-height:var(--y4);text-decoration:underline;text-decoration-color:#9a978e;text-underline-offset:5px}:is(#_,html) #card .절사 small{display:block;margin:0 0 var(--s1);font-size:var(--z5);line-height:var(--y5);color:var(--sub)}
+:is(#_,html) #card .절사{margin:0}:is(#_,html) #card .절사 .lk{display:block;min-height:var(--bh);padding:11px 0;border:0;color:var(--ink);font-size:var(--z4);line-height:var(--y4);text-decoration:underline;text-decoration-color:#939393;text-underline-offset:5px}:is(#_,html) #card .절사 small{display:block;margin:0 0 var(--s1);font-size:var(--z5);line-height:var(--y5);color:var(--sub)}
 :is(#_,html) #card .pic .lk::before{inset:-13px -8px}
 @media(min-width:821px) and (max-width:1160px){:is(#_,html) #card>.btns .gi{margin-right:2px}:is(#_,html) #card>.btns .fold::after{margin-left:3px}}
 :is(#_,html) #vwn{left:var(--vwx,50%)!important;top:var(--vwy,50%)!important;width:max-content!important;max-width:var(--vww,calc(100vw - 48px))!important;transform:translate(-50%,-50%)!important}
 :is(#_,html) .pv-n{flex:none;display:flex;align-items:center;box-sizing:border-box;height:28px;padding:0 var(--mx);border-top:1px solid var(--line)}
 :is(#_,html) .pv-n+.pv-f{padding-top:0;border-top:0}
 :is(#_,html) .pv-m{margin:0;padding:0;border:0;background:none;font-size:var(--z5);line-height:var(--y5);font-weight:400;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-:is(#_,html) button.pv-m{position:relative;overflow:visible;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b7b4ab}
+:is(#_,html) button.pv-m{position:relative;overflow:visible;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b1b1b1}
 :is(#_,html) button.pv-m::before{content:"";position:absolute;inset:-12px -8px}
 :is(#_,html) button.pv-m:hover{color:var(--ink)}
 @media(min-width:821px){:is(#_#_#_,html) #wrap #lw{gap:0}
-:is(#_#_#_,html) #wrap :is(#lw:has(#leg.shut),#lw:not(:has(#leg.shut)) #two){box-sizing:border-box;border:1px solid #8b8980;border-bottom:3px solid #a7a294;background:var(--dol) #e5e2da;box-shadow:inset 0 1px 0 #f7f5ef}
+:is(#_#_#_,html) #wrap :is(#lw:has(#leg.shut),#lw:not(:has(#leg.shut)) #two){box-sizing:border-box;border:1px solid #848484;border-bottom:3px solid #9f9f9f;background:var(--dol) #e1e1e1;box-shadow:inset 0 1px 0 #f3f3f3}
 :is(#_#_#_,html) #wrap #lw:has(#leg.shut){width:240px}:is(#_#_#_,html) #wrap #lw #leg.shut{flex:1 1 auto;display:flex;border:0;background:none}:is(#_#_#_,html) #wrap #lw #two{flex:1 1 auto;display:flex;gap:0}
 :is(#_#_#_,html) #wrap #lw :is(#leg.shut #lb,#gd1,#op1,#bg1){box-sizing:border-box;flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:29px;min-width:0;margin:0;padding:0 5px;border:0;background:none;font-family:var(--go);font-size:var(--z5);font-weight:600;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:var(--ink)}
-:is(#_#_#_,html) #wrap #lw:has(#leg.shut) #two>*,:is(#_#_#_,html) #wrap #lw #two>*+*{border-left:1px solid #bcb8ac}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two{flex:0 0 auto}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two>*+*{border-left:0;border-top:1px solid #bcb8ac}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two :is(#gd1,#op1,#bg1){justify-content:flex-start;padding:0 10px}:is(#_#_#_,html) #wrap #lw #two .짧{font-size:inherit}:is(#_#_#_,html) #wrap #lw #two svg{display:none}
+:is(#_#_#_,html) #wrap #lw:has(#leg.shut) #two>*,:is(#_#_#_,html) #wrap #lw #two>*+*{border-left:1px solid #b5b5b5}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two{flex:0 0 auto}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two>*+*{border-left:0;border-top:1px solid #b5b5b5}:is(#_#_#_,html) #wrap #lw:not(:has(#leg.shut)) #two :is(#gd1,#op1,#bg1){justify-content:flex-start;padding:0 10px}:is(#_#_#_,html) #wrap #lw #two .짧{font-size:inherit}:is(#_#_#_,html) #wrap #lw #two svg{display:none}
 @media(hover:hover){:is(#_#_#_,html) #wrap #lw :is(#leg.shut #lb,#gd1,#op1,#bg1):hover{background:rgba(255,255,255,.45)}}
 :is(#_#_#_,html):lang(en) :is(#wrap #lw :is(#leg.shut #lb,#op1,#bg1),#side footer>*){letter-spacing:0}:is(#_#_#_,html):lang(en) #side .lgb.me .lg-i{display:none}}
 :is(#_,html) #mbn .mb-g [data-k=places]{padding-right:6px}
