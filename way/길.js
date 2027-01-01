@@ -1,4 +1,4 @@
-import {scenes,stops,smooth,ink,paintedFiles,presence,verseRoad,whenInk,BRUSH,WORDS,LEAVE,reading as readingTime} from './장면.js';
+import {scenes,stops,smooth,ink,paintedFiles,presence,verseRoad as roadOf,whenInk,BRUSH,WORDS,LEAVE,reading as readingTime} from './장면.js';
 import {landscape,wide} from './풍경.js';
 
 const $ = s => document.querySelector(s);
@@ -10,8 +10,16 @@ const isUpright=()=>innerHeight>innerWidth*1.12;
 let upright=null, way=wide;
 if(isUpright()) way=upright=(await import('./세로.js')).upright;
 const board = landscape($('#땅'),$('#풀과돌'),$('#산'));
+// A hand-held screen walks at its own pace; the computer keeps the one it had.
+//   most: the quickest step · near: the step while a stone is beside us, so its name can be read and pressed · verse: the quickest step under a verse · tempo: how fast the verse is written and blown away
+//   stay: seconds the whole verse is there to read · letter: seconds more for each letter past 24 · self: the unhurried walk when no one pulls
+const PACE={most:.068,near:.037,verse:.034,tempo:1.9,stay:2.1,letter:.035,self:.015};
+const held=matchMedia('(pointer:coarse)');
+const hand=()=>way.tall||held.matches&&Math.min(innerWidth,innerHeight)<=500?PACE:null;
+const BESIDE=[-.030,.036];
+const verseRoad=i=>roadOf(i,way.come,way.go);
 const nav = $('#굽이');
-const cue=$('.걷기표시');
+const cues=[...document.querySelectorAll('.걷기표시,.당김표시')];
 const quote = $('#구절');
 const logo = $('#로고');
 const sound = $('#소리');
@@ -55,7 +63,7 @@ const askVerses=()=>fetch('명언_70.json').then(r=>{
     const k=Math.floor(Math.random()*(n-1));
     return k>=previous?k+1:k;
   });
-  if(!(forced>=1&&forced<=14)){
+  if(!(forced>=1&&forced<=Math.max(...list.map(s=>s.명언.length)))){
     try { localStorage.setItem(choicesKey,JSON.stringify(list.map((section,i)=>section.명언[sampled[i]].한자))); } catch {}
   }
   excerpts=list.map((section,i)=>section.명언[sampled[i]]);
@@ -273,7 +281,7 @@ let oldScroll=scrollY;
 const frames=[];
 const state={ready:false,frames,measure:false,inspect:false,choices:()=>sampled.slice(),
   get:()=>({position,target:lastTarget,painted,active,quote:quoteKey,sway:cameraSway,bob:cameraBob,tagAlpha,verse:verse.phase,verseClock:verse.clock,alphas:verse.alphas(),waited:verse.waited,awake,gust:air.blowing}),
-  gust:()=>firstSteps().then(()=>{air.start();wake();}),begin:()=>firstSteps()};
+  gust:()=>firstSteps().then(()=>{air.start();wake();}),begin:()=>firstSteps(),write:i=>excerpts[i]&&writeVerse(i)};
 let cameraSway=0,cameraBob=0,tagAlpha=0;
 window.길확인=state;
 
@@ -309,11 +317,11 @@ function render(now) {
   const offset=scrollY;
   if(Math.abs(offset-oldScroll)>1.5) userInput();
   let target=travelAt(offset);
-  if(!still&&!park&&!touch&&!leaving&&!document.hidden&&now-hold>1200) {
+  if(!still&&!park&&!touch&&!leaving&&!document.hidden&&now-hold>(hand()&&!cueGone?6000:1200)) {
     const stopped=stopsAhead.some(s=>target>=s-.001&&target<s+.012);
     const next=stops.find(s=>s>target+.001);
     if(!stopped&&next!==undefined) {
-      carried+=.00115*maxTravel*dt;
+      carried+=(hand()?.self??.00115)*maxTravel*dt;
       const n=Math.floor(carried);
       if(n>0) {
         carried-=n;
@@ -328,21 +336,26 @@ function render(now) {
   if(still&&viewKey===frozen) { rest(now,still); return; }
   frozen=viewKey;
   if(still&&air.blowing) air.stop();
+  const walk=hand(), tempo=walk?.tempo??1;
   const diff=(target-position)*(1-Math.exp(-dt*1.9));
   if(still) position=target;
   else {
     const ahead=Math.sign(target-position);
-    let most=.036;
+    let most=walk?.most??.036;
+    if(walk&&ahead&&!gliding) for(const {at} of scenes) {
+      const off=Math.max(at+BESIDE[0]-position,position-at-BESIDE[1]);
+      most=Math.min(most,walk.near+Math.max(0,off)*1.6);
+    }
     for(let i=0;i<scenes.length&&ahead&&!gliding;i++) {
       const [a,b]=verseRoad(i), gate=ahead>0?a:b, end=ahead>0?b:a;
       const before=(gate-position)*ahead, left=(end-position)*ahead, stroll=versePace(i);
-      if(left>0) most=Math.min(most,before>0?stroll+before*2.4:VERSE_PACE);
+      if(left>0) most=Math.min(most,before>0?stroll+before*2.4:walk?.verse??VERSE_PACE);
       if(left>0&&before<=0) {
-        const turned=cameBy===end, need=verse.need(turned);
+        const turned=cameBy===end, need=verse.need(turned)/tempo;
         if(need>0) most=Math.min(most,Math.max(verse.phase==='go'||turned?0:.0045,left/Math.max(.12,need)));
       }
     }
-    pace=most<pace?most:Math.min(most,pace+dt*.03);
+    pace=most<pace?most:Math.min(most,pace+dt*(walk?.05:.03));
     position+=Math.max(-pace*dt,Math.min(pace*dt,diff));
   }
   if(Math.abs(target-position)<.00008) position=target;
@@ -355,8 +368,8 @@ function render(now) {
   const readable=opacity=>opacity+(opacity>.085?1-opacity:-opacity)*atRest;
   if(!cueGone&&target>.005) {
     cueGone=true;
-    cue.style.opacity='0';
-  } else if(cueGone&&state.ready===false) cue.style.opacity='0';
+    for(const cue of cues) cue.classList.add('걷는중');
+  } else if(cueGone&&state.ready===false) for(const cue of cues) cue.classList.add('걷는중');
 
   const metric=way.distance(position)/7.7;
   const velocity=(metric-prior)/dt;
@@ -385,7 +398,7 @@ function render(now) {
     buttons[stop].setAttribute('aria-current','true');
     marked=stop;
   }
-  const labelAt=scenes.map((_,i)=>readable(presence(i,position,way.clear)));
+  const labelAt=scenes.map((_,i)=>readable(presence(i,position,way.clear,way.come,way.go)));
   const near=labelAt.findIndex(v=>v>.006);
   const quiet=[{x:viewportWidth-(mobile?56:88),y:viewportHeight-(mobile?52:68),w:mobile?46:54,h:mobile?46:50,a:.85}];
   if(near!==-1&&labelAt[near]>.01) quiet.push({x:viewportWidth*labelX(near),y:viewportHeight*labelRatios()[near],
@@ -428,7 +441,7 @@ function render(now) {
   let wanted=-1;
   if(here!==-1&&!gliding&&!verse.waiting) {
     const [a,b]=verseRoad(here);
-    const leaving=versePace(here)*LEAVE;
+    const leaving=versePace(here)*LEAVE/tempo;
     const out=target>=b?position>=b-leaving:target<=a?position<=a+leaving:false;
     if(!out) wanted=here;
   }
@@ -445,25 +458,28 @@ function render(now) {
     const on=target>=position?excerpts.findIndex((_,i)=>verseRoad(i)[1]>position):excerpts.findLastIndex((_,i)=>verseRoad(i)[0]<position);
     if(on!==-1&&on!==quoteContent) { writeVerse(on); verse.prepare(verseSeed(on)); }
   }
-  verse.step(dt);
+  verse.step(dt*tempo);
   quoteKey=verse.showing?quoteContent:-1;
   if(gliding&&Math.abs(target-position)<.004&&now-hold>200) gliding=false;
 
-  const strolling=!still&&!park&&target<stops.at(-1)&&!stopsAhead.some(s=>target>=s-.001&&target<s+.012)&&now-hold>1200;
+  const strolling=!still&&!park&&target<stops.at(-1)&&!stopsAhead.some(s=>target>=s-.001&&target<s+.012)&&now-hold>(walk&&!cueGone?6000:1200);
   const busy=still?false:travelling||now-movedAt<2600||now-hold<700||breath>.02||air.blowing||strolling||(verse.showing&&!verse.settled());
   if(busy) requestAnimationFrame(render);
   else rest(now,still);
 }
 const VERSE_PACE=.0115;
-const stayOf=i=>readingTime(i,excerpts[i]?.풀이.length);
-const versePace=i=>{ const [a,b]=verseRoad(i); return Math.min(VERSE_PACE,(b-a)/(BRUSH+WORDS+stayOf(i)+LEAVE)); };
+const stayOf=i=>{   // in the verse's own time
+  const walk=hand(), letters=excerpts[i]?.풀이.length||0;
+  return walk?walk.tempo*(walk.stay+(i?0:.6)+Math.max(0,letters-24)*walk.letter):readingTime(i,letters);
+};
+const versePace=i=>{ const [a,b]=verseRoad(i), walk=hand(); return Math.min(walk?.verse??VERSE_PACE,(b-a)*(walk?.tempo??1)/(BRUSH+WORDS+stayOf(i)+LEAVE)); };
 let cameBy=-1;
 const verseSeed=i=>i*14+(sampled[i]||0);
 function writeVerse(i) {
   if(quoteContent===i) return;
   const entry=excerpts[i];
   const phrases=entry.한자.trim().split(/\s+/);
-  const chineseWidth=entry.한자.replace(/\s/g,'').length*(mobile?26:38)+16*(phrases.length-1);
+  const chineseWidth=entry.한자.replace(/\s/g,'').length*(mobile?20:38)+(mobile?10:16)*(phrases.length-1);
   const koreanWidth=Math.min(505,entry.풀이.length*11);
   quote.style.setProperty('--quote-size',Math.max(160,chineseWidth,koreanWidth)+'px');
   figureWord.replaceChildren(...phrases.map(phrase=>{
@@ -472,7 +488,11 @@ function writeVerse(i) {
     return part;
   }));
   reading.textContent=entry.음;
-  meaning.textContent=entry.풀이;
+  meaning.replaceChildren(...entry.풀이.split(/(?<=,)\s+/).flatMap((clause,n)=>{   // a small screen turns the line at the commas
+    const part=document.createElement('span');
+    part.textContent=clause;
+    return n?[' ',part]:[part];
+  }));
   citation.textContent=entry.출처;
   quoteContent=i;
   sizeVerse();

@@ -1,13 +1,13 @@
 import {smooth} from './장면.js';
 
-const TAU=2*Math.PI, HALF=.60, FIRST=18.73, APART=12.73, EASE=.5;
-const FULL=74, EVEN=.32, GAP=.172, STOP=.86, OVER=.06, LAST=11, CALM=FULL*(1-EVEN);
+const TAU=2*Math.PI, HALF=.60, LONG=1.6, FIRST=6+12.73*LONG, APART=12.73*LONG, EASE=.5;   // LONG: how much more road lies under one length of scroll
+const FULL=74*LONG, EVEN=.32, GAP=.172, STOP=.86, OVER=.06, LAST=14, CALM=FULL*(1-EVEN);
 export const distance=p=>{
   if(p<=STOP) return 6+p*FULL-EVEN*FULL*GAP/TAU*Math.sin(p*TAU/GAP);
   const u=Math.min(1,(p-STOP)/OVER);
   return 6+FULL*STOP+OVER*(CALM*u+(LAST-CALM)*(u**3-.5*u**4))+LAST*Math.max(0,p-STOP-OVER);
 };
-const bend=z=>1.4*Math.sin((z-FIRST)*Math.PI/APART)+.7*Math.sin(z*TAU/53+.8);
+const bend=z=>2.0*Math.sin((z-FIRST)*Math.PI/APART)+.8*Math.sin(z*TAU/67+.8);
 const walker=z=>EASE*bend(z+3);
 const ground=z=>.20*Math.sin(z*TAU/61+.8);
 const wander=(z,side)=>.055*Math.sin(z*.41*(side>0?1:1.13)+(side>0?1.3:4.1))+.03*Math.sin(z*1.07+(side>0?.4:2.2));
@@ -36,8 +36,8 @@ export const upright={
   wander, half:HALF,
   sight:()=>0,
   turn:z=>(z-6)/(distance(1)-6),
-  clear:[-.024,.040],
-  labelX:[.25,.75,.235,.75,.215], labelY:[.728,.728,.728,.728,.728],
+  clear:[-.016,.030], come:-.040, go:.056,
+  labelX:[.245,.735,.68,.735,.245], labelY:[.505,.505,.484,.505,.505],
   relics(view,scenes) {
     return scenes.flatMap((scene,i)=>{
       const station=distance(scene.at);

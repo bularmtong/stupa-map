@@ -29,7 +29,7 @@ const 전체=()=>shown;
 const 맞보기=a=>{a=a.filter(r=>r.지도표시);if(!map||!a.length)return;const x=a.map(r=>r.경도),y=a.map(r=>r._y);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:{top:40,bottom:40,left:40,right:60},maxZoom:12,duration:0})};
 let 볼것=[],다맞=false;
 const 글씀=(e,t)=>{t=String(t);if(e.textContent!==t)e.textContent=t};
-function 표(){const n=셈(),m=전체(),글있=!!찾.value.trim();글씀(필단.lastChild,n||'');필단.classList.toggle('on',n>0);필단.setAttribute('aria-label',말(n?`찾기, ${n}개 걸림`:'찾기',n?`Search, ${n} on`:'Search',n?`検索、${n}件選択中`:'検索'));
+function 표(){const n=셈(),m=전체(),글있=!!찾.value.trim();글씀(필단.lastChild,n||'');필단.classList.toggle('on',n>0);필단.setAttribute('aria-label',말(n?`검색, ${n}개 걸림`:'검색',n?`Search, ${n} on`:'Search',n?`検索、${n}件選択中`:'検索'));
 볼것=m;다맞=글있;if(잘()&&!글있){const v=볼줄();v.length?볼것=v:다맞=true}
 $('#mbz').disabled=!n;글씀($('#mbv'),(v=>말(`${v} 보기`,`Show ${v}`,`${v}を見る`))(window.나뉜수?.(볼것)||곳글(볼것.length)));
 if(목()){const c=볼줄().filter(r=>r.지도표시).length;목머.innerHTML=!잘()?말(`가까운 차례로 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b>, nearest first`,`近い順に<b>${곳글(c)}</b>`):말(`지금 지도에 보이는 <b>${곳글(c)}</b>`,`<b>${곳글(c)}</b> on the map`,`地図に見える<b>${곳글(c)}</b>`)}}

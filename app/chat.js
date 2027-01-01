@@ -158,7 +158,7 @@ function 끊으려(ms) { clearTimeout(타); 타 = 0; clearTimeout(끊); 끊 = ms
 function 놓아() { const s = ws; ws = null; 들어감 = 온전 = false; clearInterval(맥); clearTimeout(답); if (s) { s.onmessage = s.onclose = s.onerror = null; try { s.close(1000); } catch { } } }
 function 다음() { 놓아(); if (!이을까() || 못부름) return 상태(); 재++; clearTimeout(타); 타 = setTimeout(() => { 타 = 0; 이을까() && 잇기(); }, Math.min(60, 2 ** 재) * 1000 * (.75 + Math.random() * .5)); 상태(); }
 function 잇기() {
-if (!이을까()) return; if (못부름) { 재 = 9; return 상태(); } let s; try { s = new WebSocket(C.서버주소.replace(/^http/, 'ws') + '/ws?n=' + (떠 ? Math.min(C.남김, 말들.length) : -1)); } catch { return 다음(); }
+if (!이을까()) return; if (못부름) { 재 = 9; return 상태(); } let s; try { s = new WebSocket(C.서버주소.replace(/^http/, 'ws') + '/ws?n=' + (떠 ? Math.min(C.남김, 말들.length) : -1) + '&_r=' + (window.stupaReader?.() || '')); } catch { return 다음(); }
 ws = s; 상태(); 답 = setTimeout(() => ws === s && 다음(), 15000); s.onclose = () => ws === s && 다음();
 s.onmessage = e => { if (ws !== s) return; clearTimeout(답); if (e.data === 'pong') return; let m; try { m = JSON.parse(e.data); } catch { return; } 받기(m); };
 s.onopen = () => { if (ws !== s) return; 맥 = setInterval(() => { try { s.send('ping'); } catch { } clearTimeout(답); 답 = setTimeout(() => ws === s && 다음(), 15000); }, 50000); };

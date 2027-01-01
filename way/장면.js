@@ -22,11 +22,11 @@ export const smooth = (a,b,v) => {
 };
 export const picture = name => new URL('그림/'+name+'.webp',import.meta.url).href;
 export const COME=[-.050,-.014], GO=[.030,.068];
-export const presence=(i,p,[c,d]=[COME[1],GO[0]])=>{
+export const presence=(i,p,[c,d]=[COME[1],GO[0]],from=COME[0],to=GO[1])=>{
   const {at}=scenes[i];
-  return smooth(at+COME[0],at+c,p)*(i===scenes.length-1?1:1-smooth(at+d,at+GO[1],p));
+  return smooth(at+from,at+c,p)*(i===scenes.length-1?1:1-smooth(at+d,at+to,p));
 };
-export const verseRoad=i=>[i===0?.036:scenes[i-1].at+GO[1],scenes[i].at+COME[0]];
+export const verseRoad=(i,from=COME[0],to=GO[1])=>[i===0?.036:scenes[i-1].at+to,scenes[i].at+from];
 export const BRUSH=1.55, WORDS=1.25, LEAVE=1.85;   // by LEAVE only a trace is still in the air
 export const reading=(i,letters=0)=>(i?3.55:5.5)+Math.max(0,letters-36)*.04;
 const bag = new Map();

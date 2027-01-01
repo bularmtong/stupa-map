@@ -208,3 +208,4 @@ const w=Math.round(1.9*크),h=Math.round(2.62*크),r=[X-W/2,Y-2.36*k,W,H];그.�
 자리={r,칸:[X,Y,k,s[93]],a:옵.멈춤?1:보임,l:Math.max(0,Math.log2(w/(W*배*1.02)))+옵.흐림};return 자리},
 };};
 let 자리=null,크=0,그렸음=0;
+export{연출};

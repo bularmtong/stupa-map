@@ -27,7 +27,8 @@ function 자리(){const 띠=좁음.matches&&document.querySelector('#top'),곳=!
 const 알맞은=()=>첫장면()?설정.크기:설정.지도크기,그만=()=>{clearInterval(움직임);움직임=0};
 function 크기로(값,초,끝){그만();if(잠김||!초){크기맞춤(값);끝?.();return}
 const v=소리.volume,t=performance.now();움직임=setInterval(()=>{const k=Math.min(1,(performance.now()-t)/초/1000);크기맞춤(v+(값-v)*k);if(k===1){그만();끝?.()}},40)}
-function 틀기(누름){const 내=++표;끄는중=0;그만();if(!소리.getAttribute('src')||소리.error){소리.preload='auto';소리.src=설정.파일}
+const 막힘=()=>!window.파일다옴&&!H.classList.contains('nx')&&performance.now()<20000;let 기다림=0;
+function 틀기(누름){const 내=++표;끄는중=0;그만();if(막힘()){if(누름&&!허락){허락=true;미리=0;for(const a of 둘){a.preload='none';a.src=설정.파일;a.load()}}그리기('받는중');clearInterval(기다림);기다림=setInterval(()=>{if(막힘())return;clearInterval(기다림);if(원함&&소리.paused)틀기()},100);return}if(!소리.getAttribute('src')||소리.error){소리.preload='auto';소리.src=설정.파일}
 if(누름&&!허락&&다음.paused){다음.preload='none';다음.src=설정.파일;다음.load();미리=0}
 if(소리.paused)크기맞춤(.05);
 if(꼴!=='남'||소리.paused)그리기('받는중');
@@ -58,7 +59,7 @@ document.addEventListener('visibilitychange',숨음);addEventListener('pagehide'
 function 저절로(){if((첫장면()||보던이||정함()==='on')&&!원함&&꼴!=='오류'&&기억()!=='off'&&!절약())켜기()}
 let 앞=첫장면();new MutationObserver(()=>{const s=첫장면();if(s===앞)return;앞=s;자리();
 if(s){if(원함){if(!소리.paused)크기로(설정.크기,설정.켜는초)}else 저절로()}else if(원함){if(설정.지도에서==='멈춤')끄기(설정.지도로갈때초);else if(!소리.paused)크기로(설정.지도크기,설정.지도로갈때초)}}).observe(H,{attributes:true,attributeFilter:['class']});
-function 다뜸(){const c=document.querySelector('#scene');if(원함||!첫장면()&&!보던이&&정함()!=='on')return;if(!document.hidden&&document.readyState==='complete'&&(!첫장면()||!c||c.classList.contains('on')))(window.requestIdleCallback||(f=>setTimeout(f,300)))(저절로,{timeout:2500});else setTimeout(다뜸,200)}
+function 다뜸(){const c=document.querySelector('#scene');if(원함||!첫장면()&&!보던이&&정함()!=='on')return;if(!막힘()&&!document.hidden&&document.readyState==='complete'&&(!첫장면()||!c||c.classList.contains('on')))(window.requestIdleCallback||(f=>setTimeout(f,300)))(저절로,{timeout:2500});else setTimeout(다뜸,200)}
 try{navigator.mediaSession.metadata=new MediaMetadata({title:말.이름,artist:document.title})}catch(e){}
 좁음.addEventListener?.('change',자리);자리();그리기();다뜸();
 window.배경음악={정함,정하기:v=>{적기('always-'+v);탭('');v==='on'?켜기(true):끄기(설정.끄는초,true)},켜기:()=>켜기(),끄기:()=>끄기(설정.끄는초),상태:()=>({원함,꼴,막힘:꼴==='막힘'?true:꼴==='오류'?'오류':false,재생:꼴==='남'&&!소리.paused,크기:소리.volume,시각:소리.currentTime,잠김,받음:!!소리.src}),설정,get 소리(){return 소리},둘};
