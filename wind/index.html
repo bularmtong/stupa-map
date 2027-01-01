@@ -118,7 +118,7 @@ body.still #book,body.still canvas{transition:none!important}
 .touch canvas{cursor:auto}
 .touch #copy{top:calc(18px + var(--t));left:calc(20px + var(--l))}.touch h1{font-size:calc(19px*var(--ts,1))}
 /* 손가락 화면의 메뉴: 작고 옅게. 아래 한 줄에 앉기, 소리, ?, 나가기가 같은 높이로 선다. 보이는 크기는 34px 이지만 손이 닿는 자리는 44px 이다 */
-.touch #help{top:calc(52px + var(--t));bottom:auto;left:calc(20px + var(--l));transform:none;max-width:none;padding:8px 14px;border-radius:12px;background:#f1eee58c;color:#24231f;font-size:12px;line-height:20px;text-align:left;white-space:pre;tab-size:76px}
+.touch #help{top:calc(44px + 28px*var(--ts,1) + var(--t));bottom:auto;left:calc(20px + var(--l));transform:none;max-width:none;padding:8px 14px;border-radius:12px;background:#f1eee58c;color:#24231f;font-size:12px;line-height:20px;text-align:left;white-space:pre;tab-size:76px}
 .touch #tools{--size:34px;--gap:10px;right:calc(20px + var(--r));bottom:var(--low)}
 .touch #tools button{position:relative;left:auto;bottom:auto;transform:none;flex:none;height:var(--size);border:0;border-radius:17px;background:#f4f1e824;box-shadow:inset 0 0 0 1px #f4f1e852;color:#f8f6efd9;font-size:12px;line-height:1;text-shadow:0 0 3px #24231fb3;touch-action:manipulation;cursor:pointer}.touch #tools button:after{content:'';position:absolute;inset:-5px}
 .touch #sound svg{width:17px;height:17px;filter:drop-shadow(0 0 1.5px #24231fb3)}.touch #tools #near{padding:0 15px;pointer-events:auto}.touch #tools button:where(#sit,#leave){padding:0 15px}.touch #tools #near.hide{pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
