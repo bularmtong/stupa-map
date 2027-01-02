@@ -15,10 +15,10 @@ Photographs © bularmtong. All rights reserved. Not covered by the open licenses
 한국학중앙연구원 encykorea.aks.ac.kr: 공공누리 제1유형
 
 고유섭 소개 페이지의 옛 도판 (guide/goyuseop/p)
-고유섭, 「조선탑파의 연구」 둘째 회(『진단학보』 10호 1939)에 실린 그림과 표 3장(height, name, order).
+고유섭, 「조선탑파의 연구」 둘째 회(『진단학보』 10호 1939)에 실린 그림과 표 3장(height, name, order)과 그 가운데 둘을 가볍게 줄인 것(height_s, name_s).
 한국학중앙연구원 디지털인문학 위키 dh.aks.ac.kr/~nkh/wiki 의 스캔 그림: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 (CC BY-SA 4.0) https://creativecommons.org/licenses/by-sa/4.0/
 도판은 둘레를 잘라 내고 회색조로 바꾸었고, 그렇게 고친 그림도 같은 조건.
-옛 사진 15장(f01~f25): 고유섭, 『조선탑파의 연구』(을유문화사, 1948)의 도판. 아래와 같은 책 18~30쪽: 퍼블릭 도메인(대한민국). 사진 칸만 잘라 내고 회색조로 바꾸고 전체 밝기를 맞추고 크기를 줄임.
+옛 사진 17장(f01~f25): 고유섭, 『조선탑파의 연구』(을유문화사, 1948)의 도판. 아래와 같은 책 18~30쪽: 퍼블릭 도메인(대한민국). 사진 칸만 잘라 내고 회색조로 바꾸고 전체 밝기를 맞추고 크기를 줄임. f05와 f06은 밝기를 고치지 않음.
 고유섭 사진(portrait.webp): 1932년 3월 2일. 『조선탑파의 연구』(을유문화사, 1948) 첫머리의 「저자 유영」. 국립중앙도서관이 스캔한 책, 위키미디어 공용 commons.wikimedia.org 의 File:CNTS-00052472763 朝鮮 塔婆의 硏究.pdf 5쪽: 퍼블릭 도메인(대한민국)
 고친 것: 고유섭 사진은 타원으로 잘라 내고 회색조로 바꿈. 밝기와 선명도는 고치지 않았고 크기를 늘리지 않음.
 책 표지 7장(guide/goyuseop/p/b1~b7): 다할미디어, 한길사, 열화당, 명문미디어아트팩이 펴낸 책의 표지. 온라인 서점 알라딘의 책 소개 그림을 높이 320으로 줄임. 권리는 각 출판사. 책을 소개하는 데에만 씀. 출판사가 빼 달라고 하면 뺌.
@@ -164,6 +164,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 국가유산청·(재)불교문화유산연구소, 한국의 사지 아카이브 https://templesite.co.kr/
 공공누리 제4유형(출처 표시, 비상업적 이용, 변경 금지) https://www.kogl.or.kr/info/licenseType4.do
 사진 파일은 이 사이트에 담지 않고 아카이브 서버의 것을 그대로 불러옵니다.
+
+------------------------------------------------------------
+첫 화면 인물의 걸음
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
 
 ------------------------------------------------------------
 Pretendard

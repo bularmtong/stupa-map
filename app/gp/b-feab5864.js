@@ -25,7 +25,7 @@ const 방전체=r=>모든.filter(p=>p.r===r);
 
 const 읽=()=>{const o={};location.hash.slice(1).split('&').forEach(s=>{const i=s.indexOf('=');if(i>0)try{o[s.slice(0,i)]=decodeURIComponent(s.slice(i+1))}catch{}});return o};
 const 쓸=o=>{const s=['q','k','r','p'].filter(k=>o[k]).map(k=>k+'='+encodeURIComponent(o[k])).join('&');return s?'#'+s:location.pathname+location.search};
-const 옮=(o,밀)=>{const u=쓸(o);if(밀)history.pushState({깊:(history.state?.깊||0)+1},'',u);else history.replaceState(history.state,'',u)};
+const 옮=(o,밀)=>{const u=쓸(o);if(밀){history.pushState({깊:(history.state?.깊||0)+1},'',u);if('scrollRestoration' in history)history.scrollRestoration='manual'}else history.replaceState(history.state,'',u)};
 
 const hero=$('#hero'),big=$('#big'),bw=big.firstElementChild;
 bw.innerHTML=[...'1909—1945'].map((c,i)=>`<span class="k"><i style="--i:${i}">${c}</i></span>`).join('');
@@ -55,10 +55,10 @@ walk.innerHTML=방.map((b,r)=>{const a=방사진[r],n=큰수(r),f=a.slice(0,n),k
   const 속=k==='하나'?`<div class="rt">${머리}${이름표(f[0])}</div>${큰칸(f[0])}`
     :k==='둘'?`<div class="rt">${머리}</div><div class="fp">${f.map(p=>`<div class="ff" style="--ar:${(p.w/p.h).toFixed(4)}">${큰칸(p)}${이름표(p)}</div>`).join('')}</div>`
     :`<div class="rt">${머리}</div>${큰칸(f[0])}${이름표(f[0])}`;
-  return `<section class="rm" id="r${r+1}" data-r="${r}" aria-labelledby="rh${r}"><div class="rh ${{하나:'k1',둘:'k2',넓게:'k3'}[k]}">${속}</div><div class="gr"></div>${D.방수[r]>a.length?`<a class="all" href="#r=${r+1}" data-all="${r}">${글(채(말.모두보기,{n:수(D.방수[r])}))}</a>`:''}</section>`}).join('');
+  return `<section class="rm" id="r${r+1}" data-r="${r}" aria-labelledby="rh${r}"><div class="rh ${{하나:'k1',둘:'k2',넓게:'k3'}[k]}">${속}</div><div class="gr"></div>${D.방수[r]>a.length?`<a class="all" href="#r=${r+1}" data-all="${r}"><span>${글(채(말.모두보기,{n:수(D.방수[r])}))}</span></a>`:''}</section>`}).join('');
 const rms=[...walk.children],grs=rms.map(s=>s.querySelector('.gr'));
 const 키=new ResizeObserver(es=>es.forEach(e=>e.target.style.setProperty('--h',e.target.offsetHeight+'px')));[hero,...rms].forEach(e=>키.observe(e));
-const 방자리=r=>{let y=walk.offsetTop;for(let i=0;i<r;i++)y+=rms[i].offsetHeight;return y};
+const 방자리=r=>{let y=walk.offsetTop;for(let i=0;i<r;i++)y+=rms[i].offsetHeight+parseFloat(getComputedStyle(rms[i]).marginBottom);return y};
 $('#rooms').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();scrollTo({top:방자리(+a.dataset.r),behavior:조용.matches?'auto':'smooth'})};
 const 본=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');본.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
 let 지금열=0;const 걸린방=new Set();
@@ -132,15 +132,16 @@ res.addEventListener('click',e=>{const b=e.target.closest('.cp'),뒤=e.target.cl
 find.onclick=()=>바열(sb.hidden);
 $('#qx').onclick=()=>{q.value='';바열(false);if(읽().q||읽().k)찾기옮('','');find.focus()};
 
-const v=$('#v'),vs=$('#vs'),vr=$('#vr'),vc=$('#vc'),vn=$('#vn'),vg=$('#vg'),v1=$('#v1');
+const v=$('#v'),vs=$('#vs'),vr=$('#vr'),vc=$('#vc'),vf=vc.parentNode,vn=$('#vn'),vg=$('#vg'),v1=$('#v1');
 const tr=만들('div','tr'),칸들=[0,1,2].map(i=>{const s=만들('div','sl s'+i);tr.append(s);return s});vs.append(tr);
 const vq=만들('div','vq');vr.append(vq);
-let 줄=[],at=0,그=null,돌아갈=null,때=0,움=0,갈곳=-1,뒤채움=0,줄a=0,줄b=0;
+let 줄=[],at=0,그=null,돌아갈=null,보던=false,보던y=0,탭=null,때=0,움=0,갈곳=-1,뒤채움=0,줄a=0,줄b=0;
 const 옆=d=>줄.length>1?줄[(at+d+줄.length)%줄.length]:null;
 const 넣=(s,p)=>{s.textContent='';s.p=p;if(!p)return null;const m=만들('img');m.src=작은(p.n);m.alt='';m.draggable=false;s.append(m);잼(s);return m};
 const 잼=s=>{const m=s.firstElementChild,p=s.p;if(!m||!p)return;const pad=좁.matches?16:32,nb=vs.querySelector('.vm')?35:0,W=vs.clientWidth-2*pad,H=vs.clientHeight-2*pad-nb,z=Math.min(W/p.w,H/p.h);
   m.style.width=Math.round(p.w*z)+'px';m.style.height=Math.round(p.h*z)+'px'};
-const 자리=()=>칸들.forEach(잼);
+const 자리=()=>{칸들.forEach(잼);글자리()};
+const 글자리=()=>{if(!그)return;const c=getComputedStyle(vf),왼=parseFloat(c.paddingLeft),끝=vf.clientWidth-parseFloat(c.paddingRight);vc.style.marginLeft=Math.max(0,Math.min(Math.round((vs.clientWidth-parseFloat(그.style.width))/2)-왼,끝-왼-320))+'px'};
 const 글칸=p=>{vc.innerHTML=`<b${원문}>${글(p.t)}</b>${곳해(p)?`<p class="pl">${글(곳해(p))}</p>`:''}<p><a href="${박(p.n)}" target="_blank" rel="noopener">${글(말.소장)}<span class="dt"> · </span><span class="nw">${글(채(말.건판,{n:p.n}))}</span></a></p>${p.u>=0?`<p class="mp"><a href="${지도길(p)}">${글(채(말.지도에서,{s:유이름(p)}))}</a></p>`:''}`;
   vn.textContent=`${수(at+1)} / ${수(줄.length)}`;document.title=p.t+' | '+말.제목};
 const 걸음=()=>좁.matches?48:56;
@@ -155,15 +156,15 @@ const 놓=가볍게=>{const p=줄[at],내=++때;vs.querySelector('.vm')?.remove(
   그=넣(칸들[1],p);그.alt=p.t;if(가볍게){넣(칸들[0],null);넣(칸들[2],null)}else{넣(칸들[0],옆(-1));넣(칸들[2],옆(1))}vs.classList.toggle('one',줄.length<2);
     const m=그,im=new Image(),못=()=>{if(내!==때||m.dataset.big)return;if(!vs.querySelector('.vm')){vs.append(만들('p','vm',글(말.큰사진없음)));자리()}};
   const 재=setTimeout(못,9000);im.onload=()=>{clearTimeout(재);if(내!==때)return;m.src=im.src;m.dataset.big=1;if(vs.querySelector('.vm')){vs.querySelector('.vm').remove();자리()}};im.onerror=()=>{clearTimeout(재);못()};im.src=큰(p.n);
-  글칸(p);if(!가볍게)줄표()};
+  글칸(p);자리();vc.classList.remove('off');if(!가볍게)줄표()};
 const 끝=()=>{if(!움)return;clearTimeout(움);움=0;at=갈곳;놓()};
 const 감=(d,j)=>{if(줄.length<2)return;끝();const 새=j??(at+d+줄.length)%줄.length;if(새===at){tr.classList.add('mv');tr.style.transform='';return}
   옮({...읽(),p:줄[새].n});
   if(조용.matches){at=새;놓();return}
   {const s=칸들[d>0?2:0];if(s.p!==줄[새])넣(s,줄[새])}
-  갈곳=새;tr.classList.add('mv');tr.style.transform=`translate3d(${-d*100}%,0,0)`;움=setTimeout(끝,340)};
+  갈곳=새;vc.classList.add('off');tr.classList.add('mv');tr.style.transform=`translate3d(${-d*100}%,0,0)`;움=setTimeout(끝,340)};
 function 열(목록,p,원,단추,주소없이){끝();줄=목록.includes(p)?목록:걷는.includes(p)?걷는:모든?방전체(p.r):[p];at=줄.indexOf(p);돌아갈=단추||원||document.activeElement;
-  const r0=원?.getBoundingClientRect();v.hidden=false;document.body.classList.add('lock');vq.innerHTML='';놓(1);clearTimeout(뒤채움);뒤채움=setTimeout(()=>{if(v.hidden)return;줄칸();줄표();if(!움){넣(칸들[0],옆(-1));넣(칸들[2],옆(1))}},조용.matches?0:460);
+  const r0=원?.getBoundingClientRect();v.hidden=false;document.body.classList.add('lock');vq.innerHTML='';보던=!주소없이||!!history.state?.깊;보던y=scrollY;탭=null;놓(1);clearTimeout(뒤채움);뒤채움=setTimeout(()=>{if(v.hidden)return;줄칸();줄표();if(!움){넣(칸들[0],옆(-1));넣(칸들[2],옆(1))}},조용.matches?0:460);
   v1.setAttribute('aria-pressed',true);vg.setAttribute('aria-pressed',false);
   if(!주소없이)옮({...읽(),p:p.n},true);
   if(r0&&r0.width&&!조용.matches){const m=그,r1=m.getBoundingClientRect(),s=r0.width/r1.width;
@@ -175,7 +176,7 @@ function 열(목록,p,원,단추,주소없이){끝();줄=목록.includes(p)?목�
 const 닫힘=()=>{if(v.hidden)return;끝();v.classList.remove('on','lit');때++;document.body.classList.remove('lock');document.title=말.제목+' | TAP and SAJI';
   v1.setAttribute('aria-pressed',false);vg.setAttribute('aria-pressed',true);
   const 마침=()=>{v.hidden=true;칸들.forEach(s=>넣(s,null));그=null;vq.innerHTML=''};조용.matches?마침():setTimeout(마침,300);
-    const p=줄[at];let b=null;
+    if(보던){const y=보던y,맞=()=>{if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};if(돌아갈?.isConnected)돌아갈.focus({preventScroll:true});const 끝=()=>{for(const k of['scroll','wheel','touchstart','pointerdown','keydown'])removeEventListener(k,k=='scroll'?맞:끝)};맞();for(const k of['scroll','wheel','touchstart','pointerdown','keydown'])addEventListener(k,k=='scroll'?맞:끝,{passive:true});setTimeout(끝,700);return}   const p=줄[at];let b=null;
   if(!res.hidden)b=p&&격보여(p);
   else{b=p&&walk.querySelector(`[data-n="${p.n}"]`)||(돌아갈?.isConnected?돌아갈:null);
     if(b){const t=b.getBoundingClientRect(),s=b.closest('.rm');if(s&&(t.top<60||t.bottom>innerHeight-20))scrollTo(0,방자리(+s.dataset.r)+(t.top-s.getBoundingClientRect().top)-(innerHeight-t.height)/2)}}
@@ -188,7 +189,7 @@ vg.onclick=()=>{if(!v.hidden)닫()};
 v1.onclick=()=>{if(!v.hidden)return;if(!res.hidden&&결과.length)열(결과,결과[0],null,v1);else if(res.hidden)열(걷는,지금방>=0?방사진[지금방][0]:걷는[0],null,v1)};
 const 손들=new Set();let 시=null;
 vs.addEventListener('pointerdown',e=>{if(e.button)return;손들.add(e.pointerId);if(손들.size>1){시=null;tr.classList.add('mv');tr.style.transform='';return}
-  const 앞=e.target.tagName==='IMG'&&tr.contains(e.target);끝();const 밑=document.elementFromPoint(e.clientX,e.clientY),위=앞||밑?.tagName==='IMG'&&tr.contains(밑);시={x:e.clientX,y:e.clientY,t:performance.now(),img:위,끌:0}});
+  const 앞=e.target.tagName==='IMG'&&tr.contains(e.target);끝();const 밑=document.elementFromPoint(e.clientX,e.clientY),위=앞||밑?.tagName==='IMG'&&tr.contains(밑);시={x:e.clientX,y:e.clientY,t:performance.now(),img:위,밖:!위&&!e.target.closest('.vm'),끌:0}});
 vs.addEventListener('pointermove',e=>{if(!시)return;const dx=e.clientX-시.x,dy=e.clientY-시.y;
   if(!시.끌&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2&&줄.length>1){시.끌=1;tr.classList.remove('mv')}
   if(시.끌)tr.style.transform=`translate3d(${dx}px,0,0)`});
@@ -196,7 +197,9 @@ const 뗌=e=>{손들.delete(e.pointerId);const s=시;시=null;if(!s)return;const
   if(e.type==='pointercancel'||커){tr.classList.add('mv');tr.style.transform='';return}
   if(s.끌&&Math.abs(dx)>48){감(dx<0?1:-1);return}
   if(s.끌){tr.classList.add('mv');tr.style.transform='';return}
-  if(s.img&&멀<10&&performance.now()-s.t<600)감(1)};
+  const t=performance.now();if(멀>=10||t-s.t>=600)return;
+  if(s.img||s.밖&&탭&&t-탭.t<1000&&Math.hypot(s.x-탭.x,s.y-탭.y)<24){탭={x:s.x,y:s.y,t};감(1)}else if(s.밖)닫()};
+vf.onclick=e=>{if(e.target===vf&&!손.matches&&getSelection().isCollapsed)닫()};
 vs.addEventListener('pointerup',뗌);vs.addEventListener('pointercancel',뗌);
 for(const k of['contextmenu','dragstart'])document.addEventListener(k,e=>{const t=e.target;if(t.closest?.('#hp,.ce,.fe,#vs,#vr')&&!t.closest('a'))e.preventDefault()});
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;

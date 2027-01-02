@@ -42,10 +42,10 @@ addEventListener('resize',()=>{if(카.hidden)return;카드꾸밈();if(폰())높�
 if(!카.hidden){카드꾸밈();높이로(2)}
 let 범=null,맞출=false,읽은=null,둔=0;const 목록=$('#list'),열림=()=>!폰()||document.body.classList.contains('listing');
 const 안=r=>{if(!범){const b=map.getBounds();범=[b.getWest(),b.getEast(),b.getSouth(),b.getNorth()];queueMicrotask(()=>범=null)}return r.경도>=범[0]&&r.경도<=범[1]&&r._y>=범[2]&&r._y<=범[3]};
-window.plCut=()=>!!map&&!맞출&&$('#nearbar')?.hidden!==false&&열림();window.plArea=r=>!r.지도표시||안(r);
+const 잘림=()=>!!map&&!맞출&&$('#nearbar')?.hidden!==false&&열림(),집글=()=>!!map&&!맞출&&$('#nearbar')?.hidden!==false&&집인가(),덜보임=()=>window.첫묶음&&map.getZoom()<(window.vw집줌??6.3)+.7;window.plCut=()=>잘림()&&!집인가();window.plArea=r=>!r.지도표시||안(r);
 const 수줄=만들('p','pln');수줄.setAttribute('role','status');목록.before(수줄);
 const 맞춤=a=>{a=a.filter(r=>r.지도표시);if(!map||!a.length)return;const x=a.map(r=>r.경도),y=a.map(r=>r._y);map.fitBounds([[Math.min(...x),Math.min(...y)],[Math.max(...x),Math.max(...y)]],{padding:폰()?{top:40,bottom:40,left:40,right:60}:window.vw여백?.()||70,maxZoom:12,duration:0})};
-function 수표(목=볼줄()){const n=목.filter(r=>r.지도표시).length,t=!shown.length||!map||plCut()&&n==shown.filter(r=>r.지도표시).length?'':plCut()?말(`지금 지도에 보이는 <b>${곳글(n)}</b>`,`<b>${곳글(n)}</b> on the map`,`地図に見える<b>${곳글(n)}</b>`):맞출?수줄.innerHTML:말(`가까운 차례로 <b>${곳글(n)}</b>`,`<b>${곳글(n)}</b>, nearest first`,`近い順に<b>${곳글(n)}</b>`);if(수줄.innerHTML!=t)수줄.innerHTML=t;수줄.hidden=!t}
+function 수표(목=볼줄()){const n=목.filter(r=>r.지도표시).length,t=!shown.length||!map||집글()||plCut()&&n==shown.filter(r=>r.지도표시).length?'':plCut()?덜보임()?말(`지금 지도 안에 <b>${곳글(n)}</b>, 확대하면 모두 보입니다`,`<b>${곳글(n)}</b> in this area. Zoom in to see all`,`この範囲に<b>${곳글(n)}</b>、拡大するとすべて表示`):말(`지금 지도에 보이는 <b>${곳글(n)}</b>`,`<b>${곳글(n)}</b> on the map`,`地図に見える<b>${곳글(n)}</b>`):맞출?수줄.innerHTML:말(`가까운 차례로 <b>${곳글(n)}</b>`,`<b>${곳글(n)}</b>, nearest first`,`近い順に<b>${곳글(n)}</b>`);if(수줄.innerHTML!=t)수줄.innerHTML=t;수줄.hidden=!t}
 function 빈화면(){if(목록.querySelector('.pl0'))return;const n=shown.filter(r=>r.지도표시).length;목록.innerHTML=`<li class="none pl0"><p>${말('지금 지도에 보이는 유적이 없습니다.','Nothing in this part of the map.','いまの地図に見える遺跡はありません。')}</p><div class="nb"><button type="button" class="b"><span>${말(`맞는 ${곳글(n)} 모두 보기`,`Show all ${곳글(n)}`,`${곳글(n)}をすべて見る`)}</span></button></div></li>`;drawn=0;
 목록.querySelector('.pl0 button').onclick=()=>{조건들().length?맞춤(shown):home()}}
 const 줄들=()=>[...목록.children].filter(e=>e.dataset.id);
@@ -64,7 +64,7 @@ if(map){const 칸=map.getCanvasContainer();let 눌=null,끎=false;const 멀=e=>M
 듣('mousedown',e=>{눌=[e.clientX,e.clientY];끎=false});듣('mousemove',e=>{if(눌&&e.buttons&&멀(e))끎=true});듣('click',e=>{if(눌&&e.detail&&(끎||멀(e)))e.stopImmediatePropagation();눌=null})}
 {let 앞자리=null,맞은='',때=0;const 자=()=>map.getCenter().toArray().map(v=>v.toFixed(5))+'/'+map.getZoom().toFixed(3);
 $('#q').addEventListener('input',()=>{if(!map||폰())return;clearTimeout(때);const 있=!!$('#q').value.trim();맞출=있;if(!있){if(앞자리&&맞은==자())map.jumpTo(앞자리);앞자리=null;return}
-때=setTimeout(()=>{맞출=false;const a=shown.filter(r=>r.지도표시);if(a.length&&plCut()&&!a.every(안)){앞자리||={center:map.getCenter(),zoom:map.getZoom()};맞춤(a);맞은=자()}새로()},450)});
+때=setTimeout(()=>{맞출=false;const a=shown.filter(r=>r.지도표시);if(a.length&&잘림()&&!a.every(안)){앞자리||={center:map.getCenter(),zoom:map.getZoom()};맞춤(a);맞은=자()}새로()},450)});
 $('#reset').addEventListener('click',()=>{clearTimeout(때);맞출=false;앞자리=null},true)}
 const 짧은=i=>{let h=2166136261,r='';for(const c of new TextEncoder().encode(i))h=Math.imul(h^c,16777619)>>>0;for(let k=0;k<7;k++){r=(h%36).toString(36)+r;h=Math.floor(h/36)}return r};
 const 유적주소=id=>location.origin+location.pathname.replace(/index\.html$/,'')+(SUB||document.documentElement.lang!='ko'?'#'+encodeURIComponent(id):'s/'+짧은(id)),공유글=말('공유','Share','共有');

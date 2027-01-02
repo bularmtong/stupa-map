@@ -7,7 +7,8 @@ F.style.width='';F.style.left=왼+'px';F.style.top=위+'px';for(const k of['w0',
 if(!F.classList.contains('mini')){F.classList.add('full');F.style.width=폭+'px'}
 F.style.setProperty('--pn',(Q.open?Q.querySelector('.f').offsetHeight-1:0)+'px');
 const 판=Q.open&&!F.classList.contains('mini')?Q.querySelector('.f').getBoundingClientRect():null,끝=Math.max(F.getBoundingClientRect().bottom,판?.height?판.bottom:0)-w.top;W.style.setProperty('--ft',Math.round(끝+8)+'px')}
-const 본draw=draw;draw=k=>{본draw(k);셈();자리()};
-if(window.ResizeObserver){const o=new ResizeObserver(자리);for(const e of[$('#wrap'),$('#card'),B,$('#chips')])o.observe(e)}new MutationObserver(자리).observe($('#card'),{attributes:true,attributeFilter:['hidden']});Q.addEventListener('toggle',자리);
+const 본draw=draw;let 부름=0;draw=k=>{본draw(k);셈();자리();
+if(window.필터설명)Promise.resolve().then(필터설명);else if(!부름&&고름칸.some(i=>!['ft','fa','ff'].includes(i)&&고른(i))){부름=1;const s=document.createElement('script');s.src=lt.u(BASE+'app/fd.js');s.onerror=()=>{부름=0;s.remove()};document.head.append(s)}};
+if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(자리));for(const e of[$('#wrap'),$('#card'),B,$('#chips')])o.observe(e)}new MutationObserver(자리).observe($('#card'),{attributes:true,attributeFilter:['hidden']});Q.addEventListener('toggle',자리);
 F.addEventListener('keydown',e=>{if(e.key=='Escape'&&Q.open&&!판){e.stopPropagation();e.preventDefault();Q.open=false;Q.querySelector('summary').focus({preventScroll:true})}});
 matchMedia('(min-width:821px)').addEventListener('change',()=>{판접기();필터옮김();자리()});셈();자리();document.fonts?.ready.then(자리)}

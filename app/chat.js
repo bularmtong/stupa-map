@@ -60,7 +60,7 @@ addEventListener('popstate', () => { if (폰열림 && !history.state?.채팅) �
 new MutationObserver(() => { if (카드열림()) { 비킴 = true; 곁에 = false; } else 비킴 = 곁에 = false; 재기(); 비추기(); }).observe(카드, { attributes: true, attributeFilter: ['hidden'] });
 넓음.addEventListener('change', () => { if (폰열림 && history.state?.채팅) history.replaceState({ 답사: 1 }, '', location.href); 놓기(); });
 const 네 = q => { const e = document.querySelector(q); if (!e || !e.checkVisibility?.({ visibilityProperty: true })) return null; const b = e.getBoundingClientRect(); return b.width && b.height ? b : null; };
-const 위것 = ['#flt', '#fbar', '#thb', '#vwf', '#nearhint', '#vs-only', '#mq'], 곁것 = ['#hgw', '#lw', '#leg', '#gd1', '#bg1']; let 크 = [기억.w || 0, 기억.h || 0];
+const 위것 = ['#flt', '#fbar', '#thb', '#vwf', '#vwk', '#nearhint', '#vs-only', '#mq'], 곁것 = ['#hgw', '#lw', '#leg', '#gd1', '#bg1']; let 크 = [기억.w || 0, 기억.h || 0];
 function 재기() {
 if (!넓()) { 좁아 = false; return; }
 const W = 틀.getBoundingClientRect(), G = 묶음.getBoundingClientRect(); if (!W.width || !G.width) return;

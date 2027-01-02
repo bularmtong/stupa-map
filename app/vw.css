@@ -62,7 +62,7 @@
 #vwr.row{align-items:stretch}#vwr.row #vwt{flex-direction:row}:root #wrap #vwr.row #vwt :is(.maplibregl-ctrl-group button,#bgm,#lang summary){flex:1 1 0;border-top:0!important}#wrap #vwr.row #vwt #lang{flex:1;border-top:0!important}#wrap #vwr.row #vwt #lang summary{width:100%}
 #wrap .maplibregl-ctrl-bottom-right .maplibregl-ctrl-scale{display:none}
 :root:root #leg.shut #lb{font-size:14px;padding:8px 12px}#wrap #lg{grid-auto-rows:40px}:root:root #lg :is(button.n,.txt){font-size:var(--z5);line-height:var(--y5)}:root:root #lg .hd{font-size:var(--z5);line-height:var(--y5)}
-:root:root:root #wrap:has(#card:not([hidden])) :is(#thb,#vwf):not([hidden]){display:block}#wrap:has(#card:not([hidden])) .vwd p,#wrap:has(#leg:not(.shut)) .vwd{display:none}#wrap:has(#card:not([hidden])) .vwd{padding-top:4px;padding-bottom:4px}#wrap:has(#card:not([hidden])) .vwd button{height:30px}
+:root:root:root #wrap:has(#card:not([hidden])) :is(#thb,#vwf,#vwk):not([hidden]){display:block}#wrap:has(#card:not([hidden])) .vwd p,#wrap:has(#leg:not(.shut)) .vwd{display:none}#wrap:has(#card:not([hidden])) .vwd{padding-top:4px;padding-bottom:4px}#wrap:has(#card:not([hidden])) .vwd button{height:30px}
 #wrap .vwd{padding-right:40px}#wrap .vwd button{width:42px;height:42px}
 .tools .fth:has(#reset){grid-template-columns:1fr auto!important;gap:0 20px}.tools .fq:has(#reset){grid-template-columns:repeat(4,1fr)!important}.tools .fq:has(#reset)>label:first-child{grid-area:1/1/2/4}.tools .fq>#reset{grid-area:1/4/2/5}.tools .fq:has(#reset)>:is(#fvl,#dsl){grid-column:span 2}
 :root:root .tools #reset{height:var(--fh);min-width:76px;padding:0 4px;border:0;border-bottom:1px solid #b1b1b1;background:none;font-size:var(--z4);line-height:var(--y4);font-weight:500;color:var(--ink);white-space:nowrap}

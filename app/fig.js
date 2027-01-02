@@ -179,16 +179,16 @@ let s=Float32Array.from(앉은뼈대),E=null,셈=null,t=0,앞=0,때=0,차례='�
 const 넘=(c)=>{기록.push([차례,+때.toFixed(2)]);if(기록.length>40)기록.shift();차례=c;때=0};
 const 흔=v=>(Math.random()*2-1)*v,사=(a,b)=>a+(b-a)*Math.random();
 let 눈짓=[2,0,.1];const 새눈짓=(a,b)=>눈짓=[사(a,b),흔(.16),사(-.03,.13)],봄=()=>{const u=(때-눈짓[0])/2.6;return u>0&&u<1?Math.sin(Math.PI*u)**2:0};
-let 산책=1.12;
-const 감=v=>Math.atan2(Math.sin(v),Math.cos(v)),탑쪽=(가장=.9)=>Math.max(-가장,Math.min(가장,감(향(s[90],s[91])-s[92]))),걸탑=()=>{const r=감(향(s[90],s[91])-s[92]),m=Math.abs(r);return Math.sign(r)*Math.min(m,.49-.13*Math.min(1,Math.max(0,(m-1.6)/1)))*(.90+.10*Math.sin(때*.6+산책*40))};
+let 산책=1.06;
+const 감=v=>Math.atan2(Math.sin(v),Math.cos(v)),탑쪽=(가장=.9)=>Math.max(-가장,Math.min(가장,감(향(s[90],s[91])-s[92]))),바라봄=()=>Math.sin(때*.42+산책*40)**2,걸탑=()=>{const r=감(향(s[90],s[91])-s[92]),m=Math.abs(r);return Math.sign(r)*Math.min(m,.49-.13*Math.min(1,Math.max(0,(m-1.6)/1)))*(.25+.75*바라봄())};
 function 두뇌(dt){때+=dt;let pace=0,aim=앉각,앉=0,look=향(s[90],s[91])-s[92],up=.06,ease=0;
 const 가기=()=>{
 const q=길[0];if(!q)return false;
 const X=q[0]-s[90],Z=q[1]-s[91],D=Math.hypot(X,Z),섬=길.length==1;aim=Math.atan2(X,Z);
-const v=산책*(1+.05*Math.sin(때*.7+산책*40));pace=섬?Math.min(v,.20+D*.95):v;look=걸탑();up=.07+.03*Math.sin(때*.31);
+const v=산책*(1+.05*Math.sin(때*.7+산책*40));pace=섬?Math.min(v,.20+D*.95):v;look=걸탑();up=-.01+.10*바라봄();
 if(D<(섬?.07:.5)||섬&&D<.42&&X*Math.sin(s[92])+Z*Math.cos(s[92])<0)길.shift();
 return true};
-const 새길=(가,b)=>{산책=사(1.07,1.16);const u=가?사(.36,.6):사(.4,.64),점=f=>[끝[0]*f,끝[1]*f+흔(.22)-.12];길=가?[점(u*.5),점(u),점((1+u)/2),b]:[점(1-(1-u)*.5),점(u),점(u*.5),b]};
+const 새길=(가,b)=>{산책=사(1.02,1.10);const u=가?사(.36,.6):사(.4,.64),점=f=>[끝[0]*f,끝[1]*f+흔(.22)-.12];길=가?[점(u*.5),점(u),점((1+u)/2),b]:[점(1-(1-u)*.5),점(u),점(u*.5),b]};
 if(차례=='앉'){앉=1;look=향(0,0)-앉각+.05*Math.sin(t*.31)+눈짓[1]*봄();up=.10+.03*Math.sin(t*.23)+눈짓[2]*봄();if(때>=남){넘('가');새길(1,[끝[0]+흔(.10),끝[1]+흔(.08)])}}
 else if(차례=='가'){if(s[93]>.10){aim=앉각;look=(향(0,0)-앉각)*.6}else if(!가기()){넘('서');새눈짓(3.4,6.2)}}
 else if(차례=='서'){aim=선각;ease=때<8.6?1:0;look=탑쪽()+.07*Math.sin(t*.37)+눈짓[1]*봄();up=.12+.03*Math.sin(t*.29)+눈짓[2]*봄();if(때>=10){넘('와');새길(0,[.02,-.02])}}

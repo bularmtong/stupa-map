@@ -46,6 +46,8 @@
 :is(#_,html) #wrap #leg:not(.shut){position:relative;display:block;overflow:auto}
 :is(#_,html) #wrap #leg:not(.shut) #lb{position:absolute;z-index:1;right:0;top:0;width:44px;height:44px;min-height:0;padding:0;justify-content:center;background:none}:is(#_,html) #wrap #leg:not(.shut) #lb::after{margin:6px 0 0}
 :is(#_,html) #leg:not(.shut) #lg{padding:0;animation:none}
+:is(#_,html) #lg .lgn{order:9;flex:1 0 100%;box-sizing:border-box;margin:0;padding:0 12px;font-size:var(--z5);line-height:var(--y5);color:var(--sub)}
+@media(min-width:821px){:is(#_,html) #lg .lgn{flex:none;width:0;min-width:100%;margin:-7px 0 -3px;padding:0;text-indent:17px;line-height:16px}}
 :is(#_,html) #lg .lh{display:flex;align-items:center;box-sizing:border-box;height:44px;padding:0 44px 0 12px}:is(#_,html) #lg .lh b{flex:1;font-size:var(--z3);line-height:var(--y3);font-weight:700}
 :is(#_,html) #wrap #lg #lm{position:static;order:0;box-sizing:border-box;min-height:28px;margin:0;padding:0 8px;font-size:var(--z5);line-height:var(--y5);font-weight:500}
 :is(#_,html) #leg:not(.shut) #lg{display:block}:is(#_,html) #lg .lgr{display:block}:is(#_,html) #lg .lt{display:block;font-size:var(--z5);line-height:var(--y5);font-weight:700;color:var(--sub)}
