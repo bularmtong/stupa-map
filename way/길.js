@@ -107,7 +107,8 @@ for(const [i,scene] of scenes.entries()) {
   link.addEventListener('focus',()=>hold=Infinity);
   link.addEventListener('blur',()=>{hold=performance.now();wake();});
   link.addEventListener('click',event=>{
-    if(i===4) goMap(event); else if(way.tall) goInto(event,i);
+    if(i===4) try { sessionStorage.setItem('wind-home','/'); } catch {}
+    if(i===4||way.tall) goInto(event,i);
   });
 }
 const entry=window.길첫자리;
@@ -132,15 +133,15 @@ function goMap(event) {
   event.preventDefault();
   if(leaving) return;
   leaving=true;
-  const map=event.currentTarget.href, i=tags.findIndex(t=>t.link===event.currentTarget);
-  (window.구름문?Promise.resolve():import('./구름.js')).then(()=>구름문.덮고가기(map)).catch(()=>leaveForMap(map,i));
+  const map=event.currentTarget.href;
+  (window.구름문?Promise.resolve():import('./구름.js')).then(()=>구름문.덮고가기(map)).catch(()=>leaveForMap(map));
 }
-function leaveForMap(href,i) {
+function leaveForMap(href) {
   const box=logo.getBoundingClientRect();
   logo.style.setProperty('--mx',((innerWidth<=650?16:24)-box.left)+'px');
   logo.style.setProperty('--my',((innerWidth<=650?16:28)-box.top)+'px');
   logo.classList.add('지도로');
-  if(way?.tall) intoMist(i);
+  if(way?.tall) intoMist(-1);
   departureTimer=setTimeout(()=>location.assign(href),850);
 }
 function intoMist(i) {
@@ -155,6 +156,7 @@ function goInto(event,i) {
   if(leaving) return;
   leaving=true;
   const href=event.currentTarget.href;
+  if(i===4) return import('./들판문.js').then(m=>m.enter(href)).catch(()=>location.assign(href));
   intoMist(i);
   departureTimer=setTimeout(()=>location.assign(href),760);
 }
@@ -206,6 +208,7 @@ sound.addEventListener('click',async()=>{
     audio={ac,volume};
   }
   const on=sound.getAttribute('aria-pressed')==='false';
+  try { on?sessionStorage.removeItem('bgm-way'):sessionStorage.setItem('bgm-way','off'); } catch {}
   if(on) await audio.ac.resume();
   sound.setAttribute('aria-pressed',String(on));
   audio.volume.gain.setTargetAtTime(on?.43:.00001,audio.ac.currentTime,.25);

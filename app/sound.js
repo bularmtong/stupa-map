@@ -12,7 +12,7 @@ ja:{켜기:'背景音をオンにする',끄기:'背景音をオフにする',�
 })[(H.lang||'ko').slice(0,2)]||null;
 if(!말||!window.HTMLMediaElement)return;
 const 읽기=()=>{try{return localStorage.getItem(열쇠)}catch(e){return null}},적기=v=>{try{localStorage.setItem(열쇠,v)}catch(e){}},탭=v=>{try{if(v===undefined)return sessionStorage.getItem(열쇠);sessionStorage.setItem(열쇠,v)}catch(e){return null}},
-정함=()=>({'always-on':'on','always-off':'off'})[읽기()]||'',기억=v=>v!==undefined?정함()?탭(v):적기(v):정함()?탭()||정함():읽기();
+정함=()=>({'always-on':'on','always-off':'off'})[읽기()]||'',길끔=v=>{try{if(v)sessionStorage.removeItem('bgm-way');return sessionStorage.getItem('bgm-way')==='off'}catch(e){return false}},기억=v=>v!==undefined?(길끔(1),정함()?탭(v):적기(v)):길끔()?'off':정함()?탭()||정함():읽기();
 const 첫장면=()=>H.classList.contains('s')&&!H.classList.contains('enter'),좁음=matchMedia('(max-width:820px)'),
 보던이=(performance.getEntriesByType?.('navigation')[0]?.type||'navigate')!=='navigate'||document.referrer.startsWith(location.origin+'/')||window.lg코드!==undefined,절약=()=>!!navigator.connection?.saveData||matchMedia('(prefers-reduced-data:reduce)').matches;
 let 원함=false,꼴='꺼짐',자격=첫장면()||보던이||정함()==='on',표=0,끄는중=0,움직임=0,잠김=false,앞자리=-1,그대로=0,지킴=0;
@@ -55,12 +55,12 @@ if(원함){if(소리.paused)틀기(true)}else if(자격&&기억()!=='off'&&!절�
 for(const k of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(k,첫누름,{capture:true,passive:true});
 function 쉬기(){표++;끄는중=0;그만();멈추기()}
 function 숨음(){if(document.hidden)쉬기();else if(원함&&소리.paused)틀기()}
-document.addEventListener('visibilitychange',숨음);addEventListener('pagehide',쉬기);addEventListener('pageshow',e=>{if(e.persisted)숨음()});
+document.addEventListener('visibilitychange',숨음);addEventListener('pagehide',쉬기);let 길로=0;addEventListener('pageshow',e=>{if(!e.persisted)return;if(길끔()){if(원함){길로=1;끄기(0)}}else if(길로){길로=0;저절로()}숨음()});
 function 저절로(){if((첫장면()||보던이||정함()==='on')&&!원함&&꼴!=='오류'&&기억()!=='off'&&!절약())켜기()}
 let 앞=첫장면();new MutationObserver(()=>{const s=첫장면();if(s===앞)return;앞=s;자리();
 if(s){if(원함){if(!소리.paused)크기로(설정.크기,설정.켜는초)}else 저절로()}else if(원함){if(설정.지도에서==='멈춤')끄기(설정.지도로갈때초);else if(!소리.paused)크기로(설정.지도크기,설정.지도로갈때초)}}).observe(H,{attributes:true,attributeFilter:['class']});
 function 다뜸(){const c=document.querySelector('#scene');if(원함||!첫장면()&&!보던이&&정함()!=='on')return;if(!막힘()&&!document.hidden&&document.readyState==='complete'&&(!첫장면()||!c||c.classList.contains('on')))(window.requestIdleCallback||(f=>setTimeout(f,300)))(저절로,{timeout:2500});else setTimeout(다뜸,200)}
 try{navigator.mediaSession.metadata=new MediaMetadata({title:말.이름,artist:document.title})}catch(e){}
 좁음.addEventListener?.('change',자리);자리();그리기();다뜸();
-window.배경음악={정함,정하기:v=>{적기('always-'+v);탭('');v==='on'?켜기(true):끄기(설정.끄는초,true)},켜기:()=>켜기(),끄기:()=>끄기(설정.끄는초),상태:()=>({원함,꼴,막힘:꼴==='막힘'?true:꼴==='오류'?'오류':false,재생:꼴==='남'&&!소리.paused,크기:소리.volume,시각:소리.currentTime,잠김,받음:!!소리.src}),설정,get 소리(){return 소리},둘};
+window.배경음악={정함,정하기:v=>{길끔(1);적기('always-'+v);탭('');v==='on'?켜기(true):끄기(설정.끄는초,true)},켜기:()=>켜기(),끄기:()=>끄기(설정.끄는초),상태:()=>({원함,꼴,막힘:꼴==='막힘'?true:꼴==='오류'?'오류':false,재생:꼴==='남'&&!소리.paused,크기:소리.volume,시각:소리.currentTime,잠김,받음:!!소리.src}),설정,get 소리(){return 소리},둘};
 })();

@@ -1,7 +1,7 @@
 const names = ['당간지주','석등','주춧돌만 남은 절터','석불','삼층석탑'];
 const titles = ['Afterglow','Footprints','First Light','Silence','Horizon'];
-const labels = ['옛 사진 갤러리','고유섭','처음 만나는 석탑과 폐사지','폐사지의 매력','지도 펼치기'];
-const links = ['https://stupa.kr/old/', 'https://stupa.kr/guide/goyuseop/', 'https://stupa.kr/guide/', 'https://stupa.kr/guide/#p9', 'https://stupa.kr/#map'];
+const labels = ['옛 사진 갤러리','고유섭','처음 만나는 석탑과 폐사지','폐사지의 매력','석탑 명상'];
+const links = ['https://stupa.kr/old/', 'https://stupa.kr/guide/goyuseop/', 'https://stupa.kr/guide/', 'https://stupa.kr/guide/#p9', 'https://stupa.kr/wind/'];
 
 export const stops = [0, .172, .344, .516, .688, .86];
 export const scenes = names.map((name,i) => ({
