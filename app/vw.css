@@ -156,8 +156,7 @@ html:lang(ja) #fbar.full.w1:not(:has(#ffl)) .fb{grid-template-columns:minmax(254
 html[lang=en] #fbar.w0:not(:has(#ffl)):not(#_) .fb{grid-template-columns:252px 256px 164px auto auto 140px auto}html:lang(en) #fbar.full.w0:has(.fth):not(:has(#ffl)):not(#_) .fb{grid-template-columns:minmax(252px,2fr) minmax(256px,1.4fr) minmax(164px,1fr) auto auto minmax(140px,1fr) auto}
 .vw-1w{white-space:nowrap}
 :root:root #card .pic.side .ph1.sj img{object-fit:contain}   :root:root:root #wrap #vwt #bgm.on{background-color:var(--ink)}
-#side footer #scb{border-left:1px solid var(--line);border-bottom:1px solid var(--line)}.ap #side footer #scb{display:none}
-@media(min-width:821px){html{--sw:87px}html:lang(en){--sw:120px}html:lang(ja){--sw:130px}:root:root:root #side>footer>:is(#bg3,#scb):not(#_#_){flex:0 0 var(--sw);padding:0 24px 0 0;justify-content:flex-end}:root:root:root:not(.ap) #side>footer>:is(#other,#scb):not(#_#_),:root:root:root:not(.ap):is(:lang(en),:lang(ja)) #side>footer>#places:not(#_#_){order:-1}:root:root:root:not(.ap) #side>footer>#other:not(#_#_),:root:root:root:not(.ap):is(:lang(en),:lang(ja)) #side>footer>#places:not(#_#_){flex:0 0 calc(100% - var(--sw));padding-right:0}}
+@media(min-width:821px){html{--sw:87px}}
 #wrap #nom{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:2;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);padding:16px;border:1px solid #848484;background:var(--card);font-size:var(--z4);line-height:var(--y4);text-align:center}
 #wrap #nom[hidden]{display:none}#nom p{margin:0 0 8px}#nom .btns{justify-content:center}#nom .b{justify-content:center;min-height:44px;padding:0 12px;font-weight:500}
 @media(max-width:820px){#wrap:has(#card:not([hidden])) #nom{top:20%}}

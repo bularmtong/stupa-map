@@ -125,9 +125,10 @@ https://www.jeonju.go.kr/index.9is?contentUid=ff8080818990c349018b041a9e943a6d
 
 여는 화면의 숫자
 
-송명(Song Myung)에서 숫자만 추려 「Baram Title Song」이라는 이름으로 화면 안에 담았다(SIL Open Font License 1.1).
+조스트(Jost)에서 숫자와 %만 추리고 숫자의 폭을 같게 맞춰 「Baram Count」라는 이름으로 화면 안에 담았다(SIL Open Font License 1.1).
+https://github.com/indestructible-type/Jost
 
-Copyright 2018 The SongMyung Project Authors
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

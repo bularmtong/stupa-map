@@ -174,7 +174,7 @@ const 눈={right:[1,0,0],up:[0,1,0],forward:[0,0,1],foc:렌즈,cen:[가운데,�
 const 놓기=z=>{앉자리=땅(탑[0]-z.앉[0],탑[1]+z.앉[1]);const g=땅(탑[0]+z.섬[0],탑[1]+z.섬[1]);끝=[g[0]-앉자리[0],g[1]-앉자리[1]];기준=렌즈/앉자리[1];고정=z.고정;눈.eye=[-앉자리[0],눈높이/한칸,-앉자리[1]];if(고정)s=Float32Array.from(앉은뼈대);나=0};
 const 탑앞=땅(탑[0],탑[1]),향=(x,z)=>Math.atan2(탑앞[0]-앉자리[0]-x,탑앞[1]-앉자리[1]-z);
 const 앉각=옵.앉각,선각=옵.선각;
-let s=Float32Array.from(앉은뼈대),E=null,셈=null,t=0,앞=0,때=0,차례='앉',남=5+Math.random()*2,길=[],쉼=0,볼=0,보임=0,나=0,찬=0;
+let s=Float32Array.from(앉은뼈대),E=null,셈=null,t=0,앞=0,때=0,차례='앉',남=5+Math.random()*2,길=[],보임=0,나=0,찬=0;
 놓기(옵.자리);const 기록=[];const 걸음=(dt,pace,aim,앉,look,up,ease)=>{const p=E.step(dt,pace,aim,앉,look,up,ease);s=new Float32Array(E.memory.buffer,p,104)};
 const 넘=(c)=>{기록.push([차례,+때.toFixed(2)]);if(기록.length>40)기록.shift();차례=c;때=0};
 const 흔=v=>(Math.random()*2-1)*v,사=(a,b)=>a+(b-a)*Math.random();
@@ -183,13 +183,12 @@ let 산책=1.12;
 const 감=v=>Math.atan2(Math.sin(v),Math.cos(v)),탑쪽=(가장=.9)=>Math.max(-가장,Math.min(가장,감(향(s[90],s[91])-s[92]))),걸탑=()=>{const r=감(향(s[90],s[91])-s[92]),m=Math.abs(r);return Math.sign(r)*Math.min(m,.49-.13*Math.min(1,Math.max(0,(m-1.6)/1)))*(.90+.10*Math.sin(때*.6+산책*40))};
 function 두뇌(dt){때+=dt;let pace=0,aim=앉각,앉=0,look=향(s[90],s[91])-s[92],up=.06,ease=0;
 const 가기=()=>{
-if(쉼>0){쉼-=dt;aim=s[92];look=볼;up=.08;return true}
 const q=길[0];if(!q)return false;
-const X=q[0]-s[90],Z=q[1]-s[91],D=Math.hypot(X,Z),섬=q[2]||길.length==1;aim=Math.atan2(X,Z);
+const X=q[0]-s[90],Z=q[1]-s[91],D=Math.hypot(X,Z),섬=길.length==1;aim=Math.atan2(X,Z);
 const v=산책*(1+.05*Math.sin(때*.7+산책*40));pace=섬?Math.min(v,.20+D*.95):v;look=걸탑();up=.07+.03*Math.sin(때*.31);
-if(D<(섬?.07:.5)||섬&&D<.42&&X*Math.sin(s[92])+Z*Math.cos(s[92])<0){길.shift();if(q[2]){쉼=q[2];볼=탑쪽(.62)}}
+if(D<(섬?.07:.5)||섬&&D<.42&&X*Math.sin(s[92])+Z*Math.cos(s[92])<0)길.shift();
 return true};
-const 새길=(가,b)=>{산책=사(1.07,1.16);const u=가?사(.36,.6):사(.4,.64),멈=Math.random()<.3?0:사(.9,1.7),점=f=>[끝[0]*f,끝[1]*f+흔(.22)-.12];길=가?[점(u*.5),[...점(u),멈],점((1+u)/2),b]:[점(1-(1-u)*.5),[...점(u),멈],점(u*.5),b]};
+const 새길=(가,b)=>{산책=사(1.07,1.16);const u=가?사(.36,.6):사(.4,.64),점=f=>[끝[0]*f,끝[1]*f+흔(.22)-.12];길=가?[점(u*.5),점(u),점((1+u)/2),b]:[점(1-(1-u)*.5),점(u),점(u*.5),b]};
 if(차례=='앉'){앉=1;look=향(0,0)-앉각+.05*Math.sin(t*.31)+눈짓[1]*봄();up=.10+.03*Math.sin(t*.23)+눈짓[2]*봄();if(때>=남){넘('가');새길(1,[끝[0]+흔(.10),끝[1]+흔(.08)])}}
 else if(차례=='가'){if(s[93]>.10){aim=앉각;look=(향(0,0)-앉각)*.6}else if(!가기()){넘('서');새눈짓(3.4,6.2)}}
 else if(차례=='서'){aim=선각;ease=때<8.6?1:0;look=탑쪽()+.07*Math.sin(t*.37)+눈짓[1]*봄();up=.12+.03*Math.sin(t*.29)+눈짓[2]*봄();if(때>=10){넘('와');새길(0,[.02,-.02])}}
